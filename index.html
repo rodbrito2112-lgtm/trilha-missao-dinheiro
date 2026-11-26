@@ -699,12 +699,37 @@ body.sem-anim .pulsa{animation:none}
 .unit-head .herdada-tag{display:inline-block;margin:6px 0 2px;border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;opacity:.8}
 .idade-conf{margin:8px 0 12px;padding:10px 12px;border:1.5px dashed var(--line,#e5e7eb);border-radius:12px}.idade-conf p{margin:4px 0 8px;font-size:14px}
 .passagem-pais .passagem-lista{margin:10px 0 0;padding-left:18px;font-size:14px}.passagem-pais .passagem-lista li{margin:4px 0}
+/* v4.7 · M4 · cadastro curto e assentimento numa tela (52-cadastro-curto.js). Só tokens do jogo; alvos de toque de 44 px ou mais. */
+.cc-idades{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:10px 0 6px}
+.cc-idade{min-height:48px;border-radius:14px;border:2px solid var(--border);background:var(--white);color:var(--navy);font:800 18px/1 var(--display);cursor:pointer}
+.cc-idade.sel{background:var(--navy-fill);color:#fff;border-color:var(--navy-fill)}
+.cc-turma{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:8px 10px;border-radius:16px;border:2px solid var(--border);background:var(--aqua)}
+.cc-turma>span{flex:1;min-width:0;display:flex;flex-direction:column}.cc-turma small{font-size:12px;font-weight:700;color:var(--muted)}.cc-turma b{font-size:17px}.cc-turma em{font-style:normal;font-size:13px;color:var(--muted)}
+.cc-trocar{min-height:44px;min-width:44px;padding:0 8px}
+.cc-turmas{margin:6px 0}
+.ac-turma{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
+.ac-adulto{margin:4px 0;font-size:15px;color:var(--navy)}
+.ac-ola{text-align:center;font-weight:600;margin:4px 0 8px}
+.ac-perg{border:2px solid var(--border);border-radius:16px;padding:8px 10px 6px;margin:0 0 10px}.ac-perg legend{font-weight:800;padding:0 4px}
+.ac-perg.feita{border-color:var(--turq)}
+.ac-perg .opts{display:flex;flex-direction:column;gap:6px}.ac-perg .opt{min-height:44px}
+.ac-quer{margin:6px 0 0;font-weight:600}
+.cab-licao-f{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:var(--aqua);border:2px solid var(--border)}
+.cab-licao-f b{font-family:var(--display);font-weight:800;font-size:16px;line-height:1.2}.cab-licao-f span{font-size:13px;font-weight:600;color:var(--muted)}
+.convite-pin-f{margin:10px auto 0;max-width:420px;font-size:13.5px;color:var(--muted);text-align:center}
+
+/* v4.7 · M6: alvo de toque de 44 px nas janelas novas e no cartão da Área (a matriz de layout acusou 28 a 39 px). Só dentro de janelas e do cartão. */
+.modal .linkbtn,.pesquisa-f .linkbtn{min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.modal .sbtn,.pesquisa-f .sbtn{min-height:44px}
+/* v4.7 · M6: o aviso rápido (toast) não intercepta o toque: ele cobria o botão da janela por 2 a 3 s em 320 px (achado da entrada por toque) */
+.toast{pointer-events:none}
 </style>
+
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"4.5.2"} /* Trilha v4.5.2 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"4.7"} /* Trilha v4.7 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -778,20 +803,9 @@ const PROP={
 const PROP_UNIT={c5:'moeda',c2:'sacola',u1:'sacola',c3:'sacola',u2:'alvo',u3:'pote',u4:'guarda',u6:'cadeado',c4:'coracao',u5:'cartao',
  c1:'semente',c11:'grafico',c12:'lampada',c14:'pote',c16:'alvo',r6:'coracao',n7a:'megafone',n7b:'nota',n7c:'controle',
  n8a:'maleta',n8b:'nota',n8c:'barraca',n9a:'arvore',n9b:'nota',n9c:'predio',n10a:'cartao',n10b:'calculadora',n10c:'escudo',n11a:'grafico',n11b:'pote',n11c:'guarda',n12a:'grafico',n12b:'pote',n12c:'lupa',n13a:'escudo',n13b:'predio',n13c:'semente',n14a:'casa',n14b:'carro',n14c:'alvo',n15a:'alvo',n15b:'semente',n15c:'grafico',n16a:'casa',n16b:'escudo',n16c:'arvore'};
-/* Acessórios da Loja: aparecem como selos ao lado do Tiko, sem desenhar por cima do personagem canônico */
-const ACC={
- cachecol:'<svg viewBox="0 0 48 48"><path d="M8 16q16 8 32 0v8q-16 8-32 0z" fill="#12B8BB"/><path d="M28 24h8v16h-8z" fill="#0B7A7D"/></svg>',
- bone:'<svg viewBox="0 0 48 48"><path d="M8 28a16 14 0 0 1 32 0z" fill="#2F6FD6"/><path d="M24 28h20v5H24z" fill="#09274D"/></svg>',
- gorro:'<svg viewBox="0 0 48 48"><path d="M8 32a16 18 0 0 1 32 0z" fill="#C8462F"/><rect x="6" y="30" width="36" height="8" rx="4" fill="#FFC12E"/><circle cx="24" cy="12" r="5" fill="#FFC12E"/></svg>',
- mochila:'<svg viewBox="0 0 48 48"><rect x="11" y="12" width="26" height="30" rx="8" fill="#7966D8"/><path d="M18 12a6 6 0 0 1 12 0" stroke="#09274D" stroke-width="3" fill="none"/><rect x="16" y="26" width="16" height="9" rx="3" fill="#5B45B8"/></svg>',
- oculos:'<svg viewBox="0 0 48 48" fill="none" stroke="#09274D" stroke-width="3.5"><circle cx="15" cy="26" r="8"/><circle cx="33" cy="26" r="8"/><path d="M23 26h2M4 22l3 2M44 22l-3 2"/></svg>',
- pipa:'<svg viewBox="0 0 48 48"><path d="M26 4l14 14-14 14-14-14z" fill="#C8462F"/><path d="M26 4v28M12 18h28" stroke="#fff" stroke-width="2"/><path d="M26 32q-6 8 2 14" stroke="#09274D" stroke-width="2" fill="none"/></svg>',
- lupa:'<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="11" fill="#E6F7F7" stroke="#09274D" stroke-width="4"/><path d="M28 28l11 11" stroke="#09274D" stroke-width="6" stroke-linecap="round"/></svg>',
- chapeu:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="32" rx="21" ry="6" fill="#E8C27A"/><path d="M13 31q11-24 22 0z" fill="#D9A84E"/><path d="M14 27h20" stroke="#C8462F" stroke-width="3"/></svg>',
- medalha:'<svg viewBox="0 0 48 48"><path d="M16 4h7l3 12h-8zM25 4h7l-2 12h-6z" fill="#2F6FD6"/><circle cx="24" cy="30" r="12" fill="#FFC12E" stroke="#D9A01C" stroke-width="3"/><path d="m24 23 2 4.2 4.6.6-3.3 3.2.8 4.6L24 33.4l-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z" fill="#fff"/></svg>'
-};
-const accBadges=()=>{const e=(S&&S.equip)||{},on=Object.keys(ACC).filter(k=>e[k]).slice(-2);
-  return on.length?`<span class="acc">${on.map(k=>`<i title="${k}">${ACC[k]}</i>`).join('')}</span>`:''};
+/* v4.7 (M3, Rodrigo 25/11): os selinhos de acessório do Tiko saíram (ACC e accBadges). Roupa só se veste no personagem (Armário).
+   ACC fica como objeto vazio só para o código antigo da Loja (44) não quebrar; nada é desenhado ao pé do Tiko. */
+const ACC={};
 const FAIXAS = [
   {id:'5-7',name:'Descobridores',ages:'5 a 7 anos · com um adulto lendo junto',guide:['bia','tiko'],map:{leticia:'tiko',vinicius:'bia',caio:'bia',mel:'tiko'}},
   {id:'8-10',name:'Exploradores',ages:'8 a 10 anos',guide:['mel','caio'],map:{}},
@@ -803,12 +817,12 @@ function av(id,size=56,mood=''){
   const c=CHARS[id]||CHARS.tiko;
   const gold=S&&S.equip&&S.equip.moldura&&id===guideId()?'gold':'';
   return `<div class="av ${mood} ${gold}" style="--c:${c.color};--s:${size}px;width:${size}px;height:${size}px" title="${c.name}">`+
-    `<span>${c.name[0]}</span><img src="${ART}${id}-${faceOf(id,mood)}.webp" alt="${c.name}" onerror="this.remove()">${id==='tiko'?accBadges():''}</div>`;
+    `<span>${c.name[0]}</span><img src="${ART}${id}-${faceOf(id,mood)}.webp" alt="${c.name}" onerror="this.remove()"></div>`;
 }
 /* Figura de corpo inteiro animada. kind: uma das poses (oi, aponta, ok, pensa, obj, fim), 'pose' (= fim) ou 'full' (= oi) */
 function sprite(id,h=150,kind='full',cls=''){
   const c=CHARS[id]||CHARS.tiko;if(!c.full)return av(id,Math.round(h*.55),cls.includes('cheer')?'cheer':'');
-  return `<div class="sprite ${cls}" style="--h:${h}px;--d:${(.5+Math.random()*2.5).toFixed(2)}s" data-who="${id}" title="${c.name}"><img src="${ART}${id}-${kind==='pose'?c.pose:(c.poses.includes(kind)?kind:c.full)}.webp" alt="${c.name}" onerror="this.closest('.sprite').classList.add('sem-img')">${id==='tiko'?accBadges():''}</div>`;
+  return `<div class="sprite ${cls}" style="--h:${h}px;--d:${(.5+Math.random()*2.5).toFixed(2)}s" data-who="${id}" title="${c.name}"><img src="${ART}${id}-${kind==='pose'?c.pose:(c.poses.includes(kind)?kind:c.full)}.webp" alt="${c.name}" onerror="this.closest('.sprite').classList.add('sem-img')"></div>`;
 }
 /* v3.6: troca a pose de uma figura já na tela (acerto: ok; erro: pensa). Se a imagem faltar, volta para a anterior */
 function trocaPose(sp,pose){const im=sp&&sp.querySelector('img'),c=CHARS[sp&&sp.dataset.who];if(!im||!c||!c.poses||!c.poses.includes(pose))return;
@@ -4760,6 +4774,84 @@ A("n7bl2#2",{exp:"Primeiro a loja. O protocolo prova que você reclamou e segura
   window.__p0Falhas=falhas;
 })();
 /* P0-CURADORIA-FIM */
+/* ---------- v4.7 · Fase 0 · R1: versão do estado, cadeia de migrações e junção profunda ----------
+   Por que: até a v4.6 o save era carregado com Object.assign sobre o fresh(), uma junção RASA. Um campo novo dentro de um objeto
+   (bank, mutirao, pots, regra...) não chegava aos saves antigos, e as migrações eram linhas soltas (07, cofrinho → Árvore;
+   16, pote "Gastar" → "Agora").
+   Agora a carga faz sempre o mesmo caminho, no aparelho e na recuperação pela nuvem:
+     ler → migrarEstado (cadeia MIGRACOES_ESTADO, funções puras estado → estado) → juntarPadroes(fresh(), estado) → usar.
+   Regras:
+   - S.v é a versão do formato (inteiro). Save sem S.v é a versão 0 (tudo até a v4.6).
+   - Cada migração recebe uma CÓPIA e devolve o estado da versão seguinte. Não lê nada de fora (nem conteúdo, nem relógio, nem DOM).
+     Rodar a cadeia de novo num estado já migrado não muda nada (idempotente).
+   - Save de uma versão FUTURA (S.v maior que ESTADO_V, por exemplo depois de voltar a uma versão antiga) não é tocado.
+   - A junção profunda só ACRESCENTA o que falta: nunca troca nem apaga um valor salvo. Listas (arrays) são do save, inteiras.
+     Se o save tem null onde o padrão é um objeto, entra o padrão (um objeto vazio não perde dado).
+   - Toda chave nova de S que deva voltar na recuperação pela nuvem precisa entrar em ESTADO_SOBE (14-app-telas.js);
+     tools/testar-estado.js confere isso para S.v.
+   Ficam FORA desta cadeia, de propósito, as migrações que dependem do conteúdo do jogo ou de uma chave de recurso
+   (30-dominio-conceito.js migrarConc, marcada por S.concV; 46-guias.js migrarGuias, marcada por S.guiasV;
+   07-app-base.js limitePadrao, marcada por S.limiteV2): elas leem lições, trilhas e faixas e rodam na hora certa do jogo,
+   com a própria marca. Não são funções estado → estado. */
+const ESTADO_V=2;
+/* v4.7 (M3): os selinhos de acessório do Tiko saíram (Rodrigo, 25/11). Preço de tabela de cada um, para a devolução no pote Agora:
+   9 da Loja (20 a 50), 4 itens de Loja dos eventos semanais (40) e 4 prêmios de evento (grátis, devolvem 0). */
+const SELINHOS_PRECO={cachecol:20,bone:25,gorro:30,mochila:35,oculos:40,medalha:40,pipa:50,lupa:50,chapeu:50,
+  avental:40,cofrebolso:40,capa:40,botas:40,cesta:0,bandeira:0,escudo:0,guardachuva:0};
+const _copiaEstado=x=>JSON.parse(JSON.stringify(x));
+const _objetoPuro=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+// MIGRACOES_ESTADO[n] leva da versão n para n+1
+const MIGRACOES_ESTADO=[
+  // 0 → 1 (v4.7): traz para a cadeia a migração solta da v3.7 (07-app-base.js): o antigo Cofrinho do Sonho passa para a Árvore.
+  function v0_para_v1(s){
+    if(_objetoPuro(s.bank)&&+s.bank.cofrinho>0){s.bank.arvore=(+s.bank.arvore||0)+(+s.bank.cofrinho);s.bank.cofrinho=0}
+    return s},
+  // 1 → 2 (v4.7, M3): (a) os selinhos do Tiko saem e cada um devolve o preço de tabela no pote Agora, uma vez só (idempotente pela versão
+  // e pelo registro s.selinhosDevolvidos); (b) quem já jogava recebe, uma vez, o aviso de que as Sementes por presença saíram.
+  function v1_para_v2(s){
+    s.avisos=_objetoPuro(s.avisos)?s.avisos:{};
+    if(!_objetoPuro(s.selinhosDevolvidos)){
+      s.selinhosDevolvidos={};let total=0,k=0;s.owned=_objetoPuro(s.owned)?s.owned:{};s.equip=_objetoPuro(s.equip)?s.equip:{};
+      for(const id of Object.keys(SELINHOS_PRECO)){
+        if(s.owned[id]){s.selinhosDevolvidos[id]=SELINHOS_PRECO[id];total+=SELINHOS_PRECO[id];k++}
+        delete s.owned[id];delete s.equip[id];if(_objetoPuro(s.wish))delete s.wish[id];if(s.sonhoMeta===id)s.sonhoMeta=null}
+      if(total>0){s.pots=_objetoPuro(s.pots)?s.pots:{agora:0,reserva:0};s.pots.agora=(+s.pots.agora||0)+total}
+      if(k>0)s.avisos.selinhos={k,n:total}}
+    if(s.faixa){s.avisos.nota=1;if(!s.avisos.sementesVisto)s.avisos.sementes=1}
+    return s},
+];
+function migrarEstado(salvo){
+  if(!_objetoPuro(salvo))return salvo;let s=_copiaEstado(salvo);
+  let v=Number.isInteger(s.v)&&s.v>=0?s.v:0;
+  if(v>ESTADO_V)return s; // save de versão futura: não mexe
+  for(;v<ESTADO_V;v++){s=MIGRACOES_ESTADO[v](s)||s;s.v=v+1}
+  s.v=ESTADO_V;return s}
+// junção profunda: o que o save tem fica; o que falta vem do padrão (cópia)
+function juntarPadroes(padrao,salvo){
+  if(!_objetoPuro(salvo))return _copiaEstado(padrao);
+  const out=_copiaEstado(salvo);
+  for(const k of Object.keys(padrao)){const p=padrao[k],v=out[k];
+    if(v===undefined){out[k]=p===undefined?p:_copiaEstado(p)}
+    else if(_objetoPuro(p)&&v===null){out[k]=_copiaEstado(p)}
+    else if(_objetoPuro(p)&&_objetoPuro(v)){out[k]=juntarPadroes(p,v)}}
+  return out}
+// o caminho único de carga: devolve {S, migrou, de} (de = versão lida)
+function carregarEstado(salvo,padrao){
+  const de=_objetoPuro(salvo)&&Number.isInteger(salvo.v)?salvo.v:0;
+  const m=migrarEstado(salvo);return {S:juntarPadroes(padrao,m),migrou:de<ESTADO_V,de}}
+
+/* Cofrinho de verdade (16-cofrinho-real.js): o objeto C mora noutra chave (mdc-cofre-real) e já nasceu com C.v=1.
+   A migração solta da v4.0 (pote "Gastar" → "Agora", só se a pessoa não tinha mudado o nome) vira a 1 → 2. */
+const COFRE_V=2;
+const MIGRACOES_COFRE=[
+  null, // 0 → 1: não existe save de cofre sem v (o cofre nasceu com v:1)
+  function c1_para_c2(c){const g=(c.potes||[]).find(p=>p&&p.id==='gastar');if(g&&g.nome==='Gastar')g.nome='Agora';return c},
+];
+function migrarCofre(salvo){
+  if(!_objetoPuro(salvo)||!Array.isArray(salvo.potes))return salvo;let c=_copiaEstado(salvo);
+  let v=Number.isInteger(c.v)&&c.v>=1?c.v:1;if(v>COFRE_V)return c;
+  for(;v<COFRE_V;v++){c=MIGRACOES_COFRE[v](c)||c;c.v=v+1}
+  c.v=COFRE_V;return c}
 function exFor(lesson,fid){
   const f=fid||faixa().id,out=[];
   lesson.ex.forEach((ex,i)=>{const k=lesson.id+'#'+i;if((SKIP[f]||[]).includes(k))return;
@@ -4824,24 +4916,17 @@ const SEASONS=[
 ];
 const seasonIdx=()=>Math.floor((S.week-1)/8)%SEASONS.length;
 
+/* v4.7 (M3): os 9 selinhos de acessório do Tiko saíram da Loja (ver SELINHOS_PRECO em 06z-estado-versao.js e a migração 1 → 2).
+   Ficam a Moldura dourada, os temas, os guias e as áreas. */
 /* Loja do Club: só visual, guias e áreas. Nada dá vantagem na trilha. */
 const SHOP = [
- {id:'cachecol',kind:'skin',name:'Cachecol do Tiko',price:20,tag:'Para os dias frios da trilha.'},
- {id:'bone',kind:'skin',name:'Boné do Tiko',price:25,tag:'Azul, com a aba para trás.'},
- {id:'gorro',kind:'skin',name:'Gorro do Tiko',price:30,tag:'Combina com o cachecol.'},
- {id:'mochila',kind:'skin',name:'Mochila do Tiko',price:35,tag:'Para levar as pistas.'},
- {id:'oculos',kind:'skin',name:'Óculos do Tiko',price:40,tag:'Para ler as pistas de perto.'},
  {id:'noite',kind:'tema',name:'Tema Noite na trilha',price:80,tag:'A trilha muda para o céu da noite.'},
  {id:'praia',kind:'tema',name:'Tema Praia na trilha',price:80,tag:'A trilha ganha areia e sol.'},
  {id:'floresta',kind:'tema',name:'Tema Floresta na trilha',price:80,tag:'A trilha fica verde.'},
- {id:'pipa',kind:'skin',season:0,name:'Pipa da temporada',price:50,tag:'Só na Temporada do Dia das Crianças. Depois volta na coleção, mais cara.'},
- {id:'lupa',kind:'skin',season:1,name:'Lupa anti-golpe',price:50,tag:'Só na Temporada da Black Friday. Depois volta na coleção, mais cara.'},
- {id:'chapeu',kind:'skin',season:2,name:'Chapéu de férias',price:50,tag:'Só na Temporada das Férias. Depois volta na coleção, mais cara.'},
  {id:'g-vinicius',kind:'guia',char:'vinicius',name:'Vinicius como guia',price:150,tag:'Ele comenta suas respostas no lugar do guia da faixa.'},
  {id:'g-leticia',kind:'guia',char:'leticia',name:'Letícia como guia',price:200,tag:'Ela comenta suas respostas no lugar do guia da faixa.'},
  {id:'feira',kind:'area',name:'Feira da Cidade',price:200,tag:'Nova área com uma lição sobre troco e preço por quilo.'},
  {id:'oficina',kind:'area',name:'Oficina do Vinicius',price:300,tag:'Nova área com uma lição sobre custo, preço e lucro.'},
- {id:'medalha',kind:'skin',name:'Broche de estrela',price:40,tag:'Um broche de estrela para enfeitar o Tiko.'}, // v4.5.2 (P6): era a Medalha do Ritmo, prêmio do 1º marco (curadoria: medalha não se compra); preço provisório (Head GD 19/11, até a planilha K) e texto provisório
  {id:'g-bia',kind:'guia',char:'bia',name:'Bia como guia',price:150,tag:'Ela comenta suas respostas no lugar do guia da faixa.'}, // v4.5.2 (P6): era prêmio do 2º marco; preço provisório (Head GD 19/11); com os guias por etapa, não aparece na Loja
  {id:'moldura',kind:'skin',name:'Moldura dourada',price:60,tag:'Uma moldura dourada para o Tiko.'} // v4.5.2 (P6): era prêmio do 3º marco; preço provisório (Head GD 19/11, até a planilha K) e texto provisório
 ];
@@ -4857,9 +4942,26 @@ const ESCADA={4:0.04,8:0.09,12:0.15};     // Escada de prazos: taxa maior para p
 // v2.7: durante o piloto (4 semanas) os ciclos são mais curtos, para as famílias verem juros e marcos dentro dele.
 // Vale também no modo de teste, para a equipe ver o mesmo que as famílias. Depois do piloto, trocar CICLO_CURTO para false.
 const CICLO_CURTO=true;
-const ESCADA_PILOTO={1:0.04,2:0.09,3:0.15};
+// v4.6 (especificação do mínimo antes dos convites, adendo 3): prazos curtos com taxas reduzidas (~12–15% ao ano com "1 semana = 1 mês")
+const ESCADA_PILOTO={1:0.01,2:0.02,3:0.035};
+const ESCADA_PILOTO_V1={1:0.04,2:0.09,3:0.15}; // taxa prometida aos lotes plantados antes da v4.6
 const escadaPrazos=()=>CICLO_CURTO?ESCADA_PILOTO:ESCADA;
 const taxaEscada=p=>({...ESCADA,...ESCADA_PILOTO})[p]||0;
+// cada lote rende a taxa prometida quando foi plantado (l.r); os de antes da v4.6 mantêm a tabela antiga
+const taxaLote=l=>l&&l.r!=null?l.r:(({...ESCADA,...ESCADA_PILOTO_V1})[l&&l.prazo]||0);
+// v4.6 (item 5): teto de 1,5× no conserto e na parcela atrasada
+const TETO_ATRASO=1.5;
+const novoConserto=(nome,v)=>({nome,valor:v+5,orig:v,desde:S.week});
+// v4.7 (decisão da Head de Game Design, 19/11): imprevisto novo com conserto pendente SOMA ao conserto que já existe (valor e orig
+// somados; desde fica o mais antigo). Antes, o novo substituía o antigo e a dívida sumia. Devolve o conserto e se somou.
+function marcarConserto(nome,v){const n=novoConserto(nome,v),c=S.conserto;
+  if(!c){S.conserto=n;return {c:n,somou:false}}
+  const desdes=[c.desde,n.desde].filter(x=>x!=null);
+  S.conserto={nome:c.nome===n.nome?c.nome:TXT_CONSERTO_NOMES(c.nome,n.nome),valor:(+c.valor||0)+n.valor,orig:(+(c.orig==null?c.valor:c.orig)||0)+n.orig,desde:desdes.length?Math.min(...desdes):S.week};
+  return {c:S.conserto,somou:true}}
+// textos provisórios (passam pela Copy)
+const TXT_CONSERTO_NOMES=(a,b)=>a+' e '+b;
+const TXT_CONSERTO_SOMADO=c=>`O conserto novo foi somado ao que já esperava: agora são ${c.valor} Sementes.`;
 const CICLO_ARV=()=>CICLO_CURTO?2:4;
 const marcoReq=mk=>CICLO_CURTO?mk/2:mk;
 const TETO={'5-7':1000,'8-10':1000,'11-13':3000,'14-17':10000};
@@ -4871,17 +4973,17 @@ const IMPREVISTOS=[['O guarda-chuva do Tiko rasgou',15],['A cerca da Casa do Clu
 
 /* ---------- Estado ---------- */
 const KEY='mdc-trilha-v3';
-function fresh(){return {faixa:null,estrelas:0,ritmo:0,recorde:0,ritmoMeta:2,descanso:1,week:1,day:1,dias:{},semanasSemJogar:0,
+function fresh(){return {v:ESTADO_V,faixa:null,estrelas:0,ritmo:0,recorde:0,ritmoMeta:2,descanso:1,week:1,day:1,dias:{},semanasSemJogar:0,
   done:{},missions:{},selos:{},pots:{agora:0,reserva:0},bank:{cofrinho:0,arvore:0,lots:[],depositado:0,juros:0},
   aReceber:0,receberLog:[],mutirao:{total:0,meta:150,nivel:1,meu:0,familia:0},regra:{agora:50,reserva:20,sonho:20,compartilhar:10},rega:0,
   owned:{},equip:{},guide:null,wish:{},sonhoMeta:null,parcelas:[],history:[{w:1,total:0,dep:0}],areasDone:{},nextLot:1,
   folhas:0,flores:0,regaDia:0,perguntaDia:0,marcos:{},conserto:null,
   acc:{},obs:{},tempo:{},extra:{},limite:0,recado:null,visitas:'familia',pulou:{},nivelInicial:0,perfil:null,rev:{},grau:{},grauDia:{},
-  teste:false,inicio:null,codigo:'',boasVindas:false,diversao:{},regraMudou:0,licoesIni:0,foraLog:[],nuvem:{}}}
+  teste:false,inicio:null,codigo:'',boasVindas:false,diversao:{},regraMudou:0,licoesIni:0,foraLog:[],nuvem:{},avisos:{},selinhosDevolvidos:null}}
 let S=fresh();
-try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
-// v3.7 (feedback 24): o Banco tem 4 potes, cada um num lugar só. O antigo Cofrinho do Sonho passa para a Árvore; o Cofrinho agora é a casa da Reserva.
-if(S.bank&&S.bank.cofrinho>0){S.bank.arvore+=S.bank.cofrinho;S.bank.cofrinho=0}
+// v4.7 (R1): carga com versão, cadeia de migrações e junção profunda (06z-estado-versao.js). A migração solta da v3.7
+// (Cofrinho do Sonho → Árvore) agora é a 0 → 1 da cadeia. Antes de gravar um save migrado, guarda o original em KEY+'.bak'.
+try{const raw=localStorage.getItem(KEY);if(raw){const r=carregarEstado(JSON.parse(raw),fresh());S=r.S;if(r.migrou){try{localStorage.setItem(KEY+'.bak',raw)}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let TAB='trilha';
 
@@ -4927,7 +5029,7 @@ let UV=()=>UNITS.filter(unidadeVisivel); // v4.4: let para o 29-trilhas-faixa.js
 let NODES=[],LESSONS=[];
 function rebuildNodes(){NODES=[];UV().forEach(u=>{u.lessons.filter(visivel).forEach(l=>NODES.push({kind:'lesson',u,l,id:l.id}));NODES.push({kind:'mission',u,id:u.id+'m'});NODES.push({kind:'grau',u,id:u.id+'g'})});LESSONS=NODES.filter(n=>n.kind==='lesson')}
 rebuildNodes();
-const nomeMesada=()=>faixa().id==='14-17'?'Dia do Pagamento':'Dia da Mesada';
+const nomeMesada=()=>faixa().id==='14-17'?'Dia do Pagamento':'Dia dos Potes'; // v4.6 (D6): era "Dia da Mesada"
 const nextLesson=()=>LESSONS.find(n=>!S.done[n.id]);
 const unitLessonsDone=u=>u.lessons.filter(visivel).every(l=>S.done[l.id]);
 const grauDe=u=>unitLessonsDone(u)?Math.max(1,S.grau[u.id]||1):0;
@@ -4971,6 +5073,9 @@ function render(){
 
 /* ---------- Área dos responsáveis ---------- */
 let paisOk=false,gateQ=null,pinReset=false;
+// v4.6 (item 2, D5): o adulto responde o ano em que nasceu (18 a 100 anos atrás). O ano não é guardado.
+const TXT_PIN_PERGUNTA='Para confirmar que é um adulto: em que ano você nasceu?'; // Copy, A31 (25/11): o ano só confere a idade e nunca é salvo
+const anoAdultoOk=r=>{const s=String(r||'').trim(),y=+s,a=new Date().getFullYear();return /^\d{4}$/.test(s)&&y>=a-100&&y<=a-18};
 const tempoHoje=()=>S.tempo[dayAbs()]||0;
 const limiteHoje=()=>S.limite?S.limite+(S.extra[dayAbs()]||0):0;
 // v2.7: tempo medido de verdade (até a v3.9.2 havia também um limite ligado por padrão: 30 min para 5-10, 45 min para 11-13):
@@ -5001,10 +5106,10 @@ function viewPais(){
     if(S.pin&&!pinReset)return `<div class="card"><div class="eyebrow">Área dos responsáveis</div><h3>Só para adultos</h3><p>Digite o PIN de 4 números que o adulto criou.</p>
       <div class="btns"><input id="gate" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" style="${inp}">
       <button class="sbtn dark" data-act="gate">Entrar</button><button class="sbtn" data-act="pinEsqueci">Esqueci o PIN</button></div></div>`;
-    if(!gateQ){const a=12+Math.floor(Math.random()*17),b=3+Math.floor(Math.random()*7);gateQ={a,b}} // v3.10 (feedback 45): 2 algarismos × 1 algarismo (12 a 28 × 3 a 9)
+    if(!gateQ)gateQ={tipo:'ano'}; // v4.6 (item 2, D5): pergunta que a criança não responde sozinha, no lugar da conta de multiplicação
     return `<div class="card"><div class="eyebrow">Área dos responsáveis</div><h3>${S.pin?'Criar um PIN novo':'Primeiro acesso: crie o PIN dos responsáveis'}</h3>
-      <p>Esta área é só para adultos. Responda a conta e crie um PIN de 4 números, que a criança não deve saber.</p>
-      <div class="rule-row" style="border:0"><label for="gate">Quanto é ${gateQ.a} × ${gateQ.b}?</label><input id="gate" type="number" inputmode="numeric" aria-label="Resposta da conta" style="${inp};letter-spacing:0"></div>
+      <p>Esta área é só para adultos. Responda e crie um PIN de 4 números, só seu.</p>
+      <div class="rule-row" style="border:0"><label for="gate">${TXT_PIN_PERGUNTA}</label><input id="gate" type="number" inputmode="numeric" aria-label="${TXT_PIN_PERGUNTA}" style="${inp};letter-spacing:0"></div>
       <div class="rule-row" style="border:0"><label for="pin-novo">PIN de 4 números</label><input id="pin-novo" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" style="${inp}"></div>
       <div class="btns"><button class="sbtn dark" data-act="gate">Criar PIN e entrar</button></div></div>`;
   }
@@ -5018,8 +5123,8 @@ function viewPais(){
       <select data-obs="${i}" aria-label="O que eu observei em ${l.nome}"><option value="">O que eu observei…</option>${NIVEIS.map((t,k)=>`<option value="${k}" ${S.obs[i]===k?'selected':''}>${t}</option>`).join('')}</select></div>`}).join('');
   return `<div class="card"><div class="cast" style="float:right;margin:0 0 6px 10px">${av('natty',48)}${av('rodrigo',48)}</div><div class="eyebrow">Área dos responsáveis · ${f.name}</div><h3>O que está acontecendo na trilha</h3>
     <p>Este painel mostra conceitos, missões e conversas. Ele não mostra erros nem compara com outras crianças. Se uma etapa ainda não fez sentido, volte uma coluna: a aprendizagem não precisa correr.</p></div>
-  <div class="card" style="border-color:var(--turq)"><div class="eyebrow">Piloto · diário semanal</div><h4>Resumo da semana ${S.week}</h4>
-    <p>${MODO_PROPOSTA?'Nesta proposta local, este resumo não é enviado e não há cópia de segurança.':'Com internet, este resumo vai sozinho para a equipe do piloto, junto com uma cópia de segurança do progresso.'} Ele não tem nome nem dado pessoal: só o que aconteceu no jogo. Se preferir, copie e cole no diário semanal.</p>
+  <div class="card" style="border-color:var(--turq)"><div class="eyebrow">Teste aberto · diário semanal</div><h4>Resumo da semana ${S.week}</h4>
+    <p>${(MODO_PROPOSTA||!envioLiberado())?'Nesta versão, este resumo não é enviado e não há cópia de segurança: tudo fica neste aparelho. Se quiser, copie ou mande pelo WhatsApp.':'Com internet, este resumo vai sozinho para a equipe do teste aberto, junto com uma cópia de segurança do progresso.'} Ele não tem nome nem dado pessoal: só o que aconteceu no jogo. Se preferir, copie e cole no diário semanal.</p>
     <div class="rule-row" style="border:0"><label for="codigo">Código da família</label><input id="codigo" maxlength="10" value="${S.codigo||''}" placeholder="Ex.: F07" autocomplete="off" style="font:inherit;border:2px solid var(--border);border-radius:12px;padding:6px 10px;width:120px;text-transform:uppercase"></div>
     <p style="margin:4px 0 0;font-size:14px;color:var(--muted)" id="nuvem-status">${nuvemStatus()}</p>
     ${nuvemAtiva()&&S.nuvem&&S.nuvem.seg?`<p style="margin:6px 0 0;font-size:14px">Código de recuperação: <b style="letter-spacing:.06em;font-family:ui-monospace,Consolas,monospace">${segredoVisivel(S.nuvem.seg)}</b> · anote junto com o código da família, para trocar de aparelho sem perder nada.</p>`:''}
@@ -5033,7 +5138,7 @@ function viewPais(){
       <div class="row-sb"><span>Objetivos alcançados</span><b>${UV().filter(unitLessonsDone).length} de ${UV().length}</b></div>
       <div class="row-sb"><span>Domínio em Prata · Ouro</span><b>${UV().filter(u=>grauDe(u)>=2).length} · ${UV().filter(u=>grauDe(u)>=3).length}</b></div>
       <div class="row-sb"><span>Selos de Competência</span><b>${Object.keys(S.selos).length} de ${UV().length}</b></div>
-      <div class="row-sb"><span>Mesada do jogo a receber</span><b>${f0(S.aReceber)} Sementes</b></div></div>
+      <div class="row-sb"><span>Sementes para o ${nomeMesada()}</span><b>${f0(S.aReceber)} Sementes</b></div></div>
     <div class="card"><div class="eyebrow">Pergunta da semana</div><h4>Para o jantar ou o caminho da escola</h4>
       <p style="font-size:17px;color:var(--navy);font-weight:600;margin-top:6px">"${PERGUNTA[uAtual.id]}"</p>
       <p style="margin-top:6px">Ela vem da missão "${uAtual.title}", que é o que está sendo estudado agora. Pergunte antes de explicar e deixe a decisão com a criança.</p></div>
@@ -5081,7 +5186,7 @@ function viewSide(){
     <div class="card"><div class="eyebrow">${nomeMesada()}</div><h4>${f0(S.aReceber)} Sementes a receber</h4><p>As Sementes chegam na hora: ao terminar uma lição, missão ou desafio, você divide nos potes.</p></div>
     ${piloto()?'':`<div class="card test">
       <h4>Modo de teste</h4>
-      <p>No modo piloto, os dias passam pelo calendário. Aqui, os botões fazem o tempo andar: no 7º dia vira a semana, chega a Mesada, a Árvore rende a cada 2 semanas e os imprevistos aparecem. Toque 5 vezes em "v${BUILD.versao}${BUILD.proposta?'-proposta':''}", no topo, para voltar ao modo piloto.</p>
+      <p>No teste aberto, os dias passam pelo calendário. Aqui, os botões fazem o tempo andar: no 7º dia vira a semana, chega o ${nomeMesada()}, a Árvore rende a cada 2 semanas e os imprevistos aparecem. Toque 5 vezes em "v${BUILD.versao}${BUILD.proposta?'-proposta':''}", no topo, para voltar ao modo piloto.</p>
       <div class="btns"><button class="sbtn dark" data-act="nextday">Avançar um dia</button><button class="sbtn" data-act="advance">Ir para a próxima semana</button><button class="sbtn" data-act="reset">Recomeçar</button></div>
     </div>`}
     <div class="card">
@@ -5116,40 +5221,35 @@ const EVENTOS=[
  {w:4,nome:'Festival do Imprevisto',tema:'reserva e imprevistos',premio:'guardachuva',premioNome:'Guarda-chuva da Reserva',loja:'botas',lojaNome:'Botas de chuva'}
 ];
 const EVENTO_META=3, EVENTO_PRECO=40, MISSAO_SEMENTES=2, MEDALHA_PONTOS=15;
-Object.assign(ACC,{
- cesta:'<svg viewBox="0 0 48 48"><path d="M8 20h32l-4 20H12z" fill="#C98A3D"/><path d="M14 20a10 10 0 0 1 20 0" fill="none" stroke="#8A5A22" stroke-width="3"/><circle cx="18" cy="18" r="4" fill="#C8462F"/><circle cx="28" cy="17" r="4" fill="#2E8B57"/></svg>',
- avental:'<svg viewBox="0 0 48 48"><path d="M14 10h20v8l6 4v22H8V22l6-4z" fill="#FFC12E"/><rect x="18" y="26" width="12" height="8" rx="2" fill="#C8462F"/></svg>',
- bandeira:'<svg viewBox="0 0 48 48"><rect x="10" y="6" width="3" height="38" fill="#09274D"/><path d="M13 8h24l-6 7 6 7H13z" fill="#12B8BB"/></svg>',
- cofrebolso:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="16" ry="12" fill="#E86A9B"/><rect x="20" y="14" width="8" height="3" rx="1.5" fill="#09274D"/><circle cx="32" cy="25" r="2" fill="#09274D"/></svg>',
- escudo:'<svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="#2F6FD6"/><path d="M17 23l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- capa:'<svg viewBox="0 0 48 48"><path d="M24 6l14 10-4 26H14l-4-26z" fill="#7A5230"/><path d="M16 16h16v4H16z" fill="#4A2F18"/></svg>',
- guardachuva:'<svg viewBox="0 0 48 48"><path d="M4 24a20 16 0 0 1 40 0z" fill="#C8462F"/><path d="M24 24v14a4 4 0 0 1-8 0" fill="none" stroke="#09274D" stroke-width="3"/></svg>',
- botas:'<svg viewBox="0 0 48 48"><path d="M10 8h10v22h8v10H10z" fill="#FFC12E"/><path d="M28 8h10v32h-8V30h-2z" fill="#E8A317"/></svg>'
-});
-EVENTOS.forEach(e=>{SHOP.push({id:e.loja,kind:'skin',evento:e.w,name:e.lojaNome,price:EVENTO_PRECO,tag:`Só durante a ${e.nome}. Quando o evento acaba, ele sai da Loja e não volta.`});
-  SHOP.push({id:e.premio,kind:'skin',premio:e.w,name:e.premioNome,price:0,tag:`Prêmio exclusivo da ${e.nome}. Só tem quem completou o evento.`})});
+// v4.7 (M3): os itens de evento eram selinhos do Tiko (cesta, avental, bandeira, ...) e saíram da Loja. O prêmio do evento é só +EVENTO_ESTRELAS Estrelas.
+const EVENTO_ESTRELAS=10;
 function resumoEscassez(){const ini=(S.week-1)*7+1,fim=S.week*7,ev=(S.ev||[]).filter(e=>e[0]>=ini&&e[0]<=fim);const e=eventoAtual(),k=mesChave();
   return `Missões do dia nesta semana: ${ev.filter(x=>x[2]==='missao_dia').length} · pontos do mês: ${(S.pontosMes||{})[k]||0} de ${MEDALHA_PONTOS}${(S.medalhas||[]).includes(k)?' (medalha conquistada)':''} · evento: ${e?`${e.nome}, ${Math.min(EVENTO_META,licoesNaSemana())} de ${EVENTO_META}${evData()[e.w]?', prêmio recebido':''}`:'nenhum'}`}
-const eventoAtual=()=>EVENTOS.find(e=>e.w===S.week)||null;
+// v4.6 (item 6): chave de emergência. Hoje fica ligada (exceção do Rodrigo); com false, os eventos com prazo (contagem e "não volta") somem
+let EVENTOS_COM_PRAZO=true;
+const eventoAtual=()=>EVENTOS_COM_PRAZO?(EVENTOS.find(e=>e.w===S.week)||null):null;
 const evData=()=>S.evt||(S.evt={});
 const diasFimSemana=()=>8-S.day; // inclui hoje
 const prazoTxt=n=>faixa().id==='5-7'?(n<=1?'acaba hoje, quando chegar a hora de dormir':`faltam ${n} noites`):(n<=1?'termina hoje':`termina em ${n} dias`);
 function licoesNaSemana(){const ini=(S.week-1)*7+1,fim=S.week*7;return new Set((S.ev||[]).filter(e=>e[0]>=ini&&e[0]<=fim&&(e[2]==='licao'||e[2]==='treino')).map(e=>e[3])).size}
-function premioEvento(e,auto){const d=evData();if(d[e.w])return false;d[e.w]=true;S.owned[e.premio]=true;S.equip[e.premio]=true;S.estrelas+=10;evento('evento_premio',e.premio+(auto?':auto':''));return true}
+function premioEvento(e,auto){const d=evData();if(d[e.w])return false;d[e.w]=true;S.estrelas+=EVENTO_ESTRELAS;evento('evento_premio','estrelas:'+e.w+(auto?':auto':''));return true}
+// textos provisórios (b2 do Parecer da Copy de 25/11; o 5–7 usa a forma curta)
+const TXT_EVENTO_PREMIO=()=>faixa().id==='5-7'?'Ganhe Estrelas neste evento! ⭐':'O prêmio deste evento são as <b>Estrelas da temporada</b>.';
+const TXT_EVENTO_GANHOU=e=>`${e.nome}: você completou o evento e ganhou ${EVENTO_ESTRELAS} Estrelas.`;
+const TXT_EVENTO_FIM=e=>`${e.nome} terminou. Na próxima semana tem outro evento.`;
 function fecharEvento(ev){const e=eventoAtual();if(!e)return;
-  if(!evData()[e.w]&&licoesNaSemana()>=EVENTO_META){premioEvento(e,true);ev.push(`${e.nome}: você completou o evento e ganhou ${e.premioNome}.`)}
-  else if(!evData()[e.w])ev.push(`${e.nome} terminou. ${e.premioNome} e ${e.lojaNome} não voltam, mas na próxima semana tem outro evento.`)}
+  if(!evData()[e.w]&&licoesNaSemana()>=EVENTO_META){premioEvento(e,true);ev.push(TXT_EVENTO_GANHOU(e))}
+  else if(!evData()[e.w])ev.push(TXT_EVENTO_FIM(e))}
 function eventoCard(){
   const e=eventoAtual();
-  if(!e)return S.week>EVENTOS.length?`<div class="evento"><div class="eyebrow">Eventos</div><p>Os eventos do piloto acabaram. Novos eventos chegam nas próximas versões do jogo.</p></div>`:'';
+  if(!e)return S.week>EVENTOS.length?`<div class="evento"><div class="eyebrow">Eventos</div><p>Os eventos do teste aberto acabaram. Novos eventos chegam nas próximas versões do jogo.</p></div>`:'';
   const n=diasFimSemana(),feitas=Math.min(EVENTO_META,licoesNaSemana()),ok=!!evData()[e.w],pode=feitas>=EVENTO_META&&!ok;
   const kids=faixa().id==='5-7';
-  return `<div class="evento"><div class="ev-top"><div><div class="eyebrow">Evento da semana · ${prazoTxt(n)}</div><h3>${e.nome}</h3><p>Tema: ${e.tema}. ${kids?'Sem pressa: uma lição por dia já chega.':'Faça '+EVENTO_META+' lições nesta semana para ganhar o prêmio exclusivo.'}</p></div>
-    <div class="ev-premio" aria-hidden="true">${ACC[e.premio]}</div></div>
+  return `<div class="evento"><div class="ev-top"><div><div class="eyebrow">Evento da semana · ${prazoTxt(n)}</div><h3>${e.nome}</h3><p>Tema: ${e.tema}. ${kids?'Sem pressa: uma lição por dia já chega.':'Faça '+EVENTO_META+' lições nesta semana para ganhar o prêmio.'}</p></div>
+    <div class="ev-premio" aria-hidden="true">${I.star}</div></div>
     <div class="ev-bar"><i style="width:${feitas/EVENTO_META*100}%"></i></div>
-    <div class="row-sb"><span>${feitas} de ${EVENTO_META} lições · prêmio: <b>${e.premioNome}</b> + 10 Estrelas</span>
+    <div class="row-sb"><span>${feitas} de ${EVENTO_META} lições · ${TXT_EVENTO_PREMIO()}</span>
     ${ok?'<span class="sbtn dark" aria-disabled="true">Prêmio recebido</span>':`<button class="sbtn ${pode?'pri':''}" data-act="evPremio" ${pode?'':'disabled'}>${pode?'Receber prêmio':'Ainda não'}</button>`}</div>
-    <p class="ev-loja">Na Loja, só nesta semana: <b>${e.lojaNome}</b> (${EVENTO_PRECO} Sementes). ${S.owned[e.loja]?'Já é seu.':'Depois ele não volta.'}</p>
     <details class="ev-porque"><summary>Por que tem prazo?</summary><p>Isso se chama escassez: um prazo curto faz a gente querer agir rápido. Aqui é só um jogo. Lojas de verdade usam o mesmo truque ("só hoje!", "últimas unidades"). Antes de comprar, vale perguntar: eu queria isso antes de ver o prazo?</p></details></div>`;
 }
 /* Missões do dia */
@@ -5178,7 +5278,7 @@ function receberMissao(id){
   d.rec[id]=true;receber(MISSAO_SEMENTES,'Missão do dia');const k=mesChave(),pm=S.pontosMes||(S.pontosMes={});pm[k]=(pm[k]||0)+1;
   evento('missao_dia',id);const med=S.medalhas||(S.medalhas=[]);
   if(pm[k]>=MEDALHA_PONTOS&&!med.includes(k)){med.push(k);S.estrelas+=20;evento('medalha_mes',k);celebrar(`Medalha de ${mesNome(k)}!`,`Você completou ${MEDALHA_PONTOS} missões do dia neste mês. +20 Estrelas.`,MEDALHA_SVG)}
-  else toast(`+${MISSAO_SEMENTES} Sementes para a Mesada.`);
+  else toast(`+${MISSAO_SEMENTES} Sementes para o ${nomeMesada()}.`);
   save();render();tone(true);
 }
 function missoesCard(){
@@ -5210,14 +5310,16 @@ function dispositivo(){
   return {tipo,so,navegador:navg,app,tela:`${screen.width}x${screen.height}`,idioma:navigator.language||''};
 }
 const versaoTxt=()=>((document.querySelector('.brand .ver')||{}).textContent||'').replace(/ · teste$/,'');
+// v4.6 (adendo 5): o servidor recebe a idade em faixas de 2 anos, não a idade exata
+const faixaIdade2=i=>{i=+i;if(!i)return null;if(i>=18)return '18+';if(i>=17)return '17';const a=i%2?i:i-1;return a+'-'+(a+1)};
 let jogOcupado=false;
 async function sincronizarJogador(o={}){
-  if(!S.faixa||S.teste||jogOcupado)return;const j=jogador();if(!j.envio||!NUVEM.key||/KEY_AQUI/.test(NUVEM.key))return;
+  if(!S.faixa||S.teste||jogOcupado)return;const j=jogador();if(!envioOn(j)||!NUVEM.key||/KEY_AQUI/.test(NUVEM.key))return;
   if(!o.force&&j.ultimo&&Date.now()-j.ultimo<JOG_MIN)return;
   jogOcupado=true;
   try{
     const p=S.perfilJog||{};
-    await rpc('jogador_atualizar',{p_id:j.id,p_segredo:j.seg,p_perfil:{faixa:S.faixa,perfil:S.perfil||null,idade:p.idade||null,genero:p.genero||null,uf:p.uf||null,origem:p.origem||null,dispositivo:dispositivo(),versao:versaoTxt()}},o.keepalive); // v4.5.2 (C5): sem o código da família
+    await rpc('jogador_atualizar',{p_id:j.id,p_segredo:j.seg,p_perfil:{faixa:S.faixa,perfil:S.perfil||null,idade:faixaIdade2(p.idade),genero:p.genero||null,uf:p.uf||null,origem:p.origem||null,dispositivo:dispositivo(),versao:versaoTxt()}},o.keepalive); // v4.5.2 (C5): sem o código da família
     const dj=Object.assign({},o.dados||dadosResumo());if(typeof dj.texto==='string')dj.texto=dj.texto.split('\n').map(l=>/^Família: /.test(l)?l.replace(/^Família: [^·]*· /,''):l).join('\n'); // v4.5.2 (C5): sem "Família: F07" no canal do jogador
     await rpc('jogador_enviar',{p_id:j.id,p_segredo:j.seg,p_semana:o.semana||S.week,p_dados:dj},o.keepalive);
     j.ultimo=Date.now();j.erro='';save();
@@ -5228,24 +5330,32 @@ async function sincronizarJogador(o={}){
 {const _sn=sincronizarNuvem;sincronizarNuvem=function(o){try{sincronizarJogador(o||{})}catch(e){}return _sn.apply(this,arguments)}}
 async function desligarEnvio(){
   const j=jogador();j.envio=false;save();render();
+  if(!envioLiberado()){toast('Pronto: este aparelho não envia dados.');return} // nada saiu daqui, nada a apagar no servidor
   try{await rpc('jogador_apagar',{p_id:j.id,p_segredo:j.seg});toast('Envio desligado. Os dados deste jogo foram apagados do servidor.')}
   catch(e){toast('Envio desligado. Não deu para apagar agora (sem internet?); tentamos de novo quando você abrir o jogo.');j.apagarPendente=true;save()}
 }
-function ligarEnvio(){const j=jogador();j.envio=true;j.apagarPendente=false;j.ultimo=0;save();render();sincronizarJogador({force:true});toast('Envio ligado. Obrigado por ajudar a melhorar o jogo.')}
+function ligarEnvio(){if(!envioLiberado()){toast(TXT_ENVIO_TRAVADO);return}const j=jogador();j.envio=true;j.apagarPendente=false;j.ultimo=0;save();render();sincronizarJogador({force:true});toast('Envio ligado. Obrigado por ajudar a melhorar o jogo.')}
 async function apagarPendente(){const j=S.jog;if(!j||!j.apagarPendente||j.envio)return;try{await rpc('jogador_apagar',{p_id:j.id,p_segredo:j.seg});j.apagarPendente=false;save()}catch(e){}}
+// v4.6 (itens 3 e 7): o que mais acontece com os dados, fiel ao mapa de dados v4.5.2. Textos provisórios: vão à Copy pela Estratégia.
+const TXT_DADOS_EXTRA=`<ul>
+  <li><b>Famílias do teste aberto</b> (com código da família): o resumo da semana vai também para a equipe do teste aberto, junto com uma cópia de segurança do progresso. A cópia não leva o PIN, os apelidos, os recados nem os nomes dos prêmios.</li>
+  <li><b>Lembretes:</b> se ligados, o aparelho fica inscrito no serviço de avisos do próprio navegador, ligado ao número do jogo. Desligar apaga a inscrição.</li>
+  <li><b>Serviços usados pelo jogo:</b> o site fica no GitHub Pages, as letras vêm do Google Fonts e os dados ficam no Supabase, em São Paulo.</li></ul>
+  <p><b>Para apagar os dados do servidor,</b> peça pelo WhatsApp; apagamos em até 3 dias. Se ninguém pedir, os dados são apagados 12 meses depois da última vez que o jogo foi usado.</p>`;
 function privacidadeModal(){
   const j=jogador(),m=modal(`<h2>Como usamos os dados</h2>
     <p>Para melhorar o jogo, ele envia para a equipe do Missão Dinheiro Club, sem nome:</p>
     <ul><li>um número de identificação criado pelo próprio jogo, sem ligação com nome, e-mail ou telefone;</li>
     <li>o tipo de aparelho (celular, tablet ou computador), o sistema, o navegador e se o jogo foi instalado;</li>
-    <li>a faixa de idade escolhida e, se vocês informarem, idade, gênero, estado e como conheceram o jogo;</li>
+    <li>a faixa de idade escolhida e, se um adulto informar na Área dos responsáveis, gênero, estado e como conheceram o jogo (tudo opcional);</li>
     <li>o resumo de cada semana: dias de prática, lições, tempo de uso, missões, eventos e, para cada pergunta, quantas vezes foi respondida, se acertou de primeira, se usou dica, calculadora ou leitura em voz alta, e o tempo. Não vão nomes nem o texto das perguntas e das respostas.</li></ul>
     <p>Não coletamos nome, e-mail, telefone, foto, localização exata nem dados financeiros reais. Os dados não são vendidos nem usados para anúncios.</p>
-    <p>Envio: <b>${j.envio?'ligado':'desligado'}</b>. Ao desligar, o jogo para de enviar e pede para apagar do servidor tudo o que veio deste aparelho.</p>
-    <div class="row"><button class="btn" id="pv-ok">Fechar</button>${j.envio?'<button class="sbtn" id="pv-off">Desligar envio</button>':'<button class="sbtn pri" id="pv-on">Ligar envio</button>'}<button class="sbtn" id="pv-perfil">Editar perfil</button></div>`);
+    ${TXT_DADOS_EXTRA}
+    ${envioLiberado()?'':`<p><b>${TXT_ENVIO_TRAVADO}</b></p>`}<p>Envio: <b>${envioOn(j)?'ligado':'desligado'}</b>. Ao desligar, o jogo para de enviar e pede para apagar do servidor tudo o que veio deste aparelho.</p>
+    <div class="row"><button class="btn" id="pv-ok">Fechar</button>${envioOn(j)?'<button class="sbtn" id="pv-off">Desligar envio</button>':'<button class="sbtn pri" id="pv-on">Ligar envio</button>'}<button class="sbtn" id="pv-perfil">Ajude a melhorar o jogo (na Área)</button></div>`);
   m.querySelector('#pv-ok').onclick=()=>m.remove();
   const off=m.querySelector('#pv-off'),on=m.querySelector('#pv-on');if(off)off.onclick=()=>{m.remove();desligarEnvio()};if(on)on.onclick=()=>{m.remove();ligarEnvio()};
-  m.querySelector('#pv-perfil').onclick=()=>{m.remove();perfilModal(true)};
+  m.querySelector('#pv-perfil').onclick=()=>{m.remove();irParaArea()}; // v4.7: leva à Área dos responsáveis (Ajude a melhorar o jogo)
 }
 const UFS='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 function perfilModal(forcar){
@@ -5260,15 +5370,15 @@ function perfilModal(forcar){
     <label class="pf">Estado<select id="pf-uf">${op('','Escolha',p.uf)}${UFS.map(u=>op(u,u,p.uf)).join('')}</select></label>
     <label class="pf">Como conheceu o jogo<select id="pf-orig">${op('','Escolha',p.origem)}${op('equipe','Equipe do projeto',p.origem)}${op('escola','Escola',p.origem)}${op('familia_amigos','Família ou amigos',p.origem)}${op('redes','Redes sociais',p.origem)}${op('outro','Outro',p.origem)}</select></label>
     <div class="row"><button class="btn" id="pf-ok">Salvar</button><button class="sbtn" id="pf-nao">Agora não</button></div>
-    <p class="pf-nota">Dá para mudar depois em "Como usamos os dados", no rodapé.</p>`);
+    <p class="pf-nota">Dá para mudar depois na Área dos responsáveis.</p>`);
   m.querySelector('#pf-nao').onclick=()=>{m.remove();render()};
   m.querySelector('#pf-ok').onclick=()=>{const idade=parseInt(m.querySelector('#pf-idade').value,10);
     S.perfilJog={idade:idade>=3&&idade<=110?idade:null,genero:m.querySelector('#pf-gen').value||null,uf:m.querySelector('#pf-uf').value||null,origem:m.querySelector('#pf-orig').value||null};
     save();m.remove();render();jogador().ultimo=0;sincronizarJogador({force:true});toast('Obrigado!')};
 }
 function rodapeDados(){const j=jogador();
-  return `<footer class="rodape-dados"><span>${j.envio?'Este jogo envia dados de uso sem nome para melhorar a experiência.':'O envio de dados de uso está desligado neste aparelho.'}</span>
-    <button class="linkbtn" data-dados="ver">Como usamos os dados</button>${j.envio?'<button class="linkbtn" data-dados="off">Desligar envio</button>':'<button class="linkbtn" data-dados="on">Ligar envio</button>'}</footer>`}
+  return `<footer class="rodape-dados"><span>${envioOn(j)?'Este jogo envia dados de uso sem nome para melhorar a experiência.':'O envio de dados de uso está desligado neste aparelho.'}</span>
+    <button class="linkbtn" data-dados="ver">Como usamos os dados</button>${envioOn(j)?'<button class="linkbtn" data-dados="off">Desligar envio</button>':'<button class="linkbtn" data-dados="on">Ligar envio</button>'}</footer>`}
 {const _r=render;render=function(){const out=_r.apply(this,arguments);
   if(S.faixa&&app&&!app.querySelector('.rodape-dados')){app.insertAdjacentHTML('beforeend',rodapeDados());
     app.querySelectorAll('[data-dados]').forEach(b=>b.onclick=()=>({ver:privacidadeModal,off:desligarEnvio,on:ligarEnvio})[b.dataset.dados]())}
@@ -5333,6 +5443,8 @@ function abrirMaterial(id){
   return r}}
 /* MATERIAIS-FIM */
 
+/* v4.7 (Curadoria, 25/11): o mesmo nome em todo lugar que a criança lê; os ids (entrada, saida) ficam iguais */
+const NOME_DESAFIO=m=>m==='entrada'?'Mostre o que você já sabe':'Mostre o que você aprendeu';
 /* AVALIACAO-INICIO · v3.2: Desafio de entrada e Desafio de saída dentro do jogo (casos novos, que não são lições).
    Formas A e B equivalentes; a ordem alterna pelo ID anônimo. Sem mostrar certo/errado (é medida, não aula).
    Cada caso: escolha (0/1) + "por quê" escolhido entre frases (2 = motivo, 1 = parcial, 0 = sem motivo) + ajuda do adulto. */
@@ -5398,15 +5510,15 @@ function iniciarAval(momento){
       return}
     const c=casos[i];
     if(fase==='q'){
-      m.firstChild.innerHTML=`<div class="eyebrow">Desafio de ${momento} · ${i+1} de ${casos.length}${kids?' · um adulto lê junto':''}</div><h2 class="aval-q">${c.q}</h2>
+      m.firstChild.innerHTML=`<div class="eyebrow">${NOME_DESAFIO(momento)} · ${i+1} de ${casos.length}${kids?' · um adulto lê junto':''}</div><h2 class="aval-q">${c.q}</h2>
         <div class="aval-ops">${embaralha(c.o).map(([t,k])=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="aval-nota">Não tem nota no jogo: responda do seu jeito.</p>`;
       m.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{reg.itens[i]={e:+b.dataset.k===c.c?1:0,r:+b.dataset.k};fase='p';draw()});
     }else{
-      m.firstChild.innerHTML=`<div class="eyebrow">Desafio de ${momento} · ${i+1} de ${casos.length}</div><h2 class="aval-q">Por quê?</h2>
+      m.firstChild.innerHTML=`<div class="eyebrow">${NOME_DESAFIO(momento)} · ${i+1} de ${casos.length}</div><h2 class="aval-q">Por quê?</h2>
         <div class="aval-ops">${embaralha(c.p).map(([[t,pts]])=>`<button class="opt" data-pt="${pts}">${t}</button>`).join('')}</div>`;
       m.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{reg.itens[i].x=+b.dataset.pt;i++;fase='q';draw()});
     }};
-  m.firstChild.innerHTML=`<h2>Desafio de ${momento}</h2><p>${momento==='entrada'?'Antes de começar a trilha:':'Fim das 4 semanas:'} ${casos.length} situações novas, uns 3 minutos${momento==='entrada'?', e depois já começa a jogar':''}. Não vale pontos e não tem certo ou errado na tela: é para ver o que ${kids?'a criança':'você'} já sabe.</p>
+  m.firstChild.innerHTML=`<h2>${NOME_DESAFIO(momento)}</h2><p>${momento==='entrada'?'Antes de começar a trilha:':'Fim das 4 semanas:'} ${casos.length} situações novas, uns 3 minutos${momento==='entrada'?', e depois já começa a jogar':''}. Não vale pontos e não tem certo ou errado na tela: é para ver o que ${kids?'a criança':'você'} já sabe.</p>
     <div class="row"><button class="btn" id="av-ok">Começar</button><button class="sbtn" id="av-depois">Depois</button></div>`;
   m.querySelector('#av-ok').onclick=draw;m.querySelector('#av-depois').onclick=()=>{m.remove();evento('aval_depois',momento)};
 }
@@ -5414,8 +5526,8 @@ function iniciarAval(momento){
 const entradaNoPrazo=()=>LESSONS.filter(n=>S.done[n.id]&&!S.pulou[n.id]).length<3&&(S.ev||[]).filter(e=>e[2]==='aval_depois'&&e[3]==='entrada').length<2;
 function avalCard(){
   if(!S.faixa)return '';
-  if(!avalFeito('entrada')&&entradaNoPrazo())return `<div class="aval-card"><div><div class="eyebrow">Antes de começar</div><b>Desafio de entrada</b><p>3 situações, uns 3 minutos. Ajuda a ver o que ${avalChave()==='5-7'?'a criança':'você'} já sabe.</p></div><button class="sbtn pri" data-aval="entrada">Fazer agora</button></div>`;
-  if(saidaAberta()&&!avalFeito('saida'))return `<div class="aval-card"><div><div class="eyebrow">Fim das 4 semanas</div><b>Desafio de saída</b><p>3 situações novas, uns 3 minutos. Mostra o que mudou desde a entrada.</p></div><button class="sbtn pri" data-aval="saida">Fazer agora</button></div>`;
+  if(!avalFeito('entrada')&&entradaNoPrazo())return `<div class="aval-card"><div><div class="eyebrow">Antes de começar</div><b>Mostre o que você já sabe</b><p>3 situações, uns 3 minutos. Ajuda a ver o que ${avalChave()==='5-7'?'a criança':'você'} já sabe.</p></div><button class="sbtn pri" data-aval="entrada">Fazer agora</button></div>`;
+  if(saidaAberta()&&!avalFeito('saida'))return `<div class="aval-card"><div><div class="eyebrow">Fim das 4 semanas</div><b>Mostre o que você aprendeu</b><p>3 situações novas, uns 3 minutos. Mostra o que mudou desde a entrada.</p></div><button class="sbtn pri" data-aval="saida">Fazer agora</button></div>`;
   return '';
 }
 {const _dr=dadosResumo;dadosResumo=function(){const d=_dr.apply(this,arguments);d.aval=S.aval||null;return d}}
@@ -5440,19 +5552,23 @@ const turmaPorIdade=n=>!n?null:n<=7?'5-7':n<=10?'8-10':n<=13?'11-13':n<=17?'14-1
 const turmaAtual=()=>S.faixa==='14-17'&&S.perfil&&S.perfil!=='teen'?'18':S.faixa;
 const turmaNome=()=>(TURMAS.find(t=>t.id===turmaAtual())||{nome:faixa().name}).nome;
 const GENEROS=[['feminino','Feminino'],['masculino','Masculino'],['outro','Outro'],['nao_informado','Prefiro não dizer']];
+const ND=['nd','Prefiro não dizer']; // v4.6 (item 2, D5)
 const ORIGENS=[['equipe','Equipe do projeto'],['escola','Escola'],['familia_amigos','Família ou amigos'],['redes','Redes sociais'],['outro','Outro']];
 // código do piloto pelo link: …/?codigo=F07
 function codigoDoLink(){try{const c=limparCodigo(new URLSearchParams(location.search).get('codigo')||'');if(c&&codigoNuvem(c)&&c!==S.codigo){S.codigo=c;save()}}catch(e){}}
+// textos provisórios (curadoria/Copy)
+const TXT_CAD_IDADE='Escolha a idade de quem joga para continuar.',TXT_CAD_PIN='Para o adulto: crie agora o PIN da Área dos responsáveis (dá para fazer depois)';
 function cadastroModal(editar){
   const p=S.perfilJog||{},op=(v,t,sel)=>`<option value="${v}" ${String(sel)===String(v)?'selected':''}>${t}</option>`;
   const idades=[];for(let i=5;i<=17;i++)idades.push(op(i,i+' anos',p.idade));idades.push(op(18,'18 anos ou mais',p.idade>=18?18:''));
   const m=modal(`${editar?'':'<div class="passos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>'}
     <h2>${editar?'Meu cadastro':'Quem vai jogar?'}</h2><p>${editar?'Atualize quando quiser. Não pedimos nome.':'Para o responsável: leva 30 segundos. Não pedimos nome.'}</p>
     <label class="pf">Idade de quem joga<select id="cd-idade"><option value="">Escolha a idade</option>${idades.join('')}</select></label>
-    <label class="pf">Gênero<select id="cd-gen"><option value="">Escolha</option>${GENEROS.map(([v,t])=>op(v,t,p.genero)).join('')}</select></label>
-    <label class="pf">Estado<select id="cd-uf"><option value="">Escolha o estado</option>${UFS.map(u=>op(u,u,p.uf)).join('')}</select></label>
-    <label class="pf">Como conheceu o jogo<select id="cd-orig"><option value="">Escolha</option>${ORIGENS.map(([v,t])=>op(v,t,p.origem)).join('')}</select></label>
-    ${S.codigo?`<p class="cd-cod">Código do piloto <b>${S.codigo}</b>, recebido pelo link.</p>`:''}
+    <label class="pf">Gênero (opcional)<select id="cd-gen"><option value="">Escolha</option>${[...GENEROS,ND].map(([v,t])=>op(v,t,p.genero)).join('')}</select></label>
+    <label class="pf">Estado (opcional)<select id="cd-uf"><option value="">Escolha o estado</option>${UFS.map(u=>op(u,u,p.uf)).join('')}${op('nd','Prefiro não dizer',p.uf)}</select></label>
+    <label class="pf">Como conheceu o jogo (opcional)<select id="cd-orig"><option value="">Escolha</option>${[...ORIGENS,ND].map(([v,t])=>op(v,t,p.origem)).join('')}</select></label>
+    ${editar||S.pin?'':`<fieldset class="cd-pin"><legend>${TXT_CAD_PIN}</legend><label class="pf">${TXT_PIN_PERGUNTA}<input id="cd-ano" type="number" inputmode="numeric" autocomplete="off"></label><label class="pf">PIN de 4 números<input id="cd-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label></fieldset>`}
+    ${S.codigo?`<p class="cd-cod">Código do teste aberto: <b>${S.codigo}</b>, recebido pelo link.</p>`:''}
     <p class="cd-erro" aria-live="polite"></p>
     <div class="row"><button class="btn" id="cd-ok">${editar?'Salvar':'Continuar'}</button>${editar?'<button class="sbtn" id="cd-x">Voltar sem salvar</button>':''}</div>
     <p class="pf-nota">Dados de uso sem nome ajudam a melhorar o jogo. <button class="linkbtn" id="cd-priv">Como usamos os dados</button></p>`);
@@ -5461,8 +5577,12 @@ function cadastroModal(editar){
   m.querySelector('#cd-priv').onclick=()=>privacidadeModal();
   m.querySelector('#cd-ok').onclick=()=>{
     const v=id=>m.querySelector(id).value,idade=parseInt(v('#cd-idade'),10);
-    if(!idade||!v('#cd-gen')||!v('#cd-uf')||!v('#cd-orig')){m.querySelector('.cd-erro').textContent='Preencha os 4 campos para continuar.';return}
-    S.perfilJog={idade,genero:v('#cd-gen'),uf:v('#cd-uf'),origem:v('#cd-orig')};S.cadOk=true;S.perfilJogPerg=true;evento('cadastro',editar?'editado':'novo');save();m.remove();
+    if(!idade){m.querySelector('.cd-erro').textContent=TXT_CAD_IDADE;return}
+    // PIN do adulto no cadastro: opcional aqui; se começou a preencher, precisa estar certo
+    const ano=m.querySelector('#cd-ano'),pin=m.querySelector('#cd-pin');
+    if(ano&&pin&&(ano.value||pin.value)){if(!anoAdultoOk(ano.value)){m.querySelector('.cd-erro').textContent='Confira o ano em que o adulto nasceu.';return}
+      if(!/^\d{4}$/.test(pin.value)){m.querySelector('.cd-erro').textContent='O PIN precisa ter 4 números.';return}S.pin=pin.value;evento('pin','cadastro')}
+    S.perfilJog={idade,genero:v('#cd-gen')||'nd',uf:v('#cd-uf')||'nd',origem:v('#cd-orig')||'nd'};S.cadOk=true;S.perfilJogPerg=true;evento('cadastro',editar?'editado':'novo');save();m.remove();
     try{jogador().ultimo=0;if(S.faixa)sincronizarJogador({force:true})}catch(e){}
     if(editar){render();toast('Cadastro salvo.')}else if(!S.faixa)escolherTurma(false);else render();
   };
@@ -5519,14 +5639,14 @@ function proximaLicao(){
   const n=nextLesson();if(n){const x=licaoDaRota(n.id);if(x)return {...x,rota:false}}return null; // v3.5: o mesmo passo marcado na trilha
 }
 function eventoLinha(){const e=eventoAtual();if(!e)return '';const feitas=Math.min(EVENTO_META,licoesNaSemana()),ok=!!evData()[e.w];
-  return `<button class="ev-linha" data-act="tab" data-tab="eventos"><span class="ev-ico" aria-hidden="true">${ACC[e.premio]}</span><span><b>${e.nome}</b> · ${prazoTxt(diasFimSemana())} · ${ok?'prêmio recebido':`${feitas} de ${EVENTO_META} lições`}</span><span class="ev-ver">Ver</span></button>`}
+  return `<button class="ev-linha" data-act="tab" data-tab="eventos"><span class="ev-ico" aria-hidden="true">${I.star}</span><span><b>${e.nome}</b> · ${prazoTxt(diasFimSemana())} · ${ok?'prêmio recebido':`${feitas} de ${EVENTO_META} lições`}</span><span class="ev-ver">Ver</span></button>`}
 function heroProxima(){const p=proximaLicao();if(!p)return '';
   return `<div class="hero"><div class="eyebrow">Próxima lição · ${(()=>{const nv=NIVEIS_TRILHA[nivelDe(p.u.id)];return nv?nivelNome(nv):''})()}</div>
     <div class="hero-in">${av(guideId(),64)}<div><b>${p.l.title}</b><small>${p.u.title}</small></div></div>
     <button class="btn" data-act="rota" data-l="${p.l.id}">Começar</button></div>`}
 viewToday=function(){
   const perg=S.perguntaDia===dayAbs(),rega=S.regaDia===dayAbs(),dev=revisoesDevidas().length,n=diasFimSemana();
-  return `<div class="semana-linha"><span><b>Semana ${S.week}</b> · ${Math.min(diasPratica(),S.ritmoMeta)} de ${S.ritmoMeta} dias de prática</span><span class="mesada">${n<=1?'Mesada amanhã':`Mesada em ${n} dias`}</span></div>
+  return `<div class="semana-linha"><span><b>Semana ${S.week}</b> · ${Math.min(diasPratica(),S.ritmoMeta)} de ${S.ritmoMeta} dias de prática</span><span class="mesada">${n<=1?`${nomeMesada()} amanhã`:`${nomeMesada()} em ${n} dias`}</span></div>
   <div class="atalhos">
     <button class="atalho ${perg?'feito':''}" data-act="pergunta" ${perg?'disabled':''}>${perg?'✓ ':''}Pergunta do dia</button>
     <button class="atalho ${rega?'feito':''}" data-act="regar" ${rega?'disabled':''}>${rega?'✓ ':''}Regar a Árvore</button>
@@ -5544,7 +5664,7 @@ function viewEventos(){
   const s=SEASONS[seasonIdx()];
   return `<div class="secao-topo"><h2>Eventos</h2><p>Eventos têm prazo. Prêmios e itens de evento não voltam depois.</p></div>
     ${eventoCard()||'<div class="card"><p>Nenhum evento agora.</p></div>'}
-    <div class="season"><div><div class="eyebrow">${s.nome}</div><p>Tema: ${s.tema}. Tem um item da temporada na Loja.</p></div></div>`;
+    <div class="season"><div><div class="eyebrow">${s.nome}</div><p>Tema: ${s.tema}.</p></div></div>`;
 }
 function viewMais(){
   const p=S.perfilJog||{},g=(GENEROS.find(x=>x[0]===p.genero)||[0,'gênero'])[1];
@@ -5555,7 +5675,7 @@ function viewMais(){
     ${item('data-act="tab" data-tab="eventos"','Eventos e temporada','')}
     ${item('data-act="tab" data-tab="mutirao"','Mutirão da família','')}
     ${item('data-act="tab" data-tab="pais"','Área dos responsáveis','Resumo da semana, tempo de jogo, confirmar missões')}
-    ${item('data-act="rotaVer"','Rota do piloto','As lições das 4 semanas')}
+    ${item('data-act="rotaVer"','Sua rota','As lições das 4 semanas')}
     ${item('data-act="privacidade"','Como usamos os dados','')}
   </div>`;
 }
@@ -5672,7 +5792,7 @@ function comoFuncionaCard(){
     <li><b>Reserva</b> (Cofrinho): paga os imprevistos, que aparecem a cada ${CICLO_CURTO?2:4} semanas. ${faixa().id==='5-7'?'Cresce bem pouquinho, porque fica sempre à mão para quando precisar.':`Rende bem pouco (${pct(RES_MES)}), porque está sempre à mão.`} Sem Reserva, o conserto fica mais caro.</li>
     <li><b>Sonho</b> (Árvore): guarda para um objetivo que você escolhe na Loja. ${faixa().id==='5-7'?'Na Árvore, as Sementes guardadas fazem nascer frutinhos de tempos em tempos. Quanto mais tempo ficam, mais frutinhos nascem.':`Rende mais, ${pct(ARV_MES)} a cada ${CICLO_ARV()} ${CICLO_ARV()===1?'semana':'semanas'}, até o teto da sua turma (${teto()} Sementes).`} Quando a barra enche, você realiza o Sonho.</li>
     <li><b>Compartilhar</b> (Mutirão): quando a meta da família fecha, todos ganham juntos.</li>
-    ${escadaLiberada()?`<li><b>Escada</b> (extra do nível Renda fixa): prender parte do Sonho por ${prazos.join(', ')} semanas rende ${prazos.map(p=>Math.round(taxaEscada(p)*100)+'%').join(', ')}. Mais tempo preso, mais rendimento.</li>`:''}</ul>
+    ${escadaLiberada()?`<li><b>Escada</b> (extra do nível Renda fixa): prender parte do Sonho por ${prazos.join(', ')} semanas rende ${prazos.map(p=>pct(taxaEscada(p))).join(', ')}. Mais tempo preso, mais rendimento.</li>`:''}</ul>
     ${seloAcel()}<button class="sbtn" data-act="tutorialRever">Rever os primeiros passos</button></details>`;
 }
 {const _vb=viewBanco;viewBanco=function(){return comoFuncionaCard()+_vb.apply(this,arguments)}}
@@ -5686,9 +5806,9 @@ function viewToday(){
   const s=SEASONS[seasonIdx()],fim=(Math.floor((S.week-1)/8)+1)*8;
   const perg=S.perguntaDia===dayAbs(),rega=S.regaDia===dayAbs();
   const faltaColheita=proxColheitaArv()-S.week;
-  return eventoCard()+missoesCard()+`<div class="season"><div><div class="eyebrow">${s.nome}</div><p>Tema: ${s.tema}. Tem um item novo na Loja, e ele continua lá depois da temporada.</p></div></div>
+  return eventoCard()+missoesCard()+`<div class="season"><div><div class="eyebrow">${s.nome}</div><p>Tema: ${s.tema}.</p></div></div>
   <div class="today">
-    <div class="prod"><div class="eyebrow">Pergunta do dia</div><p>Uma questão de 1 minuto. Vale 2 Sementes.</p>
+    <div class="prod"><div class="eyebrow">Pergunta do dia</div><p>Uma pergunta rápida para pensar.</p>
       <button class="sbtn ${perg?'':'pri'}" data-act="pergunta" ${perg?'disabled':''}>${perg?'Feita hoje':'Responder'}</button></div>
     <div class="prod"><div class="eyebrow">Rega do dia</div><p>Folhas da Árvore: ${S.folhas % 7} de 7 para florescer. Flores: ${S.flores}.</p><div class="leaves" aria-hidden="true">${'❦'.repeat(S.folhas%7)||'·'}</div>
       <button class="sbtn ${rega?'':'pri'}" data-act="regar" ${rega?'disabled':''}>${rega?'Regada hoje':'Regar a Árvore'}</button></div>
@@ -5798,16 +5918,18 @@ const rotaIds=()=>new Set(LESSONS.map(x=>x.id));
 const emRota=id=>true;            // toda lição da trilha conta dia de prática
 const missaoEmRota=uid=>true;     // toda Missão na Vida Real conta dia de prática
 const unidadeAtual=()=>{const nx=nextLesson();return nx?nx.u:(UV().slice(-1)[0]||null)};
+/* Curadoria (conferência v4.7, 25/11): textos da rota para a criança; 'pular' vale nas lições (não nos desafios Prata e Ouro nem no Desafio de entrada) */
+const TXT_ROTA_TEXTO=()=>(S.faixa==='5-7'||S.faixa==='8-10')?'Uma lição de cada vez. Umas 3 vezes por semana está ótimo. Prata e Ouro são só se você quiser. Nas lições, pode pular qualquer pergunta.':'A trilha vai do mais simples ao mais difícil. Uma lição por vez, umas 3 vezes por semana. Desafios Prata e Ouro são opcionais. Nas lições, dá para pular qualquer pergunta.';
 function rotaCard(){
   const ids=proximasLicoes(3),mu=unidadeAtual();
   const linha=id=>{const x=licaoDaRota(id);if(!x)return '';
     return `<div class="row-sb" style="gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--border)"><span><b>${x.l.title}</b> <span style="color:var(--muted);font-size:13px">· ${x.u.title}</span></span><button class="sbtn pri" data-act="rota" data-l="${id}">Começar</button></div>`};
-  return `<div class="card" style="border-color:var(--turq)"><div class="eyebrow">Rota do piloto · semana ${rotaSemana()} de 4</div>
+  return `<div class="card" style="border-color:var(--turq)"><div class="eyebrow">Sua rota · semana ${rotaSemana()} de 4</div>
     <h3>${rotaChave()==='resp'?'Sua rota como responsável':'As próximas lições da trilha'}</h3>
-    <p style="margin:0 0 6px">A trilha vai do mais simples ao mais complexo. Uma lição por sessão, cerca de 3 sessões por semana. Desafios Prata e Ouro são opcionais. Dá para pular qualquer pergunta.</p>
-    ${ids.map(linha).join('')||'<p>Você terminou a trilha disponível. Revise as lições de que mais gostou.</p>'}
+    <p style="margin:0 0 6px">${rotaChave()==='resp'?'A trilha vai do mais simples ao mais complexo. Uma lição por sessão, cerca de 3 sessões por semana. Desafios Prata e Ouro são opcionais. Dá para pular qualquer pergunta.':TXT_ROTA_TEXTO()}</p>
+    ${ids.map(linha).join('')||'<p>Você chegou ao fim da trilha, por enquanto. Que tal refazer a lição de que mais gostou?</p>'}
     ${mu&&mu.mission&&!S.missions[mu.id]?`<div class="row-sb" style="gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--border)"><span>Missão em família: <b>${mu.mission.nome}</b></span><button class="sbtn" data-act="rotaMissao" data-u="${mu.id}">Ver missão</button></div>`:''}
-    <p style="font-size:13px;color:var(--muted);margin-top:6px">Antes da semana 1 e no fim da semana 4 tem o Desafio de entrada e o Desafio de saída, aqui no jogo.</p></div>`;
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Antes da semana 1 e no fim da semana 4 tem o "Mostre o que você já sabe" e o "Mostre o que você aprendeu", aqui no jogo.</p></div>`;
 }
 function viewTrilha(){
   return rotaCard()+viewTrilhaBase();
@@ -5878,7 +6000,7 @@ function viewBanco(){
       <div class="bar"><i style="width:${Math.min(100,b.arvore/vista*100)}%"></i></div>`+
       (S.owned[meta.id]?`<p style="margin-top:8px;color:var(--teal);font-weight:600">Sonho realizado! Escolha um novo na Loja.</p>`
       :falta?`<p style="margin-top:6px">Faltam <b>${f0(falta)}</b> Sementes${vista<preco?` (pagando à vista, com 10% de desconto)`:''}.</p>
-        <details class="calc-det"><summary>Quando eu chego lá?</summary><table class="calc"><tr><th>Regra</th><th>Guardando</th><th>Chega em</th></tr>${rows}</table><p style="margin-top:6px;font-size:12px">Conta com uma Mesada média de 100 Sementes por semana, sem contar os juros.</p></details>`
+        <details class="calc-det"><summary>Quando eu chego lá?</summary><table class="calc"><tr><th>Regra</th><th>Guardando</th><th>Chega em</th></tr>${rows}</table><p style="margin-top:6px;font-size:12px">Conta com 100 Sementes por semana no ${nomeMesada()}, sem contar os juros.</p></details>`
       :`<div class="btns"><button class="sbtn pri" data-act="comprarSonho">Realizar meu Sonho: ${vista} Sementes</button></div>`)+`</div>`}
   const cSonho=pote('sonho','Sonho','Árvore',f1(b.arvore),(faixa().id==='5-7'?'Para o seu sonho. Na Árvore, as Sementes guardadas fazem nascer frutinhos de tempos em tempos. Quanto mais tempo ficam, mais frutinhos.':faixa().id==='8-10'?(b.juros>=0.05?`Para o seu objetivo. Quanto mais tempo as Sementes ficam na Árvore, mais ela cresce. Até agora, ela já te deu ${fj(b.juros)} Sementes. Próxima Colheita na virada da semana ${proxColheitaArv()}.`:`Para o seu objetivo. Quanto mais tempo as Sementes ficam na Árvore, mais ela cresce. A primeira Colheita é na virada da semana ${proxColheitaArv()}.`):`Para o seu objetivo. A Árvore rende mais, ${pct(ARV_MES)} a cada ${CICLO_ARV()} semanas, com juros sobre juros, porque o dinheiro fica guardado para o Sonho. Próxima Colheita na virada da semana ${proxColheitaArv()}.`),
     sonhoMeta+ /* v4.5.2 (curadoria e Head GD): saiu a projeção de juros em 1 ano */
@@ -5888,9 +6010,9 @@ function viewBanco(){
   const cComp=pote('compartilhar','Compartilhar','Mutirão',f0(S.mutirao.meu),'Para a meta da família. Quando a meta fecha, todos ganham juntos.',
     `<div class="btns"><button class="sbtn" data-act="tab" data-tab="mutirao">Ver o Mutirão</button></div>`);
   // Escada (extra, só a partir do nível Renda fixa)
-  const lots=b.lots.length?b.lots.map(l=>`<div class="lot"><span class="grow">Plantio de ${l.prazo} ${l.prazo===1?'semana':'semanas'}: <b>${f1(l.v)}</b> → <b>${f1(l.v*(1+taxaEscada(l.prazo)))}</b></span><span>preso até a semana ${l.end} (faltam ${Math.max(0,l.end-S.week)})</span><button class="sbtn" data-act="early" data-id="${l.id}">Tirar antes</button></div>`).join(''):'<p style="margin-top:6px">Nada plantado na Escada ainda.</p>';
+  const lots=b.lots.length?b.lots.map(l=>`<div class="lot"><span class="grow">Plantio de ${l.prazo} ${l.prazo===1?'semana':'semanas'}: <b>${f1(l.v)}</b> → <b>${f1(l.v*(1+taxaLote(l)))}</b></span><span>preso até a semana ${l.end} (faltam ${Math.max(0,l.end-S.week)})</span><button class="sbtn" data-act="early" data-id="${l.id}">Tirar antes</button></div>`).join(''):'<p style="margin-top:6px">Nada plantado na Escada ainda.</p>';
   const plantar=Math.min(20,Math.floor(b.arvore));
-  const escada=escadaLiberada()?`<div class="card"><div class="eyebrow">Extra · nível Renda fixa</div><h4>Escada de prazos</h4>${seloAcel()}<p>Prender parte do Sonho por um tempo rende mais: ${Object.entries(escadaPrazos()).map(([p,r])=>`${p} ${+p===1?'semana rende':'semanas rendem'} ${Math.round(r*100)}%`).join(', ')}. Enquanto estiver preso, não dá para gastar. Tirar antes devolve só o que foi plantado.</p>
+  const escada=escadaLiberada()?`<div class="card"><div class="eyebrow">Extra · nível Renda fixa</div><h4>Escada de prazos</h4>${seloAcel()}<p>Prender parte do Sonho por um tempo rende mais: ${Object.entries(escadaPrazos()).map(([p,r])=>`${p} ${+p===1?'semana rende':'semanas rendem'} ${pct(r)}`).join(', ')}. Enquanto estiver preso, não dá para gastar. Tirar antes devolve só o que foi plantado.</p>
       <div class="btns">${Object.keys(escadaPrazos()).map(p=>`<button class="sbtn pri" data-act="plant" data-p="${p}" ${plantar<1?'disabled':''}>Plantar ${plantar||20} do Sonho por ${p} ${+p===1?'semana':'semanas'}</button>`).join('')}</div>${lots}</div>`:'';
   const parc=S.parcelas.length?S.parcelas.map(p=>`<div class="lot"><span class="grow">${p.name}</span><span>${p.restantes} parcelas de <b>${p.valor}</b></span></div>`).join(''):'';
   return `<div class="card"><div class="eyebrow">Banco do Club</div><h3>Seus 4 potes</h3><p>Cada lição, missão e desafio traz Sementes na hora, e você divide nos potes. Cada pote tem um lugar e um jeito de usar.</p></div>
@@ -5936,7 +6058,7 @@ const wishReady=id=>{const w=S.wish[id];return !!w&&(dayAbs()-w.day>=2||Date.now
 function viewLoja(){
   const items=SHOP.filter(shopVisible).map(it=>{
     const owned=!!S.owned[it.id];const area=it.kind==='area'?AREAS.find(a=>a.id===it.id):null;const price=shopPrice(it);
-    const tikoIcon=`<div class="icon-box" style="position:relative;overflow:visible">${av('tiko',52)}${ACC[it.id]?`<span class="acc"><i>${ACC[it.id]}</i></span>`:''}</div>`;
+    const tikoIcon=`<div class="icon-box" style="position:relative;overflow:visible">${av('tiko',52)}</div>`;
     const icon=it.kind==='skin'?tikoIcon:it.kind==='tema'?`<div class="icon-box" style="background:${{noite:'#0E2547',praia:'#FCE9BF',floresta:'#DCEFD8'}[it.id]}"></div>`:it.kind==='guia'?av(it.char,56):`<div class="icon-box" style="color:${area.color}">${ico(I.map,34)}</div>`;
     let body='';
     if(owned){
@@ -5997,11 +6119,11 @@ const ACT={
   gate:()=>{const raw=String(($('#gate')||{}).value||'').trim();
     if(S.pin&&!pinReset){if(raw===S.pin){paisOk=true;render()}else{toast('PIN diferente. Esta área é para adultos.');render()}return}
     const novo=String(($('#pin-novo')||{}).value||'').trim();
-    if(!(gateQ&&+raw===gateQ.a*gateQ.b)){toast('Resposta diferente. Esta área é para adultos.');gateQ=null;render();return}
+    if(!(gateQ&&anoAdultoOk(raw))){toast('Resposta diferente. Esta área é para adultos.');gateQ=null;render();return}
     if(!/^\d{4}$/.test(novo)){toast('O PIN precisa ter 4 números.');return}
     S.pin=novo;pinReset=false;gateQ=null;paisOk=true;save();evento('pin');render();toast('PIN criado. Guarde com você.')},
   pinEsqueci:()=>{pinReset=true;gateQ=null;render()},
-  confmiss:d=>{const u=UNITS.find(x=>x.id===d.u);completeMission(u,'familia');render();toast(`Missão "${u.mission.nome}" confirmada. 80 Sementes vão para a Mesada da criança e 30 para o Mutirão.`)},
+  confmiss:d=>{const u=UNITS.find(x=>x.id===d.u);completeMission(u,'familia');render();toast(`Missão "${u.mission.nome}" confirmada. 80 Sementes vão para o ${nomeMesada()} da criança e 30 para o Mutirão.`)},
   liberar:()=>{S.extra[dayAbs()]=(S.extra[dayAbs()]||0)+15;save();render();toast('Mais 15 minutos liberados hoje.')},
   copiar:()=>copiarResumo(),
   cadastro:()=>cadastroModal(true),
@@ -6009,7 +6131,7 @@ const ACT={
   turma:()=>escolherTurma(true),
   privacidade:()=>privacidadeModal(),
   rotaVer:()=>{const m=modal(rotaCard()+'<div class="row"><button class="btn" id="rv-ok">Fechar</button></div>');m.querySelector('#rv-ok').onclick=()=>m.remove()},
-  evPremio:()=>{const e=eventoAtual();if(e&&licoesNaSemana()>=EVENTO_META&&premioEvento(e)){save();render();tone(true);celebrar(`Você ganhou ${e.premioNome}!`,`Prêmio exclusivo da ${e.nome}. Já está no Tiko. +10 Estrelas.`,ACC[e.premio])}},
+  evPremio:()=>{const e=eventoAtual();if(e&&licoesNaSemana()>=EVENTO_META&&premioEvento(e)){save();render();tone(true);celebrar(`Evento concluído!`,`${e.nome}: +${EVENTO_ESTRELAS} Estrelas.`,I.star)}},
   mdRec:d=>receberMissao(d.id),
   rota:d=>{const x=licaoDaRota(d.l);if(x){evento("rota",d.l);startLesson(x.l,x.u)}},
   rotaMissao:d=>{const u=UNITS.find(x=>x.id===d.u);if(u)openMission({u})},
@@ -6039,7 +6161,7 @@ const ACT={
     S.bank.arvore-=v;S.pots.agora+=v;S.bank.depositado=Math.max(0,S.bank.depositado-v);buy(it.id,'vista');toast(`Sonho realizado: ${it.name} é seu! Foi planejado e guardado, sem pressa.`)},
   plant:d=>{const p=+d.p,room=teto()-(S.bank.arvore+lotsSum())+S.bank.arvore;const x=Math.min(20,Math.floor(S.bank.arvore),Math.max(0,room));
     if(x<1){toast('Ainda não há Sementes no Sonho para plantar.');return}
-    S.bank.arvore-=x;S.bank.lots.push({id:S.nextLot++,v:x,prazo:p,start:S.week,end:S.week+p});save();render();
+    S.bank.arvore-=x;S.bank.lots.push({id:S.nextLot++,v:x,prazo:p,start:S.week,end:S.week+p,r:taxaEscada(p)});save();render();
     toast(`${f1(x)} plantadas por ${p} semanas. Ficam presas até a semana ${S.week+p} e viram ${f1(x*(1+taxaEscada(p)))}.`)},
   early:d=>{const l=S.bank.lots.find(x=>x.id===+d.id);if(!l)return;S.bank.lots=S.bank.lots.filter(x=>x!==l);S.bank.arvore+=l.v;save();render();toast(`Tirado antes: voltaram só os ${f1(l.v)} plantados, sem rendimento.`)},
   wish:d=>{S.wish[d.id]={day:dayAbs(),at:Date.now()};save();render();toast('Na lista de desejos. Se ainda quiser daqui a 2 dias, é seu.')},
@@ -6058,7 +6180,7 @@ function buy(id,mode){
   const it=SHOP.find(x=>x.id===id),price=shopPrice(it);
   if(mode==='parc'&&!parcelaOk())return;
   evento('compra',id+':'+mode);
-  if(mode==='parc'){const v=Math.ceil(price/4);if(S.pots.agora<v)return;S.pots.agora-=v;S.parcelas.push({name:it.name,valor:v,restantes:3})}
+  if(mode==='parc'){const v=Math.ceil(price/4);if(S.pots.agora<v)return;S.pots.agora-=v;S.parcelas.push({name:it.name,valor:v,orig:v,restantes:3})}
   else{const v=price>=PARCELA_MIN?Math.round(price*(1-DESCONTO)):price;if(S.pots.agora<v)return;S.pots.agora-=v}
   S.owned[id]=true;delete S.wish[id];if(S.sonhoMeta===id)S.sonhoMeta=null;
   if(it.kind==='skin')S.equip[id]=true;if(it.kind==='tema'){['noite','praia','floresta'].forEach(t=>S.equip[t]=false);S.equip[id]=true}if(it.kind==='guia')S.guide=it.char;
@@ -6105,14 +6227,17 @@ function sincronizarTempo(){
   if(semanaAlvo===S.week){S.day=diaAlvo;save();render();return}
   sincronizando=true;
   // semanas inteiras longe do jogo: passam em silêncio; a última mostra o resumo e a divisão da Mesada
-  while(S.week<semanaAlvo-1)advanceWeek({silencio:true});
-  sincronizando=false;
-  advanceWeek({dia:diaAlvo});
+  const n=semanaAlvo-S.week; // semanas a atravessar (opção C da ausência: ver advanceWeek)
+  ausenciaCtx=n>=2?{imprevLeft:AUSENCIA_IMPREV_MAX}:null;let i=0;
+  try{while(S.week<semanaAlvo-1){advanceWeek({silencio:true,congelada:i>=AUSENCIA_SEMANAS_CORRE});i++}
+    sincronizando=false;
+    advanceWeek({dia:diaAlvo,congelada:i>=AUSENCIA_SEMANAS_CORRE})}
+  finally{sincronizando=false;ausenciaCtx=null}
 }
 function alternarTeste(){
   S.teste=!S.teste;
   if(!S.teste)S.inicio=hojeLocal()-(dayAbs()-1)*DIA_MS; // volta para o relógio a partir do dia atual do jogo
-  save();render();toast(S.teste?'Modo de teste ligado neste aparelho: os botões de tempo voltaram.':'Modo piloto: os dias passam pelo calendário.');
+  save();render();toast(S.teste?'Modo de teste ligado neste aparelho: os botões de tempo voltaram.':'Teste aberto: os dias passam pelo calendário.');
 }
 let toquesVer=0,toqueT=0;
 document.addEventListener('click',e=>{if(!e.target.closest('.brand .ver'))return;const t=Date.now();toquesVer=t-toqueT<1500?toquesVer+1:1;toqueT=t;if(toquesVer>=5){toquesVer=0;alternarTeste()}});
@@ -6125,7 +6250,7 @@ function resumoRota(){
   const ev=(S.ev||[]).filter(e=>e[0]>=ini&&e[0]<=fim),cnt=t=>ev.filter(e=>e[2]===t);
   const extras=new Set(cnt('licao').map(e=>e[3]).filter(id=>!ids.includes(id))).size;
   const pulos=cnt('pulo').length,aj={S:0,L:0,P:0,E:0};cnt('ajuda').forEach(e=>{const k=e[3].split(':')[1];if(k in aj)aj[k]++});
-  return `Rota do piloto: ${ids.filter(id=>S.done[id]).length} de ${ids.length} lições da trilha · lições nesta semana: ${new Set(cnt('licao').map(e=>e[3])).size} · próxima: ${(nextLesson()||{id:'fim'}).id} · perguntas puladas: ${pulos} · ajuda marcada: sozinho ${aj.S}, adulto leu ${aj.L}, pista ${aj.P}, explicou ${aj.E}`;
+  return `Rota do teste aberto: ${ids.filter(id=>S.done[id]).length} de ${ids.length} lições da trilha · lições nesta semana: ${new Set(cnt('licao').map(e=>e[3])).size} · próxima: ${(nextLesson()||{id:'fim'}).id} · perguntas puladas: ${pulos} · ajuda marcada: sozinho ${aj.S}, adulto leu ${aj.L}, pista ${aj.P}, explicou ${aj.E}`;
 }
 function resumoSemana(){
   const f=faixa(),ini=dataDoDia((S.week-1)*7+1),fim=dataDoDia(S.week*7);
@@ -6137,7 +6262,7 @@ function resumoSemana(){
   return [
     'Missão Dinheiro Club · resumo da semana',
     `Família: ${S.codigo||'(sem código)'} · Faixa: ${f.name}${S.perfil?' · Perfil: '+({teen:'adolescente',adulto:'adulto',resp:'responsável'})[S.perfil]:''}`,
-    `Semana do jogo: ${S.week} (${dm(ini)} a ${dm(fim)}) · ${piloto()?'modo piloto':'MODO DE TESTE'}`,
+    `Semana do jogo: ${S.week} (${dm(ini)} a ${dm(fim)}) · ${piloto()?'teste aberto':'MODO DE TESTE'}`,
     `Dias de prática nesta semana: ${diasPratica()} · Meta: ${S.ritmoMeta} dias · Ritmo: ${S.ritmo} (recorde ${S.recorde})`,
     `Lições feitas: ${feitas} de ${LESSONS.length} (${Math.max(0,feitas-S.licoesIni)} nesta semana) · Tempo de uso nesta semana: ${Math.round(minSemana)} min`,
     resumoRota(),
@@ -6170,7 +6295,16 @@ function copiarResumo(){
    segredo deste aparelho. O segredo aparece para os responsáveis como "código de recuperação". */
 // R08: proposta local. Nenhum acesso ao serviço do piloto (defesa em camadas: rpc, recuperação e fetch).
 const MODO_PROPOSTA=!!BUILD.proposta;
-(function(){const f0=window.fetch.bind(window);window.fetch=(u,...a)=>{if(MODO_PROPOSTA&&/supabase\.co/i.test(String(u&&u.url||u))){window.__bloqueios=(window.__bloqueios||0)+1;return Promise.reject(new Error("proposta_local"))}return f0(u,...a)}})();
+/* v4.7 (M5) · TRAVA DE ENVIO (Plano, portão P4; Parecer 011 §6): nada sai do aparelho (Supabase, telemetria, cópia de progresso, inscrição de push)
+   antes de o responsável aceitar o termo. O termo ainda não existe (P4 sem decisão), então o envio fica DESLIGADO no build: TERMO_RESPONSAVEL_NO_JOGO=false.
+   Quando o termo existir, ele grava S.termo={aceitoEm:...} e a constante vira true. A trava vale em todo build (não só no de teste) e tem
+   dois pontos: o rpc() (único caminho de rede do jogo) e o fetch embrulhado abaixo. Valores em reais do cofrinho de verdade nunca saem (COFRE_KEY). */
+const TERMO_RESPONSAVEL_NO_JOGO=false;
+function envioLiberado(){return TERMO_RESPONSAVEL_NO_JOGO===true&&!!(S&&S.termo&&S.termo.aceitoEm)}
+// o envio só está ligado de verdade se a pessoa não o desligou E o termo foi aceito
+const envioOn=j=>!!(j&&j.envio)&&envioLiberado();
+const TXT_ENVIO_TRAVADO='O envio de dados ainda não está disponível nesta versão: tudo o que você faz fica só neste aparelho.'; // provisório (Copy: texto legal)
+(function(){const f0=window.fetch.bind(window);window.fetch=(u,...a)=>{if((MODO_PROPOSTA||!envioLiberado())&&/supabase\.co/i.test(String(u&&u.url||u))){window.__bloqueios=(window.__bloqueios||0)+1;return Promise.reject(new Error("proposta_local"))}return f0(u,...a)}})();
 const NUVEM={url:'https://scawamgnzqrsesicqmqg.supabase.co',key:'sb_publishable_cM9dUhu-c0WNCqRrgzspcw_ZveIxsB8'};
 const NUVEM_MIN=5*60*1000;
 const codigoNuvem=c=>/^[A-Z][0-9]{2}[A-Z]?$/.test(c||'');
@@ -6179,7 +6313,7 @@ function novoSegredo(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',b=new Uint8Arra
 const segredoVisivel=s=>(s||'').replace(/(.{4})(?=.)/g,'$1-');
 const segredoLimpo=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 async function rpc(fn,body,keepalive){
-  if(MODO_PROPOSTA){window.__bloqueios=(window.__bloqueios||0)+1;throw new Error("proposta_local")}
+  if(MODO_PROPOSTA||!envioLiberado()){window.__bloqueios=(window.__bloqueios||0)+1;throw new Error(MODO_PROPOSTA?"proposta_local":"sem_termo")}
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
   try{
     const r=await fetch(`${NUVEM.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:NUVEM.key,'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal,keepalive:!!keepalive});
@@ -6202,14 +6336,14 @@ function dadosResumo(){
 /* v4.5.2 (Mapa de dados, C1): a cópia de progresso leva só a LISTA DO QUE SOBE. Ficam só no aparelho: o PIN dos responsáveis,
    os apelidos do guia, o recado, o perfil do jogador, o nome dos prêmios da família, o código, a nuvem e o ID do jogador.
    Chave nova no estado só sobe depois de entrar nesta lista. */
-const ESTADO_SOBE=['aReceber','abertura','acc','adapt','ajuda','areasDone','ateAmanhaD','aval','avalConvite','bank','boasVindas','cadDesde','cadOk','calcDia',
+const ESTADO_SOBE=['v','avisos','selinhosDevolvidos','aReceber','abertura','acc','adapt','ajuda','areasDone','ateAmanhaD','aval','avalConvite','bank','boasVindas','cadDesde','cadOk','calcDia',
  'caminhoVisto','colecao','conc','concRev','concTeste','concV','conserto','day','descanso','dias','diversao','dominada','done','equip','equipe','essencial',
  'estrelas','etapaInicial','ev','evt','extra','faixa','flores','folhas','foraLog','grau','grauDia','guiasLib','guiasV','guide','herdada','history','idadeConf',
  'inicio','licHoje','licoesIni','limite','limiteDef','limiteMan','limiteV','marcos','md','medalhas','mesadaHoje','metaDia','metaDiaOk','missPend','missions',
  'mutirao','nextLot','nivApos','nivNovo','nivPerg','nivelInicial','novas','obs','ouvirAuto','owned','parcelas','passagens','perfil','perfilJogPerg','perfilNome',
  'perguntaDia','persist','pontes','pontosMes','pots','premios','puloTent','pulos','pulou','pv','receberLog','recorde','rega','regaDia','regra','regraEscolhida',
  'regraMudou','regraSemana','relampagoDia','retomar','rev','ritmo','ritmoMeta','roupa','roupasAvisadas','selos','semPersonagens','semanasSemJogar','som',
- 'sonhoMeta','telR','tema','tempo','teste','tiko','tutBanco','ultimaTela','viradaPend','visitas','vozLe','week','wish','regraRasc','tut','tutorial'];
+ 'sonhoMeta','assentiu','treinoSem','soloSem','premiosAviso','telR','tema','tempo','teste','tiko','tutBanco','ultimaTela','viradaPend','visitas','vozLe','week','wish','regraRasc','tut','tutorial'];
 function estadoCopia(){const c={};ESTADO_SOBE.forEach(k=>{if(S[k]!==undefined)c[k]=JSON.parse(JSON.stringify(S[k]))});
   if(Array.isArray(c.premios))c.premios=c.premios.map(p=>{const q=Object.assign({},p);delete q.nome;return q});
   return c}
@@ -6241,7 +6375,7 @@ function nuvemStatus(){
   if(MODO_PROPOSTA)return "Proposta local: nada é enviado ao servidor e não há cópia de segurança. Para testar o diário, use \"Copiar resumo da semana\".";
   if(!piloto())return 'Modo de teste: nada é enviado para a equipe.';
   if(!S.codigo)return 'Digite o código da família para o resumo ir sozinho para a equipe.';
-  if(!codigoNuvem(S.codigo))return 'Este código não é do piloto (use o formato F07). O resumo não é enviado.';
+  if(!codigoNuvem(S.codigo))return 'Este código não é do teste aberto (use o formato F07). O resumo não é enviado.';
   const n=S.nuvem||{};
   if(n.erro==='desconhecido')return 'A equipe não reconheceu este código. Confira com quem passou o código.';
   if(n.erro==='em_uso')return 'Este código já está ligado a outro aparelho. Para continuar o progresso de lá, use "Recuperar progresso".';
@@ -6264,9 +6398,9 @@ function recuperarProgresso(){
     msg.style.color='var(--muted)';msg.textContent='Buscando a cópia…';
     try{
       const est=await rpc('piloto_restaurar',{p_codigo:cod,p_segredo:seg});
-      S=Object.assign(fresh(),est);premiosSemNome();S.codigo=cod;S.nuvem={seg,ultimo:Date.now()};S.boasVindas=true;save();
+      S=carregarEstado(est,fresh()).S;premiosSemNome(); /* v4.7 (R1): a cópia da nuvem passa pela mesma cadeia de migrações e junção profunda */S.codigo=cod;S.nuvem={seg,ultimo:Date.now()};S.boasVindas=true;save();
       m.remove();toast('Progresso recuperado.');setTimeout(()=>location.reload(),600);
-    }catch(e){msg.style.color='var(--coral)';msg.textContent=e.message==='sem_copia'?'Ainda não existe cópia para este código.':e.message==='codigo_em_uso'?'O código de recuperação não confere.':e.message==='codigo_desconhecido'?'Este código não é do piloto.':'Sem conexão. Tente de novo com internet.'}
+    }catch(e){msg.style.color='var(--coral)';msg.textContent=e.message==='sem_copia'?'Ainda não existe cópia para este código.':e.message==='codigo_em_uso'?'O código de recuperação não confere.':e.message==='codigo_desconhecido'?'Este código não é do teste aberto.':'Sem conexão. Tente de novo com internet.'}
   };
 }
 setInterval(()=>sincronizarNuvem(),NUVEM_MIN);
@@ -6278,8 +6412,44 @@ function nextDay(){
   if(S.day>=7)return advanceWeek();
   S.day++;save();render();toast(`Dia ${S.day} da semana ${S.week}.`);
 }
-function advanceWeek(o={}){
+/* v4.7 (M3, opção C da ausência, Rodrigo 19/11, "vida real com rede de proteção"): ao voltar de n semanas fora, as semanas 1 a 4 correm
+   normalmente; no máximo 1 imprevisto por ausência (pago pela Reserva, depois pelo Agora); parcela e conserto com teto de 1,5×
+   (TETO_ATRASO); da 5ª semana em diante o Banco congela (sem rendimento, imprevisto, parcela, rega nem colheita; plantios e conserto
+   esperam). O limite de 1 imprevisto vale só quando n>=2; a virada de uma semana é a virada de sempre. */
+const AUSENCIA_SEMANAS_CORRE=4, AUSENCIA_IMPREV_MAX=1;
+let ausenciaCtx=null; // {imprevLeft} enquanto sincronizarTempo atravessa uma ausência
+const TXT_VOLTA_COBROU='Enquanto você esteve fora, o tempo do jogo andou e chegaram alguns consertos (veja acima). A Reserva serve para isso. Suas Estrelas, roupas e figurinhas continuam aqui.';
+const TXT_VOLTA_NADA='Enquanto você esteve fora, o tempo do jogo andou e nada foi cobrado. O que você conquistou continua aqui.';
+const TXT_VOLTA_CONGELOU='Você ficou mais de '+AUSENCIA_SEMANAS_CORRE+' semanas fora. Depois de '+AUSENCIA_SEMANAS_CORRE+' semanas, o Banco do jogo para e espera: desde então, nada mais aconteceu com as suas Sementes.';
+/* v4.7 (teste do Rodrigo no celular, 25/11; proposta 5 aprovada): a volta depois de semanas fora mostra no máximo 3 linhas
+   (o saldo do período, o que está esperando e 1 novidade). A lista semana a semana fica atrás de "Ver semana a semana".
+   A novidade dos selinhos (ou das Sementes por presença) entra aqui e não abre mais em janela separada. Textos provisórios: Curadoria. */
+const numPt=s=>parseFloat(String(s).replace(/\./g,'').replace(',','.'))||0;
+function voltaResumoHtml(fora,due,congelada){
+  const soma=re=>fora.reduce((a,x)=>{const m=x.match(re);return a+(m?numPt(m[1]):0)},0);
+  const rendeu=soma(/Colheita da Árvore: ([\d.,]+) Sementes de juros/)+soma(/Cofrinho da Reserva rendeu ([\d.,]+)/);
+  const parcelas=fora.filter(x=>/Parcela de \d+ paga/.test(x)).length;
+  const imprev=fora.filter(x=>/^Semana \d+: Imprevisto \(.*pago com/.test(x));const pagos=fora.filter(x=>/pagou o conserto/.test(x));const impR=imprev.filter(x=>/Reserva/.test(x)).length+pagos.filter(x=>/pote Reserva/.test(x)).length,impA=imprev.filter(x=>!/Reserva/.test(x)).length+pagos.filter(x=>/pote Agora/.test(x)).length,impS=pagos.filter(x=>/pote Sonho/.test(x)).length;
+  
+  const partes=[];
+  if(rendeu>=0.5)partes.push(`o Sonho e a Reserva ${S.faixa==='5-7'?'cresceram':'renderam'} ${f0(rendeu)} Semente${f0(rendeu)==='1'?'':'s'}`);
+  if(parcelas)partes.push(`${parcelas} parcela${parcelas>1?'s foram pagas':' foi paga'}`);
+  const cons=(k,de)=>k?partes.push(`${k} conserto${k>1?'s foram pagos':' foi pago'} com ${de}`):0;cons(impR,'a Reserva');cons(impA,'o Agora');cons(impS,'o Sonho');
+  
+  const linhas=[];
+  linhas.push(partes.length?`Nesse tempo, ${partes.length>1?partes.slice(0,-1).join(', ')+' e '+partes.slice(-1):partes[0]}.`:'Nesse tempo, nada foi cobrado.');
+  const esp=[];if(S.conserto)esp.push(S.conserto.orig&&S.conserto.valor>S.conserto.orig?`O conserto (${S.conserto.nome}) está esperando e ficou mais caro: ${S.conserto.valor} Sementes.`:`O conserto (${S.conserto.nome}) está esperando: ${S.conserto.valor} Sementes.`);
+  if(due&&due.length)esp.push(`${due.length} plantio${due.length>1?'s':''} da Escada pronto${due.length>1?'s':''} para colher.`);
+  if(congelada)esp.push(TXT_VOLTA_CONGELOU);
+  if(esp.length)linhas.push(esp.join(' '));
+  const A=S.avisos||{};let nov='';
+  try{if(A.selinhos&&A.selinhos.n>0){nov=`Novidade: os selinhos do Tiko saíram da Loja, e as ${A.selinhos.n} Sementes deles voltaram para o seu pote Agora.`;delete S.avisos.selinhos;evento('aviso_fase0','selinhos:volta')}
+    else if(A.sementes){nov='Novidade: as Sementes novas vêm do que você aprende e decide. Abrir o jogo não dá Sementes. As que você já tem continuam aqui.';delete S.avisos.sementes;S.avisos.sementesVisto=1;evento('aviso_fase0','sementes:volta')}}catch(e){}
+  if(nov)linhas.push(nov);save();
+  return `<ul class="volta-resumo-f">${linhas.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul>
+    <details class="volta-detalhe-f"><summary style="min-height:44px;cursor:pointer;font-weight:700">Ver semana a semana</summary><ul style="font-size:13px">${fora.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}function advanceWeek(o={}){
   if(o&&o.type)o={}; // chamado por um clique: sem opções
+  const congelada=!!o.congelada;
   // fecha a semana na nuvem antes de virar: o resumo final desta semana vai para a equipe
   if(nuvemAtiva()){try{sincronizarNuvem({force:true,soResumo:true,dados:dadosResumo(),semana:S.week})}catch(e){}}else{try{sincronizarJogador({force:true,dados:dadosResumo(),semana:S.week})}catch(e){}}
   const ev=[];if(S.viradaPend)viradaResolverSemPerguntar(ev);fecharEvento(ev);const b=S.bank;const feitos=diasPratica();
@@ -6293,29 +6463,31 @@ function advanceWeek(o={}){
   // Colheita da Árvore a cada 4 semanas (2 no modo piloto), com teto da faixa
   // v3.7.1: uma regra só para todos. A Árvore (Sonho) rende mais; o Cofrinho (Reserva) rende bem pouco. O teto vale para a soma, e a Árvore entra primeiro.
   const tree=b.arvore,res=S.pots.reserva;
-  if(S.week%CICLO_ARV()===0&&(tree>0||res>0)){let livre=Math.max(0,teto()-lotsSum());const bA=Math.min(tree,livre);livre-=bA;const bR=Math.min(Math.max(0,res),livre);
+  if(!congelada&&S.week%CICLO_ARV()===0&&(tree>0||res>0)){let livre=Math.max(0,teto()-lotsSum());const bA=Math.min(tree,livre);livre-=bA;const bR=Math.min(Math.max(0,res),livre);
     const jA=bA*ARV_MES,jR=bR*RES_MES;
     if(jA>0){b.arvore+=jA;b.juros+=jA;ev.push(`Colheita da Árvore: ${fj(jA)} Sementes de juros sobre ${f1(tree)}.`)}
     if(jR>0){S.pots.reserva+=jR;b.juros+=jR;ev.push(`O Cofrinho da Reserva rendeu ${fj(jR)} Sementes: bem pouco, porque ela fica à mão para qualquer hora.`)}}
   // Rega automática
-  if(S.rega){const x=Math.min(S.rega,S.pots.agora);if(x>0){S.pots.agora-=x;b.arvore+=x;b.depositado+=x;ev.push(`Rega automática: ${f0(x)} Sementes do Agora foram para o Sonho.`)}}
+  if(!congelada&&S.rega){const x=Math.min(S.rega,S.pots.agora);if(x>0){S.pots.agora-=x;b.arvore+=x;b.depositado+=x;ev.push(`Rega automática: ${f0(x)} Sementes do Agora foram para o Sonho.`)}}
   // Conserto que ficou esperando
-  if(S.conserto){if(S.pots.agora>=S.conserto.valor){S.pots.agora-=S.conserto.valor;ev.push(`Conserto pago: ${S.conserto.nome}, ${S.conserto.valor} Sementes.`);S.conserto=null}else ev.push(`O conserto (${S.conserto.nome}) continua esperando: faltam Sementes no Agora.`)}
+  if(!congelada)cobrarConserto(ev);else if(S.conserto&&S.conserto.desde!=null)S.conserto.desde++;
   // Parcelas
-  S.parcelas.forEach(p=>{if(S.pots.agora>=p.valor){S.pots.agora-=p.valor;p.restantes--;ev.push(`Parcela de ${p.valor} paga (${p.name}).`)}else{p.valor=Math.ceil(p.valor*1.1);try{evento('parcela','atrasou')}catch(e){}ev.push(`Parcela de ${p.name} atrasou: faltou Semente no Agora, e ela ficou 10% mais cara (agora ${p.valor}).`)}});
+  if(!congelada)S.parcelas.forEach(p=>{if(S.pots.agora>=p.valor){S.pots.agora-=p.valor;p.restantes--;ev.push(`Parcela de ${p.valor} paga (${p.name}).`)}else{if(p.orig==null)p.orig=p.valor;p.valor=Math.min(Math.ceil(p.orig*TETO_ATRASO),Math.ceil(p.valor*1.1));try{evento('parcela','atrasou')}catch(e){}ev.push(`Parcela de ${p.name} atrasou: faltou Semente no Agora, e ela ficou 10% mais cara (agora ${p.valor}).`)}});
   S.parcelas=S.parcelas.filter(p=>p.restantes>0);
   // Mutirão simulado
-  const imprev=(CICLO_CURTO?S.week%2===0:S.week%4===3)?IMPREVISTOS[Math.floor(S.week/(CICLO_CURTO?2:4))%IMPREVISTOS.length]:null;
+  let imprev=(!congelada&&(CICLO_CURTO?S.week%2===0:S.week%4===3))?IMPREVISTOS[Math.floor(S.week/(CICLO_CURTO?2:4))%IMPREVISTOS.length]:null;
+  if(imprev&&ausenciaCtx){if(ausenciaCtx.imprevLeft>0)ausenciaCtx.imprevLeft--;else imprev=null}
   S.week++;S.day=(o.dia&&!o.silencio)?o.dia:1;S.dias={};S.licoesIni=LESSONS.filter(n=>S.done[n.id]).length;
-  if((S.week-1)%8===0){S.descanso=1;ev.push(`Começou a ${SEASONS[seasonIdx()].nome}: item novo na Loja.`)}
+  if((S.week-1)%8===0){S.descanso=1;ev.push(`Começou a ${SEASONS[seasonIdx()].nome}.`)}
+  if(congelada)b.lots.forEach(l=>{l.end++}); // o plantio espera junto com o Banco
   const due=b.lots.filter(l=>l.end<=S.week);b.lots=b.lots.filter(l=>l.end>S.week);
   if(due.length)ev.push(`${due.length} plantio${due.length>1?'s':''} da Escada pronto${due.length>1?'s':''} para colher.`);
-  const mesada=S.aReceber;S.aReceber=0;const log=S.receberLog.slice();S.receberLog=[];
+  const mesada=congelada?0:S.aReceber;const log=congelada?[]:S.receberLog.slice();if(!congelada){S.aReceber=0;S.receberLog=[]}
   S.history.push({w:S.week,total:bancoTotal()+due.reduce((a,l)=>a+l.v,0),dep:b.depositado});
   if(o.silencio){
     // semana em que a família não abriu o jogo: tudo é resolvido sem perguntar e entra no resumo da volta
-    due.forEach(l=>{const j=l.v*taxaEscada(l.prazo);b.juros+=j;b.arvore+=l.v+j;ev.push(`Plantio de ${l.prazo} semanas colhido para o Sonho: ${f1(l.v+j)}.`)});
-    if(imprev){const [nome,v]=imprev;if(S.pots.reserva>=v){S.pots.reserva-=v;ev.push(`Imprevisto (${nome}) pago com a Reserva.`)}else if(S.pots.agora>=v){S.pots.agora-=v;ev.push(`Imprevisto (${nome}) pago com o Agora.`)}else{S.conserto={nome,valor:v+5};ev.push(`Imprevisto (${nome}) ficou para depois: ${v+5} Sementes.`)}}
+    due.forEach(l=>{const j=l.v*taxaLote(l);b.juros+=j;b.arvore+=l.v+j;ev.push(`Plantio de ${l.prazo} semanas colhido para o Sonho: ${f1(l.v+j)}.`)});
+    if(imprev){const [nome,v]=imprev;if(S.pots.reserva>=v){S.pots.reserva-=v;ev.push(`Imprevisto (${nome}) pago com a Reserva.`)}else if(S.pots.agora>=v){S.pots.agora-=v;ev.push(`Imprevisto (${nome}) pago com o Agora.`)}else{const r=marcarConserto(nome,v);ev.push(r.somou?TXT_CONSERTO_SOMADO(r.c):`Imprevisto (${nome}) ficou para depois: ${v+5} Sementes.`)}}
     if(mesada>0){const v={};let used=0;POTS.forEach(p=>{v[p.k]=Math.floor(mesada*S.regra[p.k]/100);used+=v[p.k]});v.agora+=mesada-used;
       S.pots.agora+=v.agora;S.pots.reserva+=v.reserva;b.arvore+=v.sonho;b.depositado+=v.reserva+v.sonho;S.mutirao.meu+=v.compartilhar;addMutirao(v.compartilhar);
       ev.push(`${nomeMesada()}: ${Math.round(mesada)} Sementes divididas pela sua regra dos potes.`)}
@@ -6326,7 +6498,7 @@ function advanceWeek(o={}){
   save();render();
   const semanaQueAcabou=S.week-1;
   const m=modal(`<div class="say">${av(guideId(),64)}<div class="bubble"><span class="who">${CHARS[guideId()].name}</span>${fora.length?'Que bom te ver! Enquanto você esteve fora, o tempo do jogo andou:':`Começou a semana ${S.week}. Olha o que aconteceu:`}</div></div>
-    ${fora.length?`<ul>${fora.map(x=>`<li>${x}</li>`).join('')}</ul><p style="font-size:13px">Nada foi perdido: o que você conquistou continua aqui.</p>`:''}
+    ${fora.length?voltaResumoHtml(fora,due,congelada):(congelada?`<p style="font-size:13px">${TXT_VOLTA_CONGELOU}</p>`:'')}
     <ul>${ev.map(x=>`<li>${x}</li>`).join('')}</ul>
     <div class="mission" id="wk-div"><div class="eyebrow">Uma pergunta rápida</div><b>Quanto você se divertiu no jogo na semana ${semanaQueAcabou}?</b>
       <div class="carinhas" role="group" aria-label="De 1 a 5">${['😞','🙁','😐','🙂','😄'].map((c,i)=>`<button class="carinha ${S.diversao[semanaQueAcabou]===i+1?'sel':''}" data-div="${i+1}" aria-label="${i+1} de 5">${c}<small>${i+1}</small></button>`).join('')}</div></div>
@@ -6340,8 +6512,8 @@ function viradaContinuar(){const p=S.viradaPend;if(!p)return;window.__viradaAber
   harvest((p.due||[]).slice(),()=>imprevisto(p.imprev,()=>{if(!(p.mesada>0))return fim();
     askSplit(p.mesada,`${nomeMesada()} · ${p.nlog||0} ganhos da semana`,fim,'mesada')}))}
 function viradaResolverSemPerguntar(ev){const p=S.viradaPend,b=S.bank;if(!p)return;
-  (p.due||[]).forEach(l=>{const j=l.v*taxaEscada(l.prazo);b.juros+=j;b.arvore+=l.v+j;ev.push(`Plantio de ${l.prazo} semanas colhido para o Sonho: ${f1(l.v+j)}.`)});
-  if(p.imprev){const [nome,v]=p.imprev;if(S.pots.reserva>=v){S.pots.reserva-=v;ev.push(`Imprevisto (${nome}) pago com a Reserva.`)}else if(S.pots.agora>=v){S.pots.agora-=v;ev.push(`Imprevisto (${nome}) pago com o Agora.`)}else{S.conserto={nome,valor:v+5};ev.push(`Imprevisto (${nome}) ficou para depois: ${v+5} Sementes.`)}}
+  (p.due||[]).forEach(l=>{const j=l.v*taxaLote(l);b.juros+=j;b.arvore+=l.v+j;ev.push(`Plantio de ${l.prazo} semanas colhido para o Sonho: ${f1(l.v+j)}.`)});
+  if(p.imprev){const [nome,v]=p.imprev;if(S.pots.reserva>=v){S.pots.reserva-=v;ev.push(`Imprevisto (${nome}) pago com a Reserva.`)}else if(S.pots.agora>=v){S.pots.agora-=v;ev.push(`Imprevisto (${nome}) pago com o Agora.`)}else{const r=marcarConserto(nome,v);ev.push(r.somou?TXT_CONSERTO_SOMADO(r.c):`Imprevisto (${nome}) ficou para depois: ${v+5} Sementes.`)}}
   if(p.mesada>0){const v={};let used=0;POTS.forEach(q=>{v[q.k]=Math.floor(p.mesada*S.regra[q.k]/100);used+=v[q.k]});v.agora+=p.mesada-used;
     S.pots.agora+=v.agora;S.pots.reserva+=v.reserva;b.arvore+=v.sonho;b.depositado+=v.reserva+v.sonho;S.mutirao.meu+=v.compartilhar;addMutirao(v.compartilhar);
     ev.push(`${nomeMesada()}: ${Math.round(p.mesada)} Sementes divididas pela sua regra dos potes.`)}
@@ -6351,6 +6523,16 @@ function viradaResolverSemPerguntar(ev){const p=S.viradaPend,b=S.bank;if(!p)retu
   try{if(S.viradaPend&&S.faixa&&!window.__viradaAberta&&!window.__semViradaPend&&!document.querySelector('.modal')&&!document.getElementById('lesson')&&!document.getElementById('res')){
     window.__viradaAberta=true;setTimeout(()=>{if(!S.viradaPend||document.querySelector('.modal')||document.getElementById('lesson')){window.__viradaAberta=false;return}evento('virada','retomada');viradaContinuar()},400)}}catch(e){}
   return out}}
+// v4.6 (item 5): o conserto que ficou esperando é cobrado sozinho na virada: Reserva, depois Agora, e o Sonho só depois de 2 semanas.
+// Se não der, sobe 10% por semana, até 1,5× o valor original. Vale também nas semanas de ausência.
+function cobrarConserto(ev){const c=S.conserto;if(!c)return;const orig=c.orig||c.valor,teto=Math.ceil(orig*TETO_ATRASO),idade=S.week-(c.desde==null?S.week:c.desde);
+  const de=S.pots.reserva>=c.valor?'reserva':S.pots.agora>=c.valor?'agora':(idade>=2&&S.bank.arvore>=c.valor?'sonho':null);
+  if(de){if(de==='sonho')S.bank.arvore-=c.valor;else S.pots[de]-=c.valor;if(de==='reserva')S.bank.depositado=Math.max(0,S.bank.depositado-c.valor);
+    ev.push(TXT_CONSERTO_PAGO(c,de));evento('conserto','pago:'+de);S.conserto=null;return}
+  const antes=c.valor;if(S.faixa!=='5-7')c.valor=Math.min(teto,Math.ceil(c.valor*1.1)); /* P3 (C39, C40): na 5–7 o conserto só espera, sem ficar mais caro */ev.push(TXT_CONSERTO_ESPERA(c,c.valor>antes))}
+// textos provisórios (palavras finais da curadoria)
+const TXT_CONSERTO_PAGO=(c,de)=>`O pote ${({reserva:'Reserva',agora:'Agora',sonho:'Sonho'})[de]} pagou o conserto: ${c.nome}, ${c.valor} Sementes.${de==='sonho'?' O conserto esperou 2 semanas e saiu do Sonho. Ter Reserva evita isso.':''}`;
+const TXT_CONSERTO_ESPERA=(c,subiu)=>`O conserto (${c.nome}) continua esperando${subiu?` e ficou mais caro: agora custa ${c.valor} Sementes`:`: ${c.valor} Sementes`}.`;
 function imprevisto(im,then){
   if(!im)return then&&then();
   const [nome,v]=im;
@@ -6362,13 +6544,13 @@ function imprevisto(im,then){
   m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=b.dataset.i;
     if(c==='res'){S.pots.reserva-=v;S.bank.depositado=Math.max(0,S.bank.depositado-v);toast('Pago com a Reserva. O plano continua de pé.')}
     else if(c==='agora'){S.pots.agora-=v;toast('Pago com o Agora.')}
-    else{S.conserto={nome,valor:v+5};toast(`Conserto marcado para a próxima semana: ${v+5} Sementes.`)}
+    else{const r=marcarConserto(nome,v);toast(r.somou?TXT_CONSERTO_SOMADO(r.c):`Conserto marcado para a próxima semana: ${v+5} Sementes.`)}
     if(S.viradaPend)S.viradaPend.imprev=null;
     save();m.remove();render();then&&then()});
 }
 function harvest(list,then){
   if(!list.length)return then&&then();
-  const l=list[0],r=taxaEscada(l.prazo),j=l.v*r,k=Math.floor(52/l.prazo);
+  const l=list[0],r=taxaLote(l),j=l.v*r,k=Math.floor(52/l.prazo);
   const comp=l.v*Math.pow(1+r,k),simp=l.v+l.v*r*k;
   const meta=S.sonhoMeta?SHOP.find(x=>x.id===S.sonhoMeta):null;
   const daSonho=meta&&l.v+j+S.bank.arvore>=shopPrice(meta);
@@ -6379,7 +6561,7 @@ function harvest(list,then){
     <button class="choice" data-h="juros"><b>Colher só os juros e replantar o resto</b><span>${faixa().id==='8-10'?'O que você ganhou vai para o pote, e só o plantio continua crescendo.':'Os juros vão para o pote, e só o plantio continua rendendo: juros simples.'}</span></button>
     <button class="choice" data-h="tudo"><b>Colher tudo para o Sonho</b><span>${f1(l.v+j)} voltam para a Árvore, livres para usar no seu Sonho.</span></button>`);
   const replant=v=>{const room=Math.max(0,teto()-(S.bank.arvore+lotsSum()));const x=Math.min(v,room);
-    if(x>0)S.bank.lots.push({id:S.nextLot++,v:x,prazo:l.prazo,start:S.week,end:S.week+l.prazo});if(v-x>0){S.bank.arvore+=v-x;toast('Parte voltou para o Sonho: o teto da faixa não deixa mais Sementes rendendo.')}};
+    if(x>0)S.bank.lots.push({id:S.nextLot++,v:x,prazo:l.prazo,start:S.week,end:S.week+l.prazo,r:taxaEscada(l.prazo)});if(v-x>0){S.bank.arvore+=v-x;toast('Parte voltou para o Sonho: o teto da faixa não deixa mais Sementes rendendo.')}};
   m.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const h=b.dataset.h;
     S.bank.juros+=j;if(h==='all')replant(l.v+j);else if(h==='juros'){S.pots.agora+=j;replant(l.v)}else S.bank.arvore+=l.v+j;
     if(S.viradaPend&&S.viradaPend.due)S.viradaPend.due=S.viradaPend.due.filter(x=>x.id!==l.id);
@@ -6397,8 +6579,8 @@ function perguntaDoDia(){
     <div class="opts">${ex.opts.map((o,i)=>`<button class="opt" data-q="${i}"><span class="k">${i+1}</span>${o}</button>`).join('')}</div><div id="pq-f"></div>`);
   m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.q===ex.ans;tone(ok);
     m.querySelectorAll('[data-q]').forEach((x,i)=>{x.disabled=true;if(i===ex.ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
-    S.perguntaDia=dayAbs();receber(2,'Pergunta do dia');save();
-    m.querySelector('#pq-f').innerHTML=`<p style="margin-top:10px"><b>${ok?'Isso aí!':'Ainda não.'}</b> ${ex.exp} Tentar já vale: +2 Sementes para a Mesada.</p><div class="row" style="margin-top:10px"><button class="btn" id="pq-ok">Continuar</button></div>`;
+    S.perguntaDia=dayAbs();save(); // v4.7 (M3): a Pergunta do dia não paga mais Sementes só por tentar (D4, 19/11); a Missão do dia ligada a ela segue até a Fase 1
+    m.querySelector('#pq-f').innerHTML=`<p style="margin-top:10px"><b>${ok?'Isso aí!':'Ainda não.'}</b> ${ex.exp} Tentar ajuda a aprender.</p><div class="row" style="margin-top:10px"><button class="btn" id="pq-ok">Continuar</button></div>`;
     m.querySelector('#pq-ok').onclick=()=>{m.remove();render()}});
 }
 
@@ -6465,9 +6647,14 @@ function nivelamento(){
   };
   draw();
 }
+const SOLO_MAX_SEMANA=2;
+const TXT_SOLO_LIMITE='Selo conquistado! Nesta semana, as Sementes das missões feitas sozinho já chegaram ao limite.'; // provisório (curadoria)
 function completeMission(u,modo){S.missions[u.id]=modo;S.selos[u.id]=true;S.estrelas+=10;if(missaoEmRota(u.id))markPractice();if(S.missPend)delete S.missPend[u.id];
   // v2.7: em família vale 80 e soma 30 ao Mutirão (confirmada pelo adulto); sozinho vale 40
-  if(modo==='familia'){receber(80,`Missão e Selo: ${u.title}`);addMutirao(30)}else receber(40,`Missão e Selo (sozinho): ${u.title}`);
+  let pagou=true;if(modo==='familia'){receber(80,`Missão e Selo: ${u.title}`);addMutirao(30)}else{
+    // v4.6 (item 5): no máximo 2 missões feitas sozinho pagas por semana; as outras dão o Selo, sem Sementes
+    const so=S.soloSem&&S.soloSem.w===S.week?S.soloSem:(S.soloSem={w:S.week,n:0});pagou=so.n<SOLO_MAX_SEMANA;if(pagou){so.n++;receber(40,`Missão e Selo (sozinho): ${u.title}`)}}
+  u._pagou=pagou;
   evento('missao',u.id+':'+modo);save();tone(true)}
 function openMission(n){
   const done=!!S.missions[n.u.id];const who=cast(n.u.mission.who);const solo=soloOk();
@@ -6481,7 +6668,7 @@ function openMission(n){
   m.querySelector('#ms-x').onclick=()=>m.remove();
   const finish=modo=>{
     if(modo==='familia'){(S.missPend||(S.missPend={}))[n.u.id]=true;evento('missaoPedida',n.u.id);save();m.remove();render();toast('Boa! Agora peça para um adulto confirmar na área dos Responsáveis.');return}
-    completeMission(n.u,modo);m.remove();render();toast(`Selo conquistado! 40 Sementes chegam no ${nomeMesada()}.`)};
+    completeMission(n.u,modo);m.remove();render();toast(n.u._pagou===false?TXT_SOLO_LIMITE:`Selo conquistado! 40 Sementes chegam no ${nomeMesada()}.`)};
   const ok=m.querySelector('#ms-ok');if(ok)ok.onclick=()=>finish('familia');
   const so=m.querySelector('#ms-solo');if(so)so.onclick=()=>finish('solo');
 }
@@ -6660,10 +6847,13 @@ function finishLesson(){
   const {lesson,practice}=L;
   const acc=Math.round(L.firstTry/L.total*100),perfect=acc===100&&!L.pulados,persistiu=!perfect&&!L.pulados;
   // v4.5.2 (P1, Rodrigo 19/11: premiar quem persiste): o bônus de +5 Estrelas vale para quem completa sem pular, mesmo errando. Sementes sem mudança.
-  const est=practice?5:(10+(perfect||persistiu?5:0));const sem=practice?3:5+Math.round(acc/100*5);
+  const est=practice?5:(10+(perfect||persistiu?5:0));
+  // v4.6 (item 5): o treino paga +3 só na 1ª vez por lição em cada semana
+  const tr=S.treinoSem&&S.treinoSem.w===S.week?S.treinoSem:(S.treinoSem={w:S.week,ids:{}});const treinoPago=practice&&!tr.ids[lesson.id];if(practice)tr.ids[lesson.id]=1;
+  const sem=practice?(treinoPago?3:0):5+Math.round(acc/100*5);
   const voltou=S.semanasSemJogar>=2;
   const uObj=UNITS.find(u=>u.lessons.some(l=>l.id===lesson.id));const antes=uObj?unitLessonsDone(uObj):true;
-  S.estrelas+=est;if(emRota(lesson.id))markPractice();receber(sem,practice?'Treino':'Lição');
+  S.estrelas+=est;if(emRota(lesson.id))markPractice();if(sem>0)receber(sem,practice?'Treino':'Lição');
   if(!practice)S.acc[lesson.id]=acc;
   agendarRevisao(lesson.id,practice);
   if(voltou){S.semanasSemJogar=0;evento('voltou',lesson.id)} /* v4.5.2 (P6): o acolhimento fica, sem Sementes */
@@ -6757,11 +6947,11 @@ const COFRE_ICS=['⭐','🎯','🚲','🛴','🎮','🎧','📱','💻','🎁','
 const COFRE_ORIG=['Mesada','Presente','Trabalho','Outro'];
 const COFRE_COM=['Lanche','Brinquedo','Presente','Doação','Passeio','Outro'];
 const COFRE_CORES=['#E8743B','#3B7DD8','#C2477A','#2E9E8F','#8A5CC7','#B8860B'];
-function cofreNovo(){return {v:1,potes:COFRE_BASE.map(([id,nome,k,ic])=>({id,nome,ic,cor:(POTS.find(x=>x.k===k)||{}).c||'#12B8BB',base:k,saldo:0,meta:null})),hist:[],premSem:{},premMeta:{},prox:1}}
+function cofreNovo(){return {v:COFRE_V,potes:COFRE_BASE.map(([id,nome,k,ic])=>({id,nome,ic,cor:(POTS.find(x=>x.k===k)||{}).c||'#12B8BB',base:k,saldo:0,meta:null})),hist:[],premSem:{},premMeta:{},prox:1}}
 let C;try{C=JSON.parse(localStorage.getItem(COFRE_KEY)||'null')}catch(e){C=null}
 if(!C||!Array.isArray(C.potes))C=cofreNovo();
-// v4.0 (Padrao_dos_potes.md): o pote que se chamava Gastar passa a se chamar Agora; só troca se a pessoa não mudou o nome
-{const g=C.potes.find(p=>p.id==='gastar');if(g&&g.nome==='Gastar'){g.nome='Agora';try{localStorage.setItem(COFRE_KEY,JSON.stringify(C))}catch(e){}}}
+// v4.7 (R1): a migração solta da v4.0 (Gastar → Agora) agora é a 1 → 2 da cadeia do cofre (06z-estado-versao.js)
+{const v0=C.v;C=migrarCofre(C);if(C.v!==v0){try{localStorage.setItem(COFRE_KEY,JSON.stringify(C))}catch(e){}}}
 function cofreSave(){try{localStorage.setItem(COFRE_KEY,JSON.stringify(C))}catch(e){}}
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 // aceita "12", "12,50", "12.50", "R$ 1.200,00"; devolve centavos inteiros
@@ -7024,7 +7214,7 @@ function pushAtivar(silencioso){let permP;try{permP=(!silencioso&&pushApi()&&Not
 async function pushAtivarCom(permP,silencioso){
   let perm;try{perm=await permP}catch(e){perm='denied'}
   const reg=await pushRegistro(true);if(!reg)return 'sem-suporte';
-  const j=jogador();if(!j.envio)return 'sem-envio';
+  const j=jogador();if(!envioOn(j))return 'sem-envio'; // v4.7 (M5): sem o termo aceito, nem a inscrição do aparelho nem o rpc saem
   if(perm!=='granted'){if(!silencioso){pushEst().estado='negado';save();evento('push','negado')}return 'negado'}
   try{const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSH_PUB)});
     await rpc('jogador_push_salvar',{p_id:j.id,p_segredo:j.seg,p_sub:sub.toJSON()});
@@ -7047,7 +7237,11 @@ function pushPergunta(){const adulto=faixa().id==='5-7';pushEst().perguntou=Date
     toast(r==='ok'?'Combinado! Os lembretes estão ligados.':r==='negado'?'Tudo bem. Se mudar de ideia, os avisos podem ser ligados nos ajustes do aparelho.':r==='sem-envio'?'Para receber lembretes, o envio de dados de uso precisa estar ligado (rodapé).':'Não deu para ligar os lembretes agora. Tente de novo no Mais.')}}
 // v3.8.1: lembretes vêm marcados no cadastro; quem já jogava vê a pergunta ao abrir a trilha (e de novo 3 dias depois de "agora não").
 // Quem já aceitou tem a inscrição renovada em silêncio 1 vez por dia.
-async function pushTalvezPerguntar(){const p=pushEst();if(!S.faixa||S.teste||!S.tutBanco)return;
+// v4.6 (item 6): chave de emergência. Hoje fica ligada (exceção do Rodrigo); com false, o jogo não pede lembrete direto à criança
+// (a 5-7, em que o pedido é para o adulto, e os perfis de adulto continuam)
+let PEDIR_LEMBRETE_CRIANCA=true;
+const pedidoEhParaCrianca=()=>faixa().id!=='5-7'&&!(S.perfil==='resp'||S.perfil==='adulto');
+async function pushTalvezPerguntar(){const p=pushEst();if(!S.faixa||S.teste||!S.tutBanco)return;if(!PEDIR_LEMBRETE_CRIANCA&&pedidoEhParaCrianca())return;
   if(p.estado==='ativo'){if(pushApi()&&Notification.permission==='granted'&&Date.now()-(p.sinc||0)>864e5)await pushAtivar(true);return}
   if(!(p.estado==='nunca'||(p.estado==='depois'&&Date.now()-(p.em||0)>PUSH_DEPOIS_DIAS*864e5)))return;
   if(TAB!=='trilha'||document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res'))return;
@@ -7063,11 +7257,13 @@ ACT.pushAlternar=()=>{if(!pushApi())return toast(iosSemApp()?'Adicione o jogo à
   if(pushEst().estado==='ativo')return pushDesligar().then(()=>{render();toast('Lembretes desligados.')});
   // o pedido do sistema precisa sair já no toque (iPhone)
   return pushAtivar().then(r=>{render();toast(r==='ok'?'Lembretes ligados.':r==='negado'?'As notificações estão bloqueadas nos ajustes do aparelho.':r==='sem-envio'?'Ligue o envio de dados de uso (rodapé) para receber lembretes.':r==='sem-suporte'?'Os lembretes funcionam no jogo instalado pelo site.':'Não deu para ligar agora.')})};
+// v4.6 (item 2): aviso no cadastro. Provisório (Copy).
+const TXT_LEMBRETE_AVISO='O jogo pode mandar um lembrete na hora de jogar. Dá para desligar quando quiser, na Área dos responsáveis.'; // Copy A21 revista (25/11)
 // v3.8.1: no cadastro, "Quero lembretes" já vem marcado. O pedido do sistema sai no toque em Continuar.
 {const _cm=cadastroModal;cadastroModal=function(editar){const out=_cm.apply(this,arguments);if(editar||!pushApi())return out;
   const m=[...document.querySelectorAll('.modal.cadastro')].pop();if(!m||m.querySelector('#cd-push'))return out;
-  m.querySelector('.cd-erro').insertAdjacentHTML('beforebegin','<label class="pf-check"><input type="checkbox" id="cd-push" checked> <span><b>🔔 Quero lembretes do jogo</b></span></label>');
-  m.querySelector('#cd-ok').addEventListener('click',()=>{const ok=['#cd-idade','#cd-gen','#cd-uf','#cd-orig'].every(id=>m.querySelector(id).value);if(!ok)return;
+  m.querySelector('.cd-erro').insertAdjacentHTML('beforebegin','<label class="pf-check"><input type="checkbox" id="cd-push" checked> <span><b>🔔 Quero lembretes do jogo</b></span></label><p class="pf-nota">'+TXT_LEMBRETE_AVISO+'</p>');
+  m.querySelector('#cd-ok').addEventListener('click',()=>{const ok=!!m.querySelector('#cd-idade').value;if(!ok)return;
     if(m.querySelector('#cd-push').checked){evento('push','cadastro');pushAtivar().then(r=>{if(r!=='ok')evento('push','cadastro-'+r)}).catch(()=>{})}
     else{Object.assign(pushEst(),{estado:'depois',em:Date.now()});evento('push','cadastro-nao')}},true);
   return out}}
@@ -7372,13 +7568,14 @@ const ABERTURA=[
   {who:'mel',t:'Você joga lições curtas e ganha Sementes.',p:'As Sementes vão para os 4 potes: Agora, Reserva, Sonho e Compartilhar. Você decide quanto vai para cada um.'},
   {who:'caio',t:'E tem missão para fazer em casa, com a família.',p:'Longe da tela, sem precisar contar quanto a casa ganha. Vamos começar?'}
 ];
+const TXT_FAIXA_INDICADA='Para crianças e jovens de 5 a 17 anos e suas famílias.'; // v4.6 (item 7)
 function aberturaModal(depois){
   let i=0;const m=modal('');m.classList.add('abertura');evento('abertura','inicio');
   const fim=pulou=>{S.abertura=true;evento('abertura',pulou?'pulou:'+(i+1):'fim');save();m.remove();depois()};
   const draw=()=>{const c=ABERTURA[i],ult=i===ABERTURA.length-1;
     m.firstChild.innerHTML=`<div class="passos" aria-hidden="true">${ABERTURA.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
       <div class="say">${av(c.who,72,'cheer')}<div class="bubble"><span class="who">${CHARS[c.who].name}</span>${c.t}</div></div>
-      <p>${c.p}</p><div class="row"><button class="btn" id="ab-ok">${ult?'Começar':'Continuar'}</button>${ult?'':'<button class="sbtn" id="ab-pular">Pular</button>'}</div>`;
+      <p>${c.p}</p>${i===0?`<p class="pf-nota">${TXT_FAIXA_INDICADA}</p>`:''}<div class="row"><button class="btn" id="ab-ok">${ult?'Começar':'Continuar'}</button>${ult?'':'<button class="sbtn" id="ab-pular">Pular</button>'}</div>`;
     m.querySelector('#ab-ok').onclick=()=>{if(ult)fim(false);else{i++;draw()}};
     const p=m.querySelector('#ab-pular');if(p)p.onclick=()=>fim(true)};
   draw();
@@ -7404,10 +7601,10 @@ function mostrarPerfil(){
   if(document.querySelector('.modal')||document.getElementById('lesson'))return false;
   const p=perfilDoAval(reg);S.perfilNome=p.nome;evento('perfil',p.nome);save();
   const kids=reg.chave==='5-7';
-  const m=modal(`<div class="eyebrow">Resultado do Desafio de entrada</div><h2>${p.nome}</h2>
+  const m=modal(`<div class="eyebrow">Resultado do "Mostre o que você já sabe"</div><h2>${p.nome}</h2>
     <div class="say">${av(guideId(),64,'cheer')}<div class="bubble"><span class="who">${nomeGuia()}</span>${p.txt}</div></div>
     <p><b>Para treinar primeiro:</b> ${p.treino}</p>${kids?'<p class="aval-nota">Para o adulto: a trilha já começa por aí. Joguem juntos as primeiras lições.</p>':''}
-    <p class="aval-nota">Não é nota: é um ponto de partida. No fim das 4 semanas, o Desafio de saída mostra o que mudou.</p>
+    <p class="aval-nota">Não é nota: é um ponto de partida. No fim das 4 semanas, o "Mostre o que você aprendeu" mostra o que mudou.</p>
     <div class="row"><button class="btn" id="pf-ok">Vamos lá</button></div>`);
   m.querySelector('#pf-ok').onclick=()=>{m.remove();render()};return true;
 }
@@ -7508,27 +7705,33 @@ missoesCard=function(){
 
 /* ---------- 70 e 94 · Coleção da Turminha ---------- */
 const grausPrata=()=>UV().filter(u=>grauDe(u)>=2).length;
+/* v4.7 (teste do Rodrigo no celular, 25/11): a figurinha vinha quase toda lição (1ª lição, 3 lições, missão do dia, e a evolução
+   a cada 5 e 15 lições), o que fazia dela prêmio por presença (regra 3). Agora cada figurinha vem de um marco de DOMÍNIO ou DECISÃO,
+   anunciado e sem sorteio, e a evolução Prata/Ouro vem de objetivos concluídos depois de ganhá-la (2 e 5), não de lições jogadas.
+   Quem já tinha figurinha fica com ela e com o nível que já tinha. */
+const objetivosFeitos=()=>UV().filter(unitLessonsDone).length;
+const grausNivel=n=>UV().filter(u=>grauDe(u)>=n).length;
 const FIGURINHAS=[
-  {who:'tiko',como:'Jogar a 1ª lição',ok:()=>licoesFeitasV41()>=1,prog:()=>[licoesFeitasV41(),1]},
-  {who:'mel',como:'Jogar 3 lições',ok:()=>licoesFeitasV41()>=3,prog:()=>[licoesFeitasV41(),3]},
-  {who:'bia',como:'Fazer uma missão do dia',ok:()=>(S.ev||[]).some(e=>e[2]==='missao_dia'),prog:()=>[(S.ev||[]).some(e=>e[2]==='missao_dia')?1:0,1]},
-  {who:'caio',como:'Terminar o seu primeiro objetivo da trilha',ok:()=>UV().some(unitLessonsDone),prog:()=>[Math.min(1,UV().filter(unitLessonsDone).length),1]}, // v4.5.2 (Head de Game Design): era 'Fechar 1 semana de Ritmo' (presença)
-  {who:'leticia',como:'Fazer uma missão em família',ok:()=>Object.keys(S.missions||{}).length>=1,prog:()=>[Object.keys(S.missions||{}).length,1]},
-  {who:'vinicius',como:'Jogar 10 lições',ok:()=>licoesFeitasV41()>=10,prog:()=>[licoesFeitasV41(),10]},
-  {who:'natty',como:'Ganhar um Desafio Prata',ok:()=>grausPrata()>=1,prog:()=>[grausPrata(),1]},
-  {who:'rodrigo',como:'Jogar 20 lições',ok:()=>licoesFeitasV41()>=20,prog:()=>[licoesFeitasV41(),20]}
+  {who:'tiko',como:'Concluir o 1º objetivo da trilha',ok:()=>objetivosFeitos()>=1,prog:()=>[Math.min(1,objetivosFeitos()),1]},
+  {who:'leticia',como:'Fazer uma missão em família',ok:()=>Object.keys(S.missions||{}).length>=1,prog:()=>[Math.min(1,Object.keys(S.missions||{}).length),1]},
+  {who:'bia',como:'Concluir um Desafio Prata',ok:()=>grausNivel(2)>=1,prog:()=>[Math.min(1,grausNivel(2)),1]},
+  {who:'mel',como:'Concluir 3 objetivos da trilha',ok:()=>objetivosFeitos()>=3,prog:()=>[Math.min(3,objetivosFeitos()),3]},
+  {who:'vinicius',como:'Conquistar 3 Selos de missão em família',ok:()=>Object.keys(S.selos||{}).length>=3,prog:()=>[Math.min(3,Object.keys(S.selos||{}).length),3]},
+  {who:'natty',como:'Concluir um Desafio Ouro',ok:()=>grausNivel(3)>=1,prog:()=>[Math.min(1,grausNivel(3)),1]},
+  {who:'caio',como:'Concluir 6 objetivos da trilha',ok:()=>objetivosFeitos()>=6,prog:()=>[Math.min(6,objetivosFeitos()),6]},
+  {who:'rodrigo',como:'Fazer o "Mostre o que você aprendeu"',ok:()=>{try{return avalFeito('saida')}catch(e){return false}},prog:()=>{let f=false;try{f=avalFeito('saida')}catch(e){}return [f?1:0,1]}}
 ].filter(f=>CHARS[f.who]);
-const EVOLUI=[0,5,15],NIVEL_NOME=['Bronze','Prata','Ouro'];
-function nivelFig(id){const c=(S.colecao||{})[id];if(!c)return 0;const extra=licoesFeitasV41()-c.em;return EVOLUI.filter(v=>extra>=v).length}
-function checaColecao(){
-  const col=S.colecao||(S.colecao={});const novas=[];
-  FIGURINHAS.forEach(f=>{if(!col[f.who]&&f.ok()){col[f.who]={em:licoesFeitasV41(),dia:dayAbs(),n:1};novas.push(f)}
+const EVOLUI=[0,2,5],NIVEL_NOME=['Bronze','Prata','Ouro'];
+function nivelFig(id){const c=(S.colecao||{})[id];if(!c)return 0;if(c.eo==null)return c.n||1; /* save antigo: ganha a base na próxima checagem */
+  const extra=objetivosFeitos()-c.eo;return Math.max(c.n||1,EVOLUI.filter(v=>extra>=v).length)}function checaColecao(){
+  const col=S.colecao||(S.colecao={});const novas=[];Object.values(col).forEach(c=>{if(c&&c.eo==null)c.eo=objetivosFeitos()});
+  FIGURINHAS.forEach(f=>{if(!col[f.who]&&f.ok()){col[f.who]={em:licoesFeitasV41(),eo:objetivosFeitos(),dia:dayAbs(),n:1};novas.push(f)}
     else if(col[f.who]){const n=nivelFig(f.who);if(n>(col[f.who].n||1)){col[f.who].n=n;novas.push({...f,evoluiu:n})}}});
   if(!novas.length)return false;save();
   const f=novas[0];evento('figurinha',f.who+(f.evoluiu?':'+f.evoluiu:''));
-  if(document.querySelector('.modal')||document.getElementById('lesson')){toast(f.evoluiu?`${CHARS[f.who].name} evoluiu para ${NIVEL_NOME[f.evoluiu-1]}!`:`Figurinha nova: ${CHARS[f.who].name}!`);return false}
+  if(f.evoluiu||document.querySelector('.modal')||document.getElementById('lesson')){toast(f.evoluiu?`${CHARS[f.who].name} evoluiu para ${NIVEL_NOME[f.evoluiu-1]}!`:`Figurinha nova: ${CHARS[f.who].name}!`);return false}
   celebrar(f.evoluiu?`${CHARS[f.who].name} evoluiu!`:`Figurinha nova: ${CHARS[f.who].name}`,
-    f.evoluiu?`Agora é ${NIVEL_NOME[f.evoluiu-1]}. A prática faz a Turminha crescer.`:`Você ganhou por: ${f.como.charAt(0).toLowerCase()+f.como.slice(1)}. Veja a Coleção da Turminha em Missões.`,av(f.who,96,'cheer'));
+    f.evoluiu?`Agora é ${NIVEL_NOME[f.evoluiu-1]}. A prática faz a Turminha crescer.`:`Você ganhou por: ${f.como.charAt(0).toLowerCase()+f.como.slice(1)}. `,av(f.who,96,'cheer'));{const m=[...document.querySelectorAll('.modal')].pop(),ok=m&&m.querySelector('#cb-ok');if(ok)ok.insertAdjacentHTML('beforebegin','<button class="sbtn" id="cb-colecao" type="button" style="min-height:44px;margin-right:8px">Ver coleção</button>');const vc=m&&m.querySelector('#cb-colecao');if(vc)vc.onclick=()=>{m.remove();TAB='missoes';render();setTimeout(()=>{try{const c=document.querySelector('.card.colecao');if(c&&c.scrollIntoView)c.scrollIntoView({block:'center'})}catch(e){}},120)}}
   return true;
 }
 function colecaoCard(){
@@ -7536,9 +7739,9 @@ function colecaoCard(){
   const prox=FIGURINHAS.find(f=>!col[f.who]);
   return `<div class="card colecao"><div class="row-sb"><div class="eyebrow">Coleção da Turminha</div><span>${tem} de ${FIGURINHAS.length}</span></div>
     <div class="figs">${FIGURINHAS.map(f=>{const c=col[f.who],n=c?nivelFig(f.who):0,[a,t]=f.prog();
-      const falta=c?(n<3?`Próximo nível em ${Math.max(0,c.em+EVOLUI[n]-licoesFeitasV41())} ${c.em+EVOLUI[n]-licoesFeitasV41()===1?'lição':'lições'}`:'Nível máximo'):`${f.como} (${Math.min(a,t)} de ${t})`;
+      const faltaObj=c?Math.max(0,(c.eo==null?objetivosFeitos():c.eo)+EVOLUI[Math.min(n,2)]-objetivosFeitos()):0;const falta=c?(n<3?`Próximo nível em ${faltaObj} ${faltaObj===1?'objetivo':'objetivos'} da trilha`:'Nível máximo'):`${f.como} (${Math.min(a,t)} de ${t})`;
       return `<div class="fig ${c?'tem n'+n:'falta'}" title="${escH(falta)}"><div class="fig-av">${av(f.who,56)}</div><b>${c?CHARS[f.who].name:'?'}</b><small>${c?'★'.repeat(n)+'☆'.repeat(3-n):escH(f.como)}</small></div>`}).join('')}</div>
-    <p class="md-nota">${prox?`Próxima figurinha: ${prox.como.charAt(0).toLowerCase()+prox.como.slice(1)}.`:'Coleção completa!'} Cada figurinha evolui com as lições: Bronze, Prata e Ouro. Sem sorteio: você sempre sabe como ganhar.</p></div>`;
+    <p class="md-nota">${prox?`Próxima figurinha: ${prox.como.charAt(0).toLowerCase()+prox.como.slice(1)}.`:'Coleção completa!'} Cada figurinha sobe de nível (Bronze, Prata e Ouro) quando você conclui mais objetivos da trilha. Sem sorteio: você sempre sabe como ganhar.</p></div>`;
 }
 
 /* ---------- 83 · Prêmios da família ---------- */
@@ -7593,7 +7796,7 @@ ACT.relampago=d=>{
     evento('relampago',(fam?'familia':'solo')+':'+jog.map(j=>j.t).join('-'));save();
     m.firstChild.innerHTML=`<h2>⚡ Fim do desafio!</h2><div class="torres">${jog.map(torre).join('')}</div>
       <p>${fam?`Placar da família: ${jog.map(j=>`${j.n} ${j.t}`).join(' · ')}. O que vale é jogar junto.`:`Você acertou ${jog[0].t} de ${qs.length}.`}</p>
-      <p>${pagar?`+${v} Sementes para a Mesada.`:'Hoje as Sementes do desafio já foram recebidas: este foi treino.'}</p>
+      <p>${pagar?`+${v} Sementes para o ${nomeMesada()}.`:'Hoje as Sementes do desafio já foram recebidas: este foi treino.'}</p>
       <div class="row"><button class="btn" id="rl-ok">Fechar</button></div>`;
     m.querySelector('#rl-ok').onclick=()=>{m.remove();render()};tone(true)};
   const draw=()=>{if(i>=qs.length)return fim();
@@ -11001,14 +11204,12 @@ function caminhoTurma(){
 }
 // crianças e adolescentes conferem a idade; adultos (resp e adulto) conferem o perfil
 const caminhoLink=()=>['resp','adulto'].includes(trilhaChave())?'Não é o seu perfil? Mude em Meu cadastro':'Não é a sua idade? Corrija em Meu cadastro';
-let caminhoSessaoS=null; // o cartão fica na tela durante a sessão em que apareceu (para este S), até tocar em Começar
-function caminhoDeveAparecer(){
-  if(!trilhaAtiva()||!S.faixa||!S.cadOk||(S.faixa==='14-17'&&!S.perfil))return false;
-  if(!S.caminhoVisto){S.caminhoVisto=dayAbs()||1;caminhoSessaoS=S;save();evento('caminho','visto')}
-  return caminhoSessaoS===S;
-}
+/* v4.7 (M4, Rodrigo 25/11): o cartão "Seu caminho" deixou o topo da trilha. Ele aparece UMA vez, como janela, depois da 1ª lição
+   (caminhoJanela, 52-cadastro-curto.js) e depois fica em Mais › Seu caminho. caminhoCard() só devolve o HTML (sem efeito colateral);
+   S.caminhoVisto marca a 1ª vez. */
+const caminhoPossivel=()=>!!(trilhaAtiva()&&S.faixa&&S.cadOk&&!(S.faixa==='14-17'&&!S.perfil));
 function caminhoCard(){
-  if(!caminhoDeveAparecer())return '';
+  if(!caminhoPossivel())return '';
   const ets=etapasDaTrilha();
   return `<div class="card seu-caminho" role="region" aria-label="Seu caminho"><div class="eyebrow">${caminhoTurma()}</div><h3>Seu caminho</h3>
     <p class="caminho-obj"><b>No fim, você vai poder dizer:</b> "${objetivoCurto()}"</p>
@@ -11017,11 +11218,11 @@ function caminhoCard(){
     <div class="btns"><button class="sbtn pri" id="caminho-ok" data-act="caminhoOk">Começar</button></div>
     <p class="caminho-nota"><button class="linkbtn" data-act="cadastro">${caminhoLink()}</button></p></div>`;
 }
-ACT.caminhoOk=()=>{caminhoSessaoS=null;S.caminhoVisto=S.caminhoVisto||dayAbs()||1;evento('caminho','comecar');save();
+ACT.caminhoOk=()=>{S.caminhoVisto=S.caminhoVisto||dayAbs()||1;evento('caminho','comecar');save();document.querySelectorAll('.modal').forEach(m=>{if(m.querySelector('.seu-caminho'))m.remove()});
   const n=nextLesson();if(n){const x=licaoDaRota(n.id);if(x){startLesson(x.l,x.u);return}}render()};
 
 {const _vt=viewTrilha;viewTrilha=function(){if(!trilhaAtiva())return _vt.apply(this,arguments);
-  const card=caminhoCard();return card+comEtapasNaTela(()=>_vt.apply(this,arguments))}}
+  return comEtapasNaTela(()=>_vt.apply(this,arguments))}}
 
 /* ---------- Área dos responsáveis: Boletim e "Como falar disso em casa" pelas etapas da criança ---------- */
 // boletimTexto e boletimCard usam boletimDados, então o Boletim inteiro passa a ler as etapas (sem a etapa opcional)
@@ -12428,7 +12629,7 @@ const TROCAS_ADULTO=[
  // card de abertura
  ['abertura',h=>h.replace('Ele não mostra erros nem compara com outras crianças.','Ele não mostra erros nem compara você com outras pessoas.')],
  // card "Esta semana"
- ['sementes',h=>h.replace('<span>Mesada do jogo a receber</span>','<span>Sementes a receber</span>')],
+ ['sementes',h=>h.replace(`<span>Sementes para o ${nomeMesada()}</span>`,'<span>Sementes a receber</span>')],
  // card "Pergunta da semana": título e nota
  ['pergunta-titulo',h=>h.replace('<h4>Para o jantar ou o caminho da escola</h4>','<h4>Para pensar nesta semana</h4>')],
  ['pergunta-texto',h=>Object.keys(PERGUNTA_ADULTO).reduce((x,id)=>PERGUNTA[id]===PERGUNTA_ADULTO[id][0]?x.split(`>"${PERGUNTA_ADULTO[id][0]}"</p>`).join(`>"${PERGUNTA_ADULTO[id][1]}"</p>`):x,h),()=>true],
@@ -12455,7 +12656,7 @@ const TROCAS_ADULTO=[
  ['apostas',h=>h.replace('com a missão em família sobre o combinado dos jogos.','com a missão sobre o combinado dos jogos.'),h=>!/Compras em games e apostas/.test(h)],
 ];
 // tela do PIN (Área fechada, primeiro acesso ou PIN novo)
-const PIN_HOJE='crie um PIN de 4 números, que a criança não deve saber.',PIN_ADULTO='crie um PIN de 4 números para proteger esta área.';
+const PIN_HOJE='crie um PIN de 4 números, só seu.',PIN_ADULTO='crie um PIN de 4 números para proteger esta área.';
 function textosPerfilAdulto(h){
   const falhas=[];
   TROCAS_ADULTO.forEach(([id,fn,semAlvo])=>{const n=fn(h);if(n===h&&!(semAlvo&&semAlvo(h)))falhas.push(id);h=n});
@@ -12466,7 +12667,7 @@ function textosPerfilAdulto(h){
   if(!paisOk)return h.replace(PIN_HOJE,PIN_ADULTO);return textosPerfilAdulto(h)}}
 // aviso depois de "Confirmar: eu fiz"
 {const _cm=ACT.confmiss;ACT.confmiss=function(){if(!perfilAdultoSemCriancas())return _cm.apply(this,arguments);
-  const _t=toast;toast=function(m){return _t.call(this,String(m).replace('80 Sementes vão para a Mesada da criança e 30 para o Mutirão.','80 Sementes vão para os seus potes e 30 para o Mutirão.'))};
+  const _t=toast;toast=function(m){return _t.call(this,String(m).replace(`80 Sementes vão para o ${nomeMesada()} da criança e 30 para o Mutirão.`,'80 Sementes vão para os seus potes e 30 para o Mutirão.'))};
   try{return _cm.apply(this,arguments)}finally{toast=_t}}}
 // "Como vocês lidam com mesada hoje?" não se aplica a quem não tem crianças
 {const _mc=mesadaCard;mesadaCard=function(){if(perfilAdultoSemCriancas())return '';return _mc.apply(this,arguments)}}
@@ -13809,9 +14010,14 @@ const conquistaOk=r=>!!(r&&r.conquista&&CONQUISTAS_ROUPA[r.conquista]&&CONQUISTA
 const temRoupa=r=>!!r&&roupaPronta(r)&&(!!(S.owned&&S.owned[r.id])||conquistaOk(r));
 const roupaVestida=quem=>{const id=(S.roupa||{})[quem],r=roupaPorId(id);return r&&r.quem===quem&&temRoupa(r)?r:null};
 // a imagem do personagem na pose: a da roupa vestida, se existir; senão, a de sempre
+/* v4.7 (M5, defeito "a roupa comprada some do guia"): a roupa só tem arte em 3 poses (oi, aponta, fim). Na lição o guia troca de pose a cada
+   resposta (ok, pensa, obj) e trocaPose voltava à figura de sempre. Agora, nas poses sem arte de roupa, vale a pose COM roupa mais próxima
+   (a mesma regra do protótipo): ok→fim, pensa→oi, obj→aponta, lupa→aponta. */
+const POSE_ROUPA_PERTO={ok:'fim',pensa:'oi',obj:'aponta',lupa:'aponta',idle:'oi',think:'oi',cheer:'fim',wow:'fim'};
 function arteDaRoupa(quem,pose){
   const padrao=`${ART}${quem}-${pose}.webp`;if(!armarioAtivo())return padrao;
-  const r=roupaVestida(quem);return r&&r.arte&&r.arte[pose]?r.arte[pose]:padrao;
+  const r=roupaVestida(quem);if(!r||!r.arte)return padrao;
+  return r.arte[pose]||r.arte[POSE_ROUPA_PERTO[pose]||'oi']||padrao;
 }
 function vestir(id,quem){
   const r=roupaPorId(id);S.roupa=S.roupa||{};
@@ -14073,7 +14279,292 @@ const RESUMO_MAX=20000;
 if(typeof premiosPaisCard==='function'){const _pp=premiosPaisCard;premiosPaisCard=function(){const h=_pp.apply(this,arguments);
   if(!S.premiosAviso||!h)return h;delete S.premiosAviso;save();
   const k='<div class="card premios-pais">',i=h.indexOf(k),j=i<0?-1:h.indexOf('</div>',i+k.length);if(j<0)return h;return h.slice(0,j+6)+'<p class="pote-dica">'+TXT_PREMIOS_AVISO+'</p>'+h.slice(j+6);}}
-</script>
+/* 50 · Mínimo antes dos convites (v4.6; especificação da Head de Game Design de 19/11, com o adendo; D5 aprovada pelo Rodrigo).
+   Item 2 · Controles atrás do PIN: "Desligar/Ligar envio", "Lembretes" e "Meu cadastro" só mudam com a Área dos responsáveis aberta.
+   Fora dela (Mais, "Como usamos os dados", o link do caminho), o jogo só informa e leva à Área.
+   Na Área, o cartão "Dados e lembretes" reúne os três. Os lembretes continuam ATIVADOS por padrão (decisão do Rodrigo). */
+const TXT_ATRAS_PIN='Isso fica na Área dos responsáveis. Peça a um adulto.'; // provisório (curadoria/Copy)
+function irParaArea(){document.querySelectorAll('.modal').forEach(m=>m.remove());TAB='pais';render();try{window.scrollTo(0,0)}catch(e){}toast(TXT_ATRAS_PIN);evento('atras_pin','')}
+// "Meu cadastro" e "Lembretes": só com a Área aberta
+{const _c=ACT.cadastro;ACT.cadastro=function(){if(!paisOk)return irParaArea();return _c.apply(this,arguments)}}
+if(ACT.pushAlternar){const _p=ACT.pushAlternar;ACT.pushAlternar=function(){if(!paisOk)return irParaArea();return _p.apply(this,arguments)}}
+// "Como usamos os dados": sem a Área aberta, não há botões de mudar; só o texto e o caminho para a Área
+{const _pv=privacidadeModal;privacidadeModal=function(){const out=_pv.apply(this,arguments);
+  try{if(!paisOk){const m=[...document.querySelectorAll('.modal')].pop();const row=m&&m.querySelector('#pv-ok')&&m.querySelector('#pv-ok').parentNode;
+    if(row){['#pv-off','#pv-on'].forEach(s=>{const b=row.querySelector(s);if(b)b.remove()});
+      row.insertAdjacentHTML('beforebegin','<p class="pf-nota">Para mudar o envio, os lembretes ou o cadastro, um adulto abre a Área dos responsáveis.</p>');
+      /* v4.7: o botão "Ajude a melhorar o jogo (na Área)" (#pv-perfil, 09) já leva à Área; não precisa de outro */}}}catch(e){}
+  return out}}
+// cartão na Área dos responsáveis
+function dadosLembretesCard(){const j=S.jog||{envio:true},pe=typeof pushEst==='function'?pushEst():{},lig=pe.estado==='ativo';
+  return `<div class="card dados-lembretes"><div class="eyebrow">Dados e lembretes</div><h4>Só o adulto muda</h4>
+    <div class="row-sb"><span>Envio dos dados de uso</span><b>${envioOn(j)?'ligado':'desligado'}</b></div>
+    <div class="row-sb"><span>Lembretes do jogo</span><b>${lig?'ligados':'desligados'}</b></div>
+    <div class="btns"><button class="sbtn" data-act="pushAlternar">${lig?'Desligar lembretes':'Ligar lembretes'}</button>
+      <button class="sbtn" data-act="envioAlternar">${envioOn(j)?'Desligar envio':'Ligar envio'}</button>
+      <button class="sbtn" data-act="cadastro">Meu cadastro</button><button class="linkbtn" data-act="privacidade">Como usamos os dados</button></div></div>`}
+ACT.envioAlternar=()=>{if(!paisOk)return irParaArea();const j=jogador();if(envioOn(j)){desligarEnvio()}else{ligarEnvio()}setTimeout(()=>render(),50)};
+{const _vp=viewPais;viewPais=function(){const h=_vp.apply(this,arguments);return paisOk&&S.faixa?h+dadosLembretesCard():h}}
+
+/* Item 7 · Assentimento da criança, no 1º acesso, depois da turma (não vale para os perfis de adulto).
+   Duas perguntas de compreensão; o evento 'assentimento' grava só se entendeu de primeira, sem texto. Se a criança não quiser, não joga.
+   Textos provisórios (Copy/curadoria). Na 5-7, o adulto lê junto. */
+const ASSENT_PERG=[
+  {q:'Quem vê o que você faz no jogo?',o:['Só você e a sua família.','Todo mundo na internet.','Os seus amigos da escola.'],c:0,
+   exp:'Ninguém de fora vê o que você faz. A equipe do jogo só recebe números, sem o seu nome.'},
+  {q:'Você pode parar de jogar quando quiser?',o:['Sim, quando eu quiser.','Não, tenho que terminar tudo.'],c:0,exp:'Pode parar quando quiser. O que você já ganhou continua seu.'}];
+const precisaAssentimento=()=>!!S.faixa&&!S.assentiu&&!(S.perfil==='resp'||S.perfil==='adulto')&&!S.teste&&!(typeof window!=='undefined'&&window.__semAssentimento);
+function assentimentoModal(){const kids=faixa().id==='5-7';let i=0,erros=0;const m=modal('');m.classList.add('assentimento');evento('assentimento','inicio');
+  const draw=()=>{
+    if(i>=ASSENT_PERG.length){m.firstChild.innerHTML=`<div class="say">${av(guideId(),64)}<div class="bubble"><span class="who">${nomeGuia()}</span>Quer jogar?</div></div>
+      <p>Você pode dizer não. Ninguém fica bravo.</p><div class="row"><button class="btn" id="as-sim">Quero jogar</button><button class="sbtn" id="as-nao">Agora não</button></div>`;
+      m.querySelector('#as-sim').onclick=()=>{S.assentiu={em:dayAbs(),entendeu:erros===0};evento('assentimento','sim:'+(erros===0?'entendeu':'com-ajuda'));save();m.remove();render()};
+      m.querySelector('#as-nao').onclick=()=>{evento('assentimento','nao');assentNaoTela(m)};return}
+    const p=ASSENT_PERG[i];
+    m.firstChild.innerHTML=`<div class="eyebrow">Antes de começar${kids?' · um adulto lê junto':''}</div><div class="say">${av(guideId(),64)}<div class="bubble"><span class="who">${nomeGuia()}</span>${p.q}</div></div>
+      <div class="opts">${p.o.map((t,k)=>`<button class="opt" data-a="${k}">${t}</button>`).join('')}</div><p class="as-exp" aria-live="polite"></p>`;
+    m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(+b.dataset.a===p.c){i++;draw()}else{erros++;m.querySelector('.as-exp').textContent=p.exp}})};
+  draw()}
+/* v4.7 (pendência da v4.6, Head 19/11): depois de "Agora não", uma saída clara. A criança continua sem jogar, mas não fica presa:
+   - "Chamar um adulto" abre a Área dos responsáveis (com PIN); a janela não volta por cima da Área.
+   - "Fechar" fecha a janela nesta abertura do jogo (assentPausa, só na memória; não grava nada). Dá para olhar o jogo, mas
+     qualquer jeito de JOGAR (lição, Desafio de entrada/saída, nivelamento, Desafio relâmpago) abre de novo a pergunta "Quer jogar?".
+   - Na próxima abertura do jogo, a janela volta, como antes.
+   Textos provisórios: passam pela Copy e pela Curadoria. */
+const TXT_ASSENT_NAO_T='Tudo bem!';
+const TXT_ASSENT_NAO_P='Quando quiser, é só abrir o jogo de novo.'; // A16 aprovado pela Copy
+const TXT_ASSENT_ADULTO='Chamar um adulto';
+const TXT_ASSENT_FECHAR='Fechar';
+const TXT_ASSENT_MUDEI='Mudei de ideia';
+let assentPausa=false;
+function assentNaoTela(m){
+  m.firstChild.innerHTML=`<h2>${TXT_ASSENT_NAO_T}</h2><p>${TXT_ASSENT_NAO_P}</p><div class="row"><button class="btn" id="as-adulto">${TXT_ASSENT_ADULTO}</button><button class="sbtn" id="as-fechar">${TXT_ASSENT_FECHAR}</button></div>
+    <div class="row"><button class="linkbtn" id="as-mudei">${TXT_ASSENT_MUDEI}</button></div>`;
+  m.querySelector('#as-adulto').onclick=()=>{assentPausa=true;evento('assentimento','nao:adulto');irParaArea()};
+  m.querySelector('#as-fechar').onclick=()=>{assentPausa=true;evento('assentimento','nao:fechou');m.remove();render()};
+  m.querySelector('#as-mudei').onclick=()=>{m.remove();assentPausa=false;assentimentoModal()};
+  try{m.querySelector('#as-adulto').focus()}catch(e){}}
+// sem o sim, nada de jogar: as entradas de jogo reabrem a pergunta (com a pausa, a janela não abre sozinha)
+const assentBarra=()=>{if(!precisaAssentimento()||(typeof window!=='undefined'&&window.__semTravaAssentimento))return false; /* testes Node antigos jogam sem o sim: ligam __semTravaAssentimento */assentPausa=false;document.querySelectorAll('.modal').forEach(x=>x.remove());const l=document.getElementById('lesson');if(l){l.remove();L=null}assentimentoModal();return true};
+{const _s=startLesson;startLesson=function(){if(assentBarra())return;return _s.apply(this,arguments)}}
+if(typeof iniciarAval==='function'){const _a=iniciarAval;iniciarAval=function(){if(assentBarra())return;return _a.apply(this,arguments)}}
+if(typeof nivelamento==='function'){const _n=nivelamento;nivelamento=function(){if(assentBarra())return;return _n.apply(this,arguments)}}
+if(typeof nivelamentoNovo==='function'){const _n2=nivelamentoNovo;nivelamentoNovo=function(){if(assentBarra())return;return _n2.apply(this,arguments)}}
+if(typeof ACT.relampago==='function'){const _rl=ACT.relampago;ACT.relampago=function(){if(assentBarra())return;return _rl.apply(this,arguments)}}
+{const _r=render;render=function(){const out=_r.apply(this,arguments);
+  try{if(precisaAssentimento()&&!assentPausa&&!document.querySelector('.modal')&&!document.getElementById('lesson'))assentimentoModal()}catch(e){}
+  return out}}
+// a janela não tem como fechar: sem o sim, a criança não chega à trilha (e ela volta a cada abertura)
+/* 51 · Fase 0 (v4.7, M3): avisos de uma vez só a quem já joga.
+   (a) As Sementes dadas só por presença saíram; (b1) os selinhos do Tiko saíram e as Sementes voltaram ao pote Agora.
+   Quem decide e escreve: Copy, Parecer de 25/11 (textos novos a e b1), aprovados. Estão em constantes TXT_* para trocar fácil.
+   Quem nasce depois desta versão não vê nada (S.avisos vem vazio). A flag é gravada no save pela migração 1 → 2 (06z-estado-versao.js).
+   Cada janela aparece uma vez, com botão; o botão limpa a flag. As notas da Área dos responsáveis ficam num cartão. */
+const TXT_AVISO_SEMENTES={
+  '5-7':{t:'Novidade na Trilha! 🌱',p:'Agora, as Sementes vêm das lições que você termina. Suas Sementes continuam todas aqui!',b:'Legal!'},
+  '8-10':{t:'Novidade na Trilha Dinheiro 🌱',p:'Antes, só abrir o jogo já dava Sementes. Agora, toda Semente vem do que você aprende e decide: lições, missões e objetivos. As Sementes que você já tem continuam todas aqui, e o cofrinho de verdade e os eventos seguem iguais.',b:'Entendi'},
+  '14-17':{t:'Uma regra mudou',p:'Agora, toda Semente vem do que você aprende e decide. Abrir o jogo não dá mais Sementes. Seu saldo continua igual, e o cofrinho de verdade e os eventos seguem como estão.',b:'Entendi'}};
+TXT_AVISO_SEMENTES['11-13']=TXT_AVISO_SEMENTES['8-10'];
+const TXT_AVISO_SELINHOS=(fx,k,n)=>fx==='5-7'
+  ?{t:'Suas Sementes voltaram! 🌱',p:`Os selinhos do Tiko saíram da Loja. As ${n} Sementes que você usou voltaram para o seu pote <b>Agora</b>.`,b:'Legal!'}
+  :{t:'Os selinhos do Tiko saíram da Loja',p:`Você tinha ${k} selinho${k>1?'s':''}. Devolvemos o que ${k>1?'eles custaram':'ele custou'}: <b>${n} Sementes</b> já estão no seu pote <b>Agora</b>.`,b:'Entendi'};
+const TXT_NOTA_PAIS_SEMENTES={t:'Mudança nas Sementes',p:'Tiramos as Sementes dadas só por abrir o jogo. Agora, toda recompensa vem de aprender e decidir. O saldo de cada criança continua igual.'};
+const TXT_NOTA_PAIS_SELINHOS=n=>({t:'Selinhos devolvidos',p:`Os selinhos de acessório do Tiko saíram do jogo. Cada um foi devolvido pelo preço da Loja (${n} Sementes no total, no pote Agora).`});
+function avisoFase0(){
+  const A=S.avisos;if(!S.faixa||!A||!_objetoPuro(A))return false;
+  const fx=faixa().id;
+  const mostra=(o,chave,depois)=>{const m=modal(`<div class="eyebrow">Aviso</div><h3>${o.t}</h3><p>${o.p}</p><div class="row"><button class="btn" id="av0-ok">${o.b}</button></div>`);
+    m.querySelector('#av0-ok').onclick=()=>{m.remove();delete S.avisos[chave];if(chave==='sementes')S.avisos.sementesVisto=1;evento('aviso_fase0',chave);save();render()};return true};
+  if(A.sementes)return mostra(TXT_AVISO_SEMENTES[fx]||TXT_AVISO_SEMENTES['14-17'],'sementes');
+  if(A.selinhos&&A.selinhos.n>0)return mostra(TXT_AVISO_SELINHOS(fx,A.selinhos.k,A.selinhos.n),'selinhos');
+  if(A.selinhos)delete S.avisos.selinhos;
+  return false}
+function checaAvisoFase0(){
+  if(!S.faixa||window.__semJanelasV45||window.__semAvisoFase0)return false;
+  if(document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res'))return false;
+  return avisoFase0()}
+{const _r=render;render=function(){const out=_r.apply(this,arguments);if(S.faixa&&S.avisos&&(S.avisos.sementes||S.avisos.selinhos))setTimeout(()=>{try{checaAvisoFase0()}catch(e){}},1200);return out}}
+// notas na Área dos responsáveis (só quem já jogava antes da v4.7)
+function notasFase0PaisCard(){
+  const A=S.avisos||{},sd=S.selinhosDevolvidos||{},n=Object.values(sd).reduce((a,b)=>a+b,0),itens=[];
+  if(A.nota)itens.push(TXT_NOTA_PAIS_SEMENTES);if(n>0)itens.push(TXT_NOTA_PAIS_SELINHOS(n));
+  if(!itens.length)return '';
+  return `<div class="card"><div class="eyebrow">Mudanças recentes</div>${itens.map(i=>`<h4>${i.t}</h4><p>${i.p}</p>`).join('')}</div>`}
+{const _vp=viewPais;viewPais=function(){const h=_vp.apply(this,arguments);try{return paisOk&&S.faixa?h+notasFase0PaisCard():h}catch(e){return h}}}
+/* 52 · v4.7 Fase 0 · M4: CADASTRO CURTO até a 1ª pergunta (Parecer 011, §3, §5, §7), portado do protótipo de fechamento (66-fechamento-entrada.js).
+   Regra: antes da 1ª pergunta só fica o que é bloqueio legal ou de segurança, ou o que decide o conteúdo (idade e assentimento).
+   - Cadastro em 1 tela: botões de idade (5 … 17, 18+), turma sugerida na mesma tela com "Trocar turma", "Você cuida de crianças?" só com 18+.
+     Criança: idade + Continuar = 2 toques. Adulto: 18+ + resposta + Continuar = 3 toques. A abertura de 3 telas vai para Mais › Conheça a Turminha.
+   - Assentimento em 1 tela com a Turminha: 2 perguntas de compreensão e "Quero jogar" (5 toques no total para a criança). "Agora não" leva às
+     3 saídas da v4.7 (Chamar um adulto, Fechar, Mudei de ideia; 50-minimo.js, assentNaoTela).
+   - O 1º acesso vai direto à 1ª pergunta da 1ª lição; "Nesta lição" vira cabeçalho da 1ª pergunta.
+   - Depois da 1ª lição: convite ao adulto (PIN fica no 1º acesso à Área) e o pedido de lembretes. A caixa vem marcada e vale só como intenção
+     (Copy, 25/11, confirmado pelo Rodrigo): o consentimento é a janela "Permitir" do aparelho, que sai no toque em Continuar. Se a pessoa
+     negar, nenhuma assinatura de push é criada (18-push.js: só assina com permissão "granted"). Com o envio desligado (trava do M5), nada é assinado.
+   - Gênero, estado e origem vão para Área › "Ajude a melhorar o jogo (opcional)", depois do PIN. O ano do adulto nunca é guardado.
+   Textos: constantes TXT_CC (aprovados pela Copy e pela Curadoria em 25/11, com as sugestões aplicadas). */
+const TXT_CC={
+  titulo:'Quem vai jogar?',sub:'Toque na idade de quem joga. Não pedimos nome.',idadeRotulo:'Idade de quem joga',
+  turma:'Sua turma',trocar:'Trocar turma',cuida:'Você cuida de crianças?',cuidaSim:'Sim: quero o nível "Ensinar em casa"',cuidaNao:'Não',
+  erroIdade:'Toque na idade de quem joga.',erroCuida:'Responda se você cuida de crianças.',ok:'Continuar',
+  codigo:c=>`Código do teste aberto: <b>${c}</b>, recebido pelo link.`,
+  dados:'Dados de uso sem nome ajudam a melhorar o jogo.',dadosLink:'Como usamos os dados',
+  assTit:'Antes de começar',assAdulto:'Um adulto lê junto',assOla:'Oi! Nós somos a Turminha. Aqui a família inteira aprende a cuidar do dinheiro junto.',
+  assQuer:'Quer jogar? Você pode dizer não. Ninguém fica bravo.',assSim:'Quero jogar',assNao:'Agora não',
+  licao:(t,n,min)=>({a:`Nesta lição: ${t}`,b:`${n} perguntas · cerca de ${min} min · até +10 Sementes`}),
+  pinConvite:'Adulto: em Mais › Área dos responsáveis, você acompanha o que a criança aprende e controla os lembretes. No primeiro acesso, você cria um PIN.',
+  lemTit:'Lembretes do jogo',lemCaixa:'🔔 Quero lembretes do jogo',lemNota:'O jogo pode mandar um lembrete na hora de jogar. Dá para desligar quando quiser, na Área dos responsáveis.',lemOk:'Continuar',
+  pesqTit:'Ajude a melhorar o jogo (opcional)',pesqSub:'Sobre quem joga',pesqTxt:'Sem nome e opcional. Usamos só para entender quem joga e melhorar o jogo. Pode deixar em branco.',
+  pesqGen:'Gênero',pesqUf:'Estado',pesqOrig:'Como conheceu o jogo',pesqEscolha:'Escolha',pesqEscolhaUf:'Escolha o estado',pesqSalvar:'Salvar respostas',pesqOk:'Respostas salvas. Obrigado!',
+  turminhaT:'Conheça a Turminha',turminhaS:'Quem é quem, em 3 telas'};
+const parceiroPadraoCC=id=>{try{if(typeof guiasPorEtapa==='function'&&guiasPorEtapa())return guiaPadraoDaTurma(id)}catch(e){}const t=TURMAS.find(z=>z.id===id);return t?((FAIXAS.find(f=>f.id===t.faixa)||{}).guide||[])[0]||null:null};
+
+/* ---------- 1 tela: cadastro curto ---------- */
+function cadastroCurto(){codigoDoLink();let idade=null,sel=null,resp='',trocar=false;const m=modal('');m.classList.add('cadastro','cadastro-curto','cadastro-curto-f');evento('cadastro','inicio-curto');
+  const draw=()=>{const t=sel&&TURMAS.find(z=>z.id===sel);
+    m.firstChild.innerHTML=`<h2>${TXT_CC.titulo}</h2><p>${TXT_CC.sub}</p>
+      <div class="cc-idades" role="group" aria-label="${TXT_CC.idadeRotulo}">${[5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(n=>`<button type="button" class="cc-idade${idade===n?' sel':''}" data-i="${n}" aria-pressed="${idade===n}">${n===18?'18+':n}</button>`).join('')}</div>
+      ${t?`<div class="cc-turma">${av(t.guia,44)}<span><small>${TXT_CC.turma}</small><b>${t.nome}</b><em>${t.idade}</em></span><button type="button" class="linkbtn cc-trocar" aria-expanded="${trocar}">${TXT_CC.trocar}</button></div>
+        ${trocar?`<div class="turmas cc-turmas">${TURMAS.map(z=>`<button type="button" class="turma ${sel===z.id?'sel':''}" data-t="${z.id}">${av(z.guia,40)}<span><b>${z.nome}</b><small>${z.idade}</small></span></button>`).join('')}</div>`:''}`:''}
+      ${sel==='18'?`<div class="turma-resp"><b>${TXT_CC.cuida}</b><div class="row"><button type="button" class="sbtn ${resp==='sim'?'pri':''}" data-r="sim" aria-pressed="${resp==='sim'}">${TXT_CC.cuidaSim}</button><button type="button" class="sbtn ${resp==='nao'?'pri':''}" data-r="nao" aria-pressed="${resp==='nao'}">${TXT_CC.cuidaNao}</button></div></div>`:''}
+      ${S.codigo?`<p class="cd-cod">${TXT_CC.codigo(S.codigo)}</p>`:''}
+      <p class="cd-erro" aria-live="polite"></p>
+      <div class="row"><button type="button" class="btn" id="cc-ok">${TXT_CC.ok}</button></div>
+      <p class="pf-nota">${TXT_CC.dados} <button type="button" class="linkbtn" id="cd-priv">${TXT_CC.dadosLink}</button></p>`;
+    m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{idade=+b.dataset.i;sel=turmaPorIdade(idade);if(sel!=='18')resp='';draw()});
+    m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sel=b.dataset.t;trocar=false;draw()});
+    m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{resp=b.dataset.r;draw()});
+    const tr=m.querySelector('.cc-trocar');if(tr)tr.onclick=()=>{trocar=!trocar;draw()};
+    m.querySelector('#cd-priv').onclick=()=>privacidadeModal();
+    m.querySelector('#cc-ok').onclick=()=>{const er=m.querySelector('.cd-erro');if(!idade||!sel){er.textContent=TXT_CC.erroIdade;return}if(sel==='18'&&!resp){er.textContent=TXT_CC.erroCuida;return}
+      const t=TURMAS.find(z=>z.id===sel);
+      S.perfilJog={idade,genero:null,uf:null,origem:null};S.cadOk=true;S.perfilJogPerg=true;S.cadCurto=true;evento('cadastro','novo-curto');
+      S.faixa=t.faixa;S.perfil=t.id==='18'?(resp==='sim'?'resp':'adulto'):(t.faixa==='14-17'?'teen':null);S.boasVindas=true;evento('turma',t.id);
+      const pc=parceiroPadraoCC(t.id);if(pc&&CHARS[pc])S.guide=pc;
+      if(!S.push)S.push={estado:'nunca'};S.lembreteDepois1=true; // o pedido do aparelho vem depois da 1ª lição
+      save();rebuildNodes();m.remove();TAB='trilha';try{jogador().ultimo=0;sincronizarJogador({force:true})}catch(e){}
+      if(precisaAssentimento())assentimentoCurto();else irPara1aLicao()}};
+  draw()}
+
+/* ---------- 1 tela: assentimento com a Turminha ---------- */
+function assentimentoCurto(){const kids=faixa().id==='5-7';const ok=ASSENT_PERG.map(()=>false);let erros=0;const m=modal('');m.classList.add('assentimento','assent-curto','assent-curto-f');evento('assentimento','inicio-curto');
+  const turma=['tiko','mel','caio'].filter(c=>CHARS[c]);
+  const draw=()=>{const pronto=ok.every(Boolean);
+    m.firstChild.innerHTML=`<div class="eyebrow">${TXT_CC.assTit}</div>${kids?`<p class="ac-adulto"><b>${TXT_CC.assAdulto}</b></p>`:''}
+      <div class="ac-turma" aria-hidden="true">${turma.map(c=>av(c,56,'cheer')).join('')}</div><p class="ac-ola">${TXT_CC.assOla}</p>
+      ${ASSENT_PERG.map((p,i)=>`<fieldset class="ac-perg${ok[i]?' feita':''}"><legend>${i+1}. ${p.q}</legend><div class="opts">${p.o.map((t,k)=>`<button type="button" class="opt${ok[i]&&k===p.c?' right':''}" data-q="${i}" data-a="${k}" ${ok[i]?'disabled':''}>${t}</button>`).join('')}</div><p class="as-exp" id="ac-exp-${i}" aria-live="polite"></p></fieldset>`).join('')}
+      <p class="ac-quer">${TXT_CC.assQuer}</p>
+      <div class="row"><button type="button" class="btn" id="as-sim" ${pronto?'':'disabled'}>${TXT_CC.assSim}</button><button type="button" class="sbtn" id="as-nao">${TXT_CC.assNao}</button></div>`;
+    m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,p=ASSENT_PERG[i];
+      if(+b.dataset.a===p.c){ok[i]=true;const y=m.scrollTop;draw();m.scrollTop=y}
+      else{erros++;b.classList.add('wrong');m.querySelector('#ac-exp-'+i).textContent=p.exp;
+        if(kids){const c=m.querySelector(`[data-q="${i}"][data-a="${p.c}"]`);if(c)c.classList.add('right')}}}); // Curadoria: na 5–7, mostrar também a certa depois do erro
+    m.querySelector('#as-sim').onclick=()=>{if(!ok.every(Boolean))return;S.assentiu={em:dayAbs(),entendeu:erros===0};evento('assentimento','sim:'+(erros===0?'entendeu':'com-ajuda'));save();m.remove();irPara1aLicao()};
+    m.querySelector('#as-nao').onclick=()=>{evento('assentimento','nao');assentNaoTela(m)}};
+  draw()}
+
+/* ---------- direto para a 1ª pergunta (1º acesso) ---------- */
+let primeiraLicaoCC=false;
+// Decisão do Rodrigo no teste do celular (25/11; muda o item 7 do Parecer 011): depois do cadastro, a pessoa cai na TRILHA, com o nó
+// da 1ª lição destacado (balão COMEÇAR), para saber onde está; não vai mais direto para a pergunta. O cabeçalho "Nesta lição" continua na 1ª lição.
+function irPara1aLicao(){TAB='trilha';const nx=nextLesson();const x=nx&&licaoDaRota(nx.id);
+  if(x&&!LESSONS.some(n=>S.done[n.id])){primeiraLicaoCC=true;try{rolarTrilha=true}catch(e){}evento('cadastro','trilha')}
+  render()}
+// "Nesta lição" vira cabeçalho na 1ª pergunta, só na 1ª lição (da 2ª em diante, o cartão continua)
+{const _cl=cartaoLicao;cartaoLicao=function(){if(!primeiraLicaoCC)return _cl.apply(this,arguments);primeiraLicaoCC=false;
+  if(!L)return;const l=L.lesson,n=L.total,min=Math.max(2,Math.round(n*0.7)),c=TXT_CC.licao(l.title,n,min);nextEx();
+  try{const k=document.querySelector('#l-in .kind');const cab=`<div class="cab-licao-f"><b>${c.a}</b><span>${c.b}</span></div>`;
+    if(k)k.insertAdjacentHTML('beforebegin',cab);else document.getElementById('l-in').insertAdjacentHTML('afterbegin',cab)}catch(e){}
+  evento('cartao_licao','cabecalho:'+(l.id||''))}}
+
+/* ---------- depois da 1ª lição: convite ao adulto (PIN) e pedido de lembrete com a caixa marcada ---------- */
+{const _fl=finishLesson;finishLesson=function(){const era1=!!(L&&!L.practice&&!L.lesson.grau&&!LESSONS.some(n=>S.done[n.id]));const out=_fl.apply(this,arguments);
+  try{if(era1&&S.cadCurto&&LESSONS.some(n=>S.done[n.id])){const r=document.querySelector('#res .r-in');
+    if(r&&!S.pin)r.insertAdjacentHTML('beforeend',`<p class="convite-pin-f">${TXT_CC.pinConvite}</p>`);
+    const go=document.getElementById('res-go');if(go&&S.lembreteDepois1){go.addEventListener('click',()=>{S.lembreteDepois1=false;save();setTimeout(lembreteDepois1,400)},{once:true})}}}catch(e){console.error('52-fim1',e)}
+  return out}}
+function lembreteDepois1(){if(typeof pushApi!=='function'||!pushApi())return; // sem notificação neste navegador: nada a pedir
+  if(document.querySelector('.modal')||document.getElementById('lesson'))return setTimeout(lembreteDepois1,800);
+  const m=modal(`<h2>${TXT_CC.lemTit}</h2><label class="pf-check"><input type="checkbox" id="ld-push" checked> <span><b>${TXT_CC.lemCaixa}</b></span></label><p class="pf-nota">${TXT_CC.lemNota}</p><div class="row"><button class="btn" id="ld-ok">${TXT_CC.lemOk}</button></div>`);
+  // a caixa marcada é só intenção; a janela "Permitir" do aparelho sai já neste toque (pushAtivar pede a permissão no gesto)
+  m.querySelector('#ld-ok').onclick=()=>{const q=m.querySelector('#ld-push').checked;m.remove();
+    if(q){evento('push','depois1');pushAtivar().then(r=>{if(r!=='ok')evento('push','depois1-'+r);if(r==='sem-envio'){Object.assign(pushEst(),{estado:'intencao',em:Date.now()});save()}}).catch(()=>{})}
+    else{Object.assign(pushEst(),{estado:'depois',em:Date.now()});evento('push','depois1-nao');save()}
+    render()}}
+
+/* ---------- Área: "Ajude a melhorar o jogo (opcional)" com gênero, estado e origem (só depois do PIN) ---------- */
+{const _vp=viewPais;viewPais=function(){const h=_vp.apply(this,arguments);if(!paisOk||!S.faixa)return h;const p=S.perfilJog||{},op=(v,t,s)=>`<option value="${v}" ${String(s)===String(v)?'selected':''}>${t}</option>`;
+  const gen=p.genero==='nd'?'nao_informado':p.genero,orig=p.origem;
+  return h+`<div class="card pesquisa-f"><div class="eyebrow">${TXT_CC.pesqTit}</div><h4>${TXT_CC.pesqSub}</h4><p>${TXT_CC.pesqTxt} <button type="button" class="linkbtn" data-act="privacidade">${TXT_CC.dadosLink}</button></p>
+    <label class="pf">${TXT_CC.pesqGen}<select id="ps-gen"><option value="">${TXT_CC.pesqEscolha}</option>${GENEROS.map(([v,t])=>op(v,t,gen)).join('')}</select></label>
+    <label class="pf">${TXT_CC.pesqUf}<select id="ps-uf"><option value="">${TXT_CC.pesqEscolhaUf}</option>${UFS.map(u=>op(u,u,p.uf)).join('')}${op('nd','Prefiro não dizer',p.uf)}</select></label>
+    <label class="pf">${TXT_CC.pesqOrig}<select id="ps-orig"><option value="">${TXT_CC.pesqEscolha}</option>${[...ORIGENS,ND].map(([v,t])=>op(v,t,orig)).join('')}</select></label>
+    <div class="btns"><button class="sbtn" data-act="pesquisaSalvar">${TXT_CC.pesqSalvar}</button></div></div>`}}
+ACT.pesquisaSalvar=()=>{if(!paisOk)return;const v=id=>(document.getElementById(id)||{}).value||null;S.perfilJog=Object.assign({},S.perfilJog,{genero:v('ps-gen'),uf:v('ps-uf'),origem:v('ps-orig')});
+  evento('pesquisa','salvou');save();try{jogador().ultimo=0;sincronizarJogador({force:true})}catch(e){}toast(TXT_CC.pesqOk)};
+
+/* ---------- Mais › Conheça a Turminha (a abertura inteira, em 3 telas) ---------- */
+{const _vm=viewMais;viewMais=function(){const h=_vm.apply(this,arguments);
+  return h.replace('<div class="mais">',`<div class="mais"><button class="mais-item" data-act="conhecaTurminha"><b>${TXT_CC.turminhaT}</b><small>${TXT_CC.turminhaS}</small></button>`)}}
+ACT.conhecaTurminha=()=>{evento('abertura','mais');aberturaModal(()=>{})};
+
+/* ---------- a entrada: cadastro curto no lugar da abertura + cadastro + turma ---------- */
+{const _ie=iniciarEntrada;iniciarEntrada=function(){codigoDoLink();if(!S.cadOk||!S.faixa)return cadastroCurto();return _ie.apply(this,arguments)}}
+// assentimento: a tela única (o render do jogo e as entradas de jogo chamam assentimentoModal quando falta o sim)
+assentimentoModal=function(){return assentimentoCurto()};
+// o render de abertura (14-app-telas.js, no fim do arquivo) já pode ter aberto o cadastro antigo antes deste arquivo carregar: troca pelo curto
+try{if(!S.faixa&&!S.cadOk){const velho=[...document.querySelectorAll('.modal')].filter(x=>x.querySelector&&x.querySelector('#cd-idade'));if(velho.length){velho.forEach(x=>x.remove());render()}}}catch(e){}
+
+/* ---------- "Seu caminho" e "Desafio de entrada" saem do topo da trilha (Rodrigo, 25/11) ----------
+   "Seu caminho" (29-trilhas-faixa.js): aparece UMA vez, como janela, depois da 1ª lição (junto com o resto do que vem depois dela);
+   depois fica em Mais › Seu caminho, que abre a mesma janela. S.caminhoVisto marca a 1ª vez.
+   "Desafio de entrada" (11-avaliacao.js): sai do topo; o convite automático único (S.avalConvite) segue a regra de sempre (depois da 1ª lição);
+   o desafio fica em Mais › Desafio de entrada enquanto estiver no prazo de hoje (entradaNoPrazo). O Desafio de saída continua como está.
+   Textos provisórios (Curadoria): os dois itens do Mais e o botão da janela. */
+const TXT_CAMINHO_MAIS={t:'Seu caminho',s:'Para onde a trilha leva, etapa por etapa'};
+const TXT_ENTRADA_MAIS={t:'Mostre o que você já sabe',s:'3 situações, uns 3 minutos'};
+const caminhoPendente=()=>!!(S.faixa&&S.cadOk&&!S.caminhoVisto&&LESSONS.some(n=>S.done[n.id])&&caminhoPossivel());
+function caminhoJanela(auto){if(!caminhoPossivel())return false;
+  const m=modal(caminhoCard()); // o mesmo conteúdo de sempre (turma, objetivo, etapas, "Começar" e o link do cadastro)
+  if(!S.caminhoVisto){S.caminhoVisto=dayAbs()||1;save();evento('caminho',auto?'visto':'mais')}else if(!auto)evento('caminho','mais');
+  const x=document.createElement('button');x.type='button';x.className='linkbtn';x.id='caminho-fechar';x.textContent='Fechar';x.onclick=()=>{m.remove();render()};
+  const nota=m.querySelector('.caminho-nota');if(nota)nota.appendChild(x);
+  return true}
+ACT.caminho=()=>{caminhoJanela(false)};
+// 1ª vez: depois da 1ª lição, quando não houver outra janela
+{const _r=render;render=function(){const out=_r.apply(this,arguments);
+  try{if(caminhoPendente()&&TAB==='trilha')setTimeout(()=>{try{
+      if(S.caminhoVisto||document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res')||window.__semAvisoFase0)return;caminhoJanela(true)}catch(e){}},1600)}catch(e){}
+  return out}}
+// Desafio de entrada: fora do topo da trilha (só o cartão de entrada; o de saída fica)
+{const _ac=avalCard;avalCard=function(){if(!S.faixa)return '';if(!avalFeito('entrada')&&entradaNoPrazo())return '';return _ac.apply(this,arguments)}}
+ACT.avalEntrada=()=>{avalPeloBotao=true;iniciarAval('entrada')};
+{const _vm=viewMais;viewMais=function(){const h=_vm.apply(this,arguments);let it='';
+  if(caminhoPossivel())it+=`<button class="mais-item" data-act="caminho"><b>${TXT_CAMINHO_MAIS.t}</b><small>${TXT_CAMINHO_MAIS.s}</small></button>`;
+  if(S.faixa&&!avalFeito('entrada')&&entradaNoPrazo())it+=`<button class="mais-item" data-act="avalEntrada"><b>${TXT_ENTRADA_MAIS.t}</b><small>${TXT_ENTRADA_MAIS.s}</small></button>`;
+  return it?h.replace('<div class="mais">','<div class="mais">'+it):h}}
+
+/* ---------- Teste do Rodrigo no celular (25/11), defeito: a Área dos responsáveis não tinha saída para o Mais ----------
+   As telas que se abrem pelo Mais e não estão na barra de baixo (Área dos responsáveis, Eventos e Mutirão)
+   ganham, no topo, o botão "Voltar para o Mais". Alvo de toque de 44 px. */
+const TELAS_DO_MAIS=['pais','eventos','mutirao'];
+{const _r=render;render=function(){const out=_r.apply(this,arguments);try{
+  if(TELAS_DO_MAIS.includes(TAB)){const m=document.querySelector('main.main');
+    if(m&&!m.querySelector('.voltar-mais-f'))m.insertAdjacentHTML('afterbegin','<button class="sbtn voltar-mais-f" data-act="tab" data-tab="mais" type="button" style="min-height:44px;margin:0 0 10px">← Voltar para o Mais</button>')}}catch(e){}
+  return out}}
+/* ---------- Mais › Novidades (proposta 5 aprovada, 25/11): o que mudou no jogo, para quem quiser ler com calma. Textos provisórios: Curadoria ---------- */
+const TXT_NOVIDADES_MAIS={t:'Novidades',s:'O que mudou no jogo'};
+function novidadesItens(){const it=[];const fx=(faixa()||{}).id;
+  it.push('As Sementes novas vêm do que você aprende e decide: lições, missões e objetivos. Abrir o jogo não dá Sementes.');
+  const n=Object.values(S.selinhosDevolvidos||{}).reduce((a,b)=>a+b,0);
+  if(n>0)it.push(`Os selinhos do Tiko saíram da Loja. As ${n} Sementes deles voltaram para o seu pote Agora.`);
+  it.push('As figurinhas da Coleção da Turminha agora vêm de objetivos concluídos, desafios e missões em família.');
+  it.push('"Seu caminho" e "Mostre o que você já sabe" ficam aqui no Mais.');
+  return it}
+ACT.novidades=()=>{const m=modal(`<div class="eyebrow">Mais</div><h3>${TXT_NOVIDADES_MAIS.t}</h3><ul>${novidadesItens().map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn" id="nv-ok" style="min-height:44px">Fechar</button></div>`);
+  m.querySelector('#nv-ok').onclick=()=>{m.remove();render()};evento('novidades','abriu')};
+{const _vm=viewMais;viewMais=function(){const h=_vm.apply(this,arguments);if(!S.faixa)return h;
+  return h.replace('<div class="mais">',`<div class="mais"><button class="mais-item" data-act="novidades"><b>${TXT_NOVIDADES_MAIS.t}</b><small>${TXT_NOVIDADES_MAIS.s}</small></button>`)}}</script>
 
 
 <div id="pwa-dica" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#09274D;color:#fff;border-radius:16px;padding:14px 16px;font:500 15px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:520px;margin:0 auto">
