@@ -1481,13 +1481,44 @@ body.na-casa .start-tag{font-size:13px;padding:5px 10px}
 .col-jogos{min-width:0}.col-jogos .jogo-f{max-width:100%}.col-jogos .jogo-nome{max-width:100%;overflow-wrap:anywhere}
 @media (max-width:759px){.casa-f{gap:6px}.trilha-centro .aval-card{flex-direction:column;align-items:stretch;gap:8px}.trilha-centro .aval-card .sbtn{white-space:normal;width:100%;justify-content:center}.trilha-centro .atalho{min-width:0;overflow-wrap:anywhere;white-space:normal}.trilha-centro .sbtn,.trilha-centro .btn{white-space:normal;max-width:100%}}
 .selo-versao-f{margin:0;text-align:center;font-size:11.5px;color:var(--texto-2);font-weight:600}
+/* v4.9 (28/11) · transições entre telas (63-transicoes.js). Na trilha, só deslocamento lateral e opacidade (sem escala). */
+@keyframes trDaDir{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes trDaEsq{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
+@keyframes trSobe{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes trVolta{from{opacity:.15}to{opacity:1}}
+@keyframes trEsmaece{from{opacity:0}to{opacity:1}}
+@keyframes trPula{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes trSobeJanela{from{opacity:0;transform:translateY(40vh)}to{opacity:1;transform:none}}
+@keyframes trGira{from{opacity:0;transform:scale(.8) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes trExplode{from{clip-path:circle(0px at var(--ox,50%) var(--oy,50%))}to{clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%))}}
+@keyframes trCresce{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes trSaiEsq{from{opacity:1;transform:none}55%{opacity:0}to{opacity:0;transform:translateX(-60%)}}
+@keyframes trResultado{0%{opacity:0;transform:scale(.5) rotate(-4deg)}70%{opacity:1;transform:scale(1.03) rotate(1deg)}100%{opacity:1;transform:none}}
+.main.tr-da-dir{animation:trDaDir .34s cubic-bezier(.2,.8,.3,1)}
+.main.tr-da-esq{animation:trDaEsq .34s cubic-bezier(.2,.8,.3,1)}
+.main.tr-sobe{animation:trSobe .34s cubic-bezier(.2,.8,.3,1)}
+.main.tr-volta{animation:trVolta .3s ease-out}
+.modal{animation:trEsmaece .22s ease-out}
+.modal .sheet{animation:trPula .38s cubic-bezier(.3,1.4,.5,1)}
+.modal[data-tr="sobe"] .sheet{animation:trSobeJanela .36s cubic-bezier(.2,.9,.3,1)}
+.modal[data-tr="gira"] .sheet{animation:trGira .4s cubic-bezier(.3,1.3,.5,1)}
+.lesson{animation:trExplode .5s cubic-bezier(.5,0,.3,1)}
+.lesson .l-body{animation:trCresce .5s cubic-bezier(.3,1.3,.5,1)}
+.l-in.tr-entra-dir{animation:trDaDir .36s cubic-bezier(.2,.8,.3,1)}
+.tr-fantasma{position:fixed;z-index:3;pointer-events:none;overflow:hidden;animation:trSaiEsq .3s ease-in forwards}
+.result{animation:trEsmaece .25s ease-out}
+.result .r-in{animation:trResultado .55s cubic-bezier(.3,1.2,.5,1)}
+body.calmo .main.tr-da-dir,body.calmo .main.tr-da-esq,body.calmo .main.tr-sobe,body.calmo .modal .sheet,body.calmo .lesson,body.calmo .lesson .l-body,body.calmo .l-in.tr-entra-dir,body.calmo .result .r-in{animation:trEsmaece .2s ease-out}
+body.calmo .tr-fantasma{display:none}
+.sem-anim .main.tr-da-dir,.sem-anim .main.tr-da-esq,.sem-anim .main.tr-sobe,.sem-anim .main.tr-volta,.sem-anim .modal,.sem-anim .modal .sheet,.sem-anim .lesson,.sem-anim .lesson .l-body,.sem-anim .l-in.tr-entra-dir,.sem-anim .result,.sem-anim .result .r-in{animation:none}
+.sem-anim .tr-fantasma{display:none}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"4.8"} /* Trilha v4.8 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"4.9"} /* Trilha v4.9 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -13417,7 +13448,7 @@ const TROCAS_ADULTO=[
  ['pergunta-texto',h=>Object.keys(PERGUNTA_ADULTO).reduce((x,id)=>PERGUNTA[id]===PERGUNTA_ADULTO[id][0]?x.split(`>"${PERGUNTA_ADULTO[id][0]}"</p>`).join(`>"${PERGUNTA_ADULTO[id][1]}"</p>`):x,h),()=>true],
  ['pergunta-nota',h=>h.replace(/(Ela vem da missão "[^"]*"), que é o que está sendo estudado agora\. Pergunte antes de explicar e deixe a decisão com a criança\./,'$1, que você está estudando agora. Responda com calma, para você: não há resposta certa.')],
  // card "Missões na Vida Real"
- ['missoes-nota',h=>h.replace('A missão em família só vale depois que um adulto confirma aqui. Em família: 80 Sementes e mais 30 para o Mutirão da casa (até 60 por semana). Sozinho: 40 Sementes.','A missão vale quando você confirma aqui. Feita com alguém: 80 Sementes e mais 30 para o Mutirão da casa (até 60 por semana). Sozinho: 40 Sementes.')],
+ ['missoes-nota',h=>h.replace('A missão em família só vale depois que um adulto confirma aqui. Em família: 80 Sementes e mais 30 para o Mutirão da casa (até 60 por semana). Sozinho: 40 Sementes.','As suas missões valem quando você toca em "Fiz a missão". Cada uma: 80 Sementes e mais 30 para o Mutirão da casa (até 60 por semana).') /* v4.9 (Copy 28/11) */],
  ['missoes-titulo',h=>h.replace(/<h4>(\d+) esperando a família<\/h4>/,'<h4>$1 esperando você</h4>'),h=>/<h4>Nenhuma missão esperando agora<\/h4>/.test(h)],
  ['missoes-botao',h=>h.split('>Confirmar: fizemos em família</button>').join('>Confirmar: eu fiz</button>'),h=>!/data-act="confmiss"/.test(h)],
  ['missoes-linha',h=>h.replace(/(\d+) em família e (\d+) sozinho\. A trilha continua/,'$1 com alguém e $2 sozinho. A trilha continua'),h=>!/feitas: \d+ em família/.test(h)],
@@ -13453,6 +13484,34 @@ function textosPerfilAdulto(h){
   try{return _cm.apply(this,arguments)}finally{toast=_t}}}
 // "Como vocês lidam com mesada hoje?" não se aplica a quem não tem crianças
 {const _mc=mesadaCard;mesadaCard=function(){if(perfilAdultoSemCriancas())return '';return _mc.apply(this,arguments)}}
+
+/* v4.9 (28/11, Rodrigo: "quando o jogador for adulto não deve ser apresentada a opção de jogar sozinho ou com um adulto, porque ele já é adulto").
+   Vale para quem entrou como adulto, com ou sem filhos (perfil 'adulto' ou 'resp'). Head de Game Design: o adulto é quem confirma a missão,
+   então não há o que pedir a outro adulto. A tela da missão mostra um botão só, "Fiz a missão", que dá o Selo e as 80 Sementes da missão
+   em família (mais o Mutirão da casa, com o teto de 60 por semana). Antes, o adulto já chegava a isso confirmando na própria Área; agora é
+   num toque. A missão feita sozinho (40, até 2 por semana) continua só para crianças e adolescentes. Textos para a Copy revisar. */
+const jogadorAdultoF=()=>{try{return S.perfil==='adulto'||S.perfil==='resp'}catch(e){return false}};
+const TXT_MS_ADULTO_BTN='Fiz a missão';
+const TXT_MS_ADULTO_NOTA='A trilha continua mesmo sem a missão. Quando você fizer, ela vale o Selo de Competência e 80 Sementes. Sem dinheiro de verdade e sem expor a sua renda.';
+const TXT_MS_ADULTO_OUTRA='Outro jeito de fazer';
+const TXT_MS_ADULTO_OK=(u)=>`Selo conquistado! 80 Sementes chegam no ${nomeMesada()}${u._mutirao>0?` e ${u._mutirao} vão para o Mutirão da casa.`:`. O Mutirão da casa já recebeu as ${typeof MUTIRAO_CASA_TETO!=='undefined'?MUTIRAO_CASA_TETO:60} Sementes desta semana.`}`;
+const TXT_PAUSA_ADULTO='O tempo de jogo de hoje acabou. Você pode mudar esse limite na Área dos responsáveis.';
+function telaMissaoAdultoBtn(h){
+  return h.replace(/\s*<p><b>Na faixa [^<]*:<\/b>[\s\S]*?<\/p>/,'') // a linha da faixa dos adolescentes não vale para o adulto
+   .replace(/<div class="mission"><div class="eyebrow">Ou sozinho<\/div>/,`<div class="mission"><div class="eyebrow">${TXT_MS_ADULTO_OUTRA}</div>`)
+   .replace(/<p style="font-size:13px">A trilha continua mesmo sem a missão\.[^<]*<\/p>/,`<p style="font-size:13px">${TXT_MS_ADULTO_NOTA}</p>`)
+   .replace(/\s*<div class="warn">(Esperando um adulto confirmar na área dos Responsáveis\.|Falta confirmar na Área dos responsáveis\.)<\/div>/,'')
+   .replace(/<button class="btn ghost" id="ms-solo">[^<]*<\/button>/,'')
+   .replace(/<button class="btn" id="ms-ok">[^<]*<\/button>/,`<button class="btn" id="ms-ok">${TXT_MS_ADULTO_BTN}</button>`);
+}
+{const _om=openMission;openMission=function(n){if(!jogadorAdultoF()||!n||!n.u||!n.u.mission)return _om.apply(this,arguments);
+  const _m=modal;let m=null;modal=function(h){m=_m.call(this,telaMissaoAdultoBtn(h));return m};
+  try{_om.apply(this,arguments)}finally{modal=_m}
+  const ok=m&&m.querySelector('#ms-ok');if(ok)ok.onclick=()=>{completeMission(n.u,'familia');m.remove();render();toast(TXT_MS_ADULTO_OK(n.u))};
+  return m}}
+// pausa do limite de tempo: o adulto não precisa "pedir a um adulto"
+{const _m0=modal;window.__modalPausaAdultoF=true;const troca=h=>jogadorAdultoF()&&typeof h==='string'&&h.includes('Um adulto pode liberar mais tempo na Área dos responsáveis.')?h.replace(/<p>O tempo de jogo de hoje foi combinado em casa\. Um adulto pode liberar mais tempo na Área dos responsáveis\.<\/p>/,`<p>${TXT_PAUSA_ADULTO}</p>`):h;
+  modal=function(h){return _m0.apply(this,[troca(h)].concat([].slice.call(arguments,1)))}}
 /* 37b · Escrita do responsável (etapa 7c), v4.4 de teste. Não publicar sem o OK do Rodrigo.
    Banco: MDC/curadoria/08-banco-perguntas/Banco_7c_escrita_resp.md (v2, aprovado pelo Rodrigo em 17/11/2026).
    O que faz: 92 itens das unidades c2, u1, u3 (com p14u3), u4, u5 (com p14u5) e u6 ganham uma escrita de adulto (cena da casa,
@@ -16920,6 +16979,23 @@ let _camT=0;const redesenharCaminhoF=()=>{clearTimeout(_camT);_camT=setTimeout((
 let _roCamF=null;
 function vigiarCaminhoF(trail){try{if(typeof ResizeObserver!=='function')return;if(_roCamF)_roCamF.disconnect();_roCamF=new ResizeObserver(redesenharCaminhoF);_roCamF.observe(trail);trail.querySelectorAll('.nodes').forEach(n=>_roCamF.observe(n))}catch(e){}}
 try{document.fonts&&document.fonts.ready.then(redesenharCaminhoF)}catch(e){}
+/* v4.9 (28/11, "na entrada a trilha sobrepõe os textos; depois de jogar e voltar fica certo"): a pista agora se confere sozinha.
+   Compara o começo e o fim de cada trecho com o centro do 1º e do último nó; se algum estiver a mais de 3 px, redesenha.
+   Roda nos primeiros segundos depois de cada desenho da trilha, quando uma imagem da trilha termina de carregar, quando a página
+   volta a aparecer (app reaberto, aba trocada), no fim de uma transição de tela e na primeira rolagem. */
+function pistaDesalinhadaF(){const t=document.querySelector('.trail');if(!t||TAB!=='trilha')return false;let ruim=false;
+  t.querySelectorAll('.nodes').forEach(ns=>{if(ruim)return;const R=ns.getBoundingClientRect();if(!R.width)return;const nos=ns.querySelectorAll('.node');if(nos.length<2)return;
+    const p=ns.querySelector('.caminho-f path');if(!p){ruim=true;return}const d=p.getAttribute('d')||'';const m=d.match(/^M(-?[0-9.]+) (-?[0-9.]+)/),f=d.match(/(-?[0-9.]+) (-?[0-9.]+)$/);if(!m||!f){ruim=true;return}
+    const c=n=>{const r=n.getBoundingClientRect();return [r.left-R.left+r.width/2,r.top-R.top+r.height/2]},a=c(nos[0]),b=c(nos[nos.length-1]);
+    if(Math.hypot(a[0]-m[1],a[1]-m[2])>3||Math.hypot(b[0]-f[1],b[1]-f[2])>3)ruim=true});return ruim}
+function conferirPistaF(){try{if(pistaDesalinhadaF())redesenharCaminhoF()}catch(e){}}
+window.conferirPistaF=conferirPistaF;
+{const _r=render;render=function(){const out=_r.apply(this,arguments);if(TAB==='trilha')[400,1200,2500,5000].forEach(ms=>setTimeout(conferirPistaF,ms));return out}}
+document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG'&&e.target.closest&&e.target.closest('.trail'))redesenharCaminhoF()},true);
+addEventListener('pageshow',()=>setTimeout(conferirPistaF,300));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(conferirPistaF,300)});
+addEventListener('load',()=>setTimeout(conferirPistaF,200));
+{let _rolouF=0;addEventListener('scroll',()=>{if(_rolouF)return;_rolouF=1;setTimeout(()=>{_rolouF=0;conferirPistaF()},250)},{passive:true})}
 
 /* ---------- "Voltar para onde estou" (D1; o nome passa pela Copy) ---------- */
 botaoMeuPasso=function(){
@@ -17648,6 +17724,58 @@ try{
       navSincH()});
     new MutationObserver(()=>{clearTimeout(window.__navT2);window.__navT2=setTimeout(()=>{try{navSincH()}catch(e){}},0)}).observe(document.body,{childList:true})
   }else NAV_HOK=false}catch(e){NAV_HOK=false}
+/* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
+   de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
+   - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
+   - Tela interna de uma aba (cofrinho no Banco, Responsáveis e eventos no Mais...): entra subindo; ao voltar, desliza da esquerda.
+   - Janelas: alternam entre três entradas (cresce com um quique, sobe de baixo, entra girando de leve).
+   - Lição: abre "explodindo" a partir do ponto tocado (um círculo que se abre até cobrir a tela), e o conteúdo cresce.
+   - De uma pergunta para a outra: a anterior sai pela esquerda e a próxima entra pela direita.
+   - Resultado da lição: o fundo aparece e o conteúdo entra crescendo, com um giro leve.
+   - Ao fechar a lição ou o resultado, a trilha reaparece esmaecendo.
+   Modo calmo: só um esmaecer curto. Animações desligadas (ou "reduzir movimento" do aparelho, que já desliga animOn): nenhuma.
+   Na trilha não se usa escala (a pista é medida em pixels): só deslocamento lateral e opacidade, e a pista se confere no fim. */
+const trOnF=()=>{try{return animOn()}catch(e){return true}};
+let _trX=null,_trY=null;
+addEventListener('pointerdown',e=>{_trX=e.clientX;_trY=e.clientY},true);
+function trAnimarF(el,classe,depois){if(!el)return;el.classList.remove(classe);void el.offsetWidth;el.classList.add(classe);
+  const fim=e=>{if(e&&e.target!==el)return;el.classList.remove(classe);el.removeEventListener('animationend',fim);clearTimeout(t);if(depois)try{depois()}catch(x){}};
+  const t=setTimeout(fim,900);el.addEventListener('animationend',fim)}
+const trDepoisTrilhaF=()=>{try{if(typeof conferirPistaF==='function')conferirPistaF()}catch(e){}try{atualizarPresoF()}catch(e){}};
+// abas
+{const _r=render;render=function(){
+  const navAntes=[...document.querySelectorAll('.nav-baixo .nb')],ia=navAntes.findIndex(b=>b.classList.contains('on')),tabAntes=typeof _trTabF!=='undefined'?_trTabF:null;
+  const out=_r.apply(this,arguments);
+  try{if(tabAntes!==null&&tabAntes!==TAB&&trOnF()){const m=document.querySelector('.page .main');const nav=[...document.querySelectorAll('.nav-baixo .nb')],ib=nav.findIndex(b=>b.classList.contains('on'));
+    let c='tr-sobe';
+    if(ia>=0&&ib>=0&&ia!==ib)c=ib>ia?'tr-da-dir':'tr-da-esq';
+    else if(ib>=0){const principal=nav[ib].dataset.tab===TAB;c=principal?'tr-da-esq':'tr-sobe'}
+    trAnimarF(m,c,trDepoisTrilhaF)}}catch(e){}
+  _trTabF=TAB;return out}}
+var _trTabF=null;
+// janelas: três entradas que se alternam
+let _trJanF=0;
+{const _md=modal;modal=function(){const m=_md.apply(this,arguments);try{if(m&&m.dataset)m.dataset.tr=['pula','sobe','gira'][_trJanF++%3]}catch(e){}return m}}
+// lição que abre explodindo do ponto tocado; volta para a trilha esmaecendo
+try{new MutationObserver(ms=>{for(const mu of ms){
+    mu.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.id==='lesson'){const x=_trX==null?innerWidth/2:_trX,y=_trY==null?innerHeight/2:_trY;n.style.setProperty('--ox',Math.round(x)+'px');n.style.setProperty('--oy',Math.round(y)+'px')}});
+    mu.removedNodes.forEach(n=>{if(n.nodeType!==1)return;if((n.id==='lesson'||n.id==='res')&&trOnF()&&!document.getElementById('lesson')&&!document.getElementById('res'))trAnimarF(document.querySelector('.page .main'),'tr-volta',trDepoisTrilhaF)})}})
+  .observe(document.body,{childList:true})}catch(e){}
+// pergunta para pergunta: a anterior sai pela esquerda, a próxima entra pela direita
+{const _ne=nextEx;nextEx=function(){let fant=null;
+  try{const li=document.getElementById('l-in'),les=document.getElementById('lesson');
+    if(trOnF()&&li&&les&&li.children.length&&L&&L.queue&&L.queue.length){const r=li.getBoundingClientRect(),corpo=(li.closest('.l-body')||les).getBoundingClientRect();
+      fant=li.cloneNode(true);fant.removeAttribute('id');fant.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));fant.classList.add('tr-fantasma');fant.setAttribute('aria-hidden','true');try{fant.inert=true}catch(e){}
+      const top=Math.max(r.top,corpo.top);Object.assign(fant.style,{left:r.left+'px',top:top+'px',width:r.width+'px',height:Math.max(0,Math.min(r.bottom,corpo.bottom)-top)+'px',margin:'0'});
+      les.appendChild(fant);fant.scrollTop=top-r.top}}catch(e){fant=null}
+  const out=_ne.apply(this,arguments);
+  if(fant){trAnimarF(document.getElementById('l-in'),'tr-entra-dir');setTimeout(()=>fant.remove(),420)}
+  return out}}
+/* v4.9 (28/11): causa real de "na entrada a trilha fica por cima dos textos; depois de jogar e voltar fica certo".
+   O primeiro desenho da tela acontece no fim do 14-app-telas.js, no meio da carga, antes de os módulos seguintes (a casa nova do 59,
+   a barra nova, a pista) se registrarem. Para quem já joga, a janela de volta abre por cima e nada redesenha: ficava o layout antigo
+   com a pista do layout novo. Agora, no fim da carga (este é o último módulo), a tela é redesenhada uma vez com tudo registrado. */
+try{if(S.faixa&&!document.getElementById('lesson')&&!document.getElementById('res'))render()}catch(e){try{console.error('render final',e)}catch(x){}}
 </script>
 
 
