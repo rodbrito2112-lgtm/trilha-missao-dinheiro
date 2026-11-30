@@ -1236,7 +1236,7 @@ body.na-casa .node-wrap.current{margin-top:46px}
 .node-wrap.atual-f>.node{outline:6px solid color-mix(in srgb,var(--u) 40%,transparent);outline-offset:5px}
 .guia-f{grid-area:guia;margin-left:-14px;display:flex;flex-direction:column;align-items:center;pointer-events:none;align-self:end}
 .guia-f .sprite{--h:var(--pers-h)!important;height:var(--pers-h)}
-.guia-f .sprite img{height:var(--pers-h);width:auto;max-width:none;display:block}
+.guia-f .sprite img{height:var(--pers-h);max-height:var(--pers-h)!important;width:auto;max-width:none;display:block}
 .fala-f{background:var(--fala);color:var(--fala-texto);border:2px solid var(--borda);border-radius:12px;padding:3px 10px;font-family:var(--display);font-weight:800;font-size:13px;white-space:nowrap;margin-bottom:4px}
 /* personagem calado da etapa: zona própria, depois dos nós */
 .amigo.amigo-f,.amigo.amigo-f.dir,.amigo.amigo-f.esq{position:relative;top:auto;left:auto;right:auto;display:flex;justify-content:center;margin:6px auto 0}
@@ -1518,7 +1518,7 @@ body.calmo .tr-fantasma{display:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"4.9"} /* Trilha v4.9 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"4.9.1"} /* Trilha v4.9.1 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -7044,11 +7044,11 @@ function sincronizarTempo(){
   sincronizando=true;
   // semanas inteiras longe do jogo: passam em silêncio; a última mostra o resumo e a divisão da Mesada
   const n=semanaAlvo-S.week; // semanas a atravessar (opção C da ausência: ver advanceWeek)
-  ausenciaCtx=n>=2?{imprevLeft:AUSENCIA_IMPREV_MAX}:null;let i=0;
+  ausenciaCtx=n>=2?{imprevLeft:AUSENCIA_IMPREV_MAX}:null;let i=0;if(n>=2){S.saidasAus=[];registraSaidasAus=true}
   try{while(S.week<semanaAlvo-1){advanceWeek({silencio:true,congelada:i>=AUSENCIA_SEMANAS_CORRE});i++}
     sincronizando=false;
     advanceWeek({dia:diaAlvo,congelada:i>=AUSENCIA_SEMANAS_CORRE})}
-  finally{sincronizando=false;ausenciaCtx=null}
+  finally{sincronizando=false;ausenciaCtx=null;registraSaidasAus=false}
 }
 function alternarTeste(){
   S.teste=!S.teste;
@@ -7233,7 +7233,11 @@ function nextDay(){
    normalmente; no máximo 1 imprevisto por ausência (pago pela Reserva, depois pelo Agora); parcela e conserto com teto de 1,5×
    (TETO_ATRASO); da 5ª semana em diante o Banco congela (sem rendimento, imprevisto, parcela, rega nem colheita; plantios e conserto
    esperam). O limite de 1 imprevisto vale só quando n>=2; a virada de uma semana é a virada de sempre. */
-const AUSENCIA_SEMANAS_CORRE=4, AUSENCIA_IMPREV_MAX=1;
+/* v4.9.1 (Rodrigo 29/11, "Vamos mudar essa lógica"; Head: Aprovado): as cobranças da ausência correm só nas 2 primeiras semanas, não mais em 4.
+   O que sai de cada pote durante a ausência fica em S.saidasAus e vira uma linha no resumo da volta (voltaCurtaHtml, 55). */
+const AUSENCIA_SEMANAS_CORRE=2, AUSENCIA_IMPREV_MAX=1;
+let registraSaidasAus=false;
+function saidaAus(pote,v,motivo){if(!registraSaidasAus||!(v>0))return;(S.saidasAus=S.saidasAus||[]).push({p:pote,v:+v,m:motivo})}
 let ausenciaCtx=null; // {imprevLeft} enquanto sincronizarTempo atravessa uma ausência
 const TXT_VOLTA_COBROU='Enquanto você esteve fora, o tempo do jogo andou e chegaram alguns consertos (veja acima). A Reserva serve para isso. Suas Estrelas, roupas e figurinhas continuam aqui.';
 const TXT_VOLTA_NADA='Enquanto você esteve fora, o tempo do jogo andou e nada foi cobrado. O que você conquistou continua aqui.';
@@ -7285,11 +7289,11 @@ function voltaResumoHtml(fora,due,congelada){
     if(jA>0){b.arvore+=jA;b.juros+=jA;ev.push(`Colheita da Árvore: ${fj(jA)} Sementes de juros sobre ${f1(tree)}.`)}
     if(jR>0){S.pots.reserva+=jR;b.juros+=jR;ev.push(`O Cofrinho da Reserva rendeu ${fj(jR)} Sementes: bem pouco, porque ela fica à mão para qualquer hora.`)}}
   // Rega automática
-  if(!congelada&&S.rega){const x=Math.min(S.rega,S.pots.agora);if(x>0){S.pots.agora-=x;b.arvore+=x;b.depositado+=x;ev.push(`Rega automática: ${f0(x)} Sementes do Agora foram para o Sonho.`)}}
+  if(!congelada&&S.rega){const x=Math.min(S.rega,S.pots.agora);if(x>0){S.pots.agora-=x;saidaAus('agora',x,'rega');b.arvore+=x;b.depositado+=x;ev.push(`Rega automática: ${f0(x)} Sementes do Agora foram para o Sonho.`)}}
   // Conserto que ficou esperando
   if(!congelada)cobrarConserto(ev);else if(S.conserto&&S.conserto.desde!=null)S.conserto.desde++;
   // Parcelas
-  if(!congelada)S.parcelas.forEach(p=>{if(S.pots.agora>=p.valor){S.pots.agora-=p.valor;p.restantes--;ev.push(`Parcela de ${p.valor} paga (${p.name}).`)}else{if(p.orig==null)p.orig=p.valor;p.valor=Math.min(Math.ceil(p.orig*TETO_ATRASO),Math.ceil(p.valor*1.1));try{evento('parcela','atrasou')}catch(e){}ev.push(`Parcela de ${p.name} atrasou: faltou Semente no Agora, e ela ficou 10% mais cara (agora ${p.valor}).`)}});
+  if(!congelada)S.parcelas.forEach(p=>{if(S.pots.agora>=p.valor){S.pots.agora-=p.valor;saidaAus('agora',p.valor,'parcela');p.restantes--;ev.push(`Parcela de ${p.valor} paga (${p.name}).`)}else{if(p.orig==null)p.orig=p.valor;p.valor=Math.min(Math.ceil(p.orig*TETO_ATRASO),Math.ceil(p.valor*1.1));try{evento('parcela','atrasou')}catch(e){}ev.push(`Parcela de ${p.name} atrasou: faltou Semente no Agora, e ela ficou 10% mais cara (agora ${p.valor}).`)}});
   S.parcelas=S.parcelas.filter(p=>p.restantes>0);
   // Mutirão simulado
   let imprev=(!congelada&&(CICLO_CURTO?S.week%2===0:S.week%4===3))?IMPREVISTOS[Math.floor(S.week/(CICLO_CURTO?2:4))%IMPREVISTOS.length]:null;
@@ -7338,7 +7342,7 @@ function viradaResolverSemPerguntar(ev){const p=S.viradaPend,b=S.bank;if(!p)retu
 // Se não der, sobe 10% por semana, até 1,5× o valor original. Vale também nas semanas de ausência.
 function cobrarConserto(ev){const c=S.conserto;if(!c)return;const orig=c.orig||c.valor,teto=Math.ceil(orig*TETO_ATRASO),idade=S.week-(c.desde==null?S.week:c.desde);
   const de=S.pots.reserva>=c.valor?'reserva':S.pots.agora>=c.valor?'agora':(idade>=2&&S.bank.arvore>=c.valor?'sonho':null);
-  if(de){if(de==='sonho')S.bank.arvore-=c.valor;else S.pots[de]-=c.valor;if(de==='reserva')S.bank.depositado=Math.max(0,S.bank.depositado-c.valor);
+  if(de){if(de==='sonho')S.bank.arvore-=c.valor;else S.pots[de]-=c.valor;saidaAus(de,c.valor,'conserto');if(de==='reserva')S.bank.depositado=Math.max(0,S.bank.depositado-c.valor);
     ev.push(TXT_CONSERTO_PAGO(c,de));evento('conserto','pago:'+de);S.conserto=null;return}
   const antes=c.valor;if(S.faixa!=='5-7')c.valor=Math.min(teto,Math.ceil(c.valor*1.1)); /* P3 (C39, C40): na 5–7 o conserto só espera, sem ficar mais caro */ev.push(TXT_CONSERTO_ESPERA(c,c.valor>antes))}
 // textos provisórios (palavras finais da curadoria)
@@ -16163,8 +16167,8 @@ imprevisto=function(im,then){
 };
 // cobrança sem a criança (ausência): Reserva, depois Agora, e o resto vira conserto; a Carta seguinte explica (auto_pago)
 function pagarImprevAuto(nome,v,ev){
-  if(S.pots.reserva>=v){S.pots.reserva-=v;S.autoPagoF={pote:'Reserva',w:S.week};ev.push(`Imprevisto (${nome}) pago com a Reserva.`)}
-  else if(S.pots.agora>=v){S.pots.agora-=v;S.autoPagoF={pote:'Agora',w:S.week};ev.push(`Imprevisto (${nome}) pago com o Agora.`)}
+  if(S.pots.reserva>=v){S.pots.reserva-=v;saidaAus('reserva',v,'imprevisto');S.autoPagoF={pote:'Reserva',w:S.week};ev.push(`Imprevisto (${nome}) pago com a Reserva.`)}
+  else if(S.pots.agora>=v){S.pots.agora-=v;saidaAus('agora',v,'imprevisto');S.autoPagoF={pote:'Agora',w:S.week};ev.push(`Imprevisto (${nome}) pago com o Agora.`)}
   else{const r=marcarConserto(nome,v);ev.push(r.somou?TXT_CONSERTO_SOMADO(r.c):`Imprevisto (${nome}) ficou para depois: ${v+5} Sementes.`)}}
 
 /* ---------- Decisão da semana (DECISOES_SEMANA, 53-dia-potes-textos.js) ---------- */
@@ -16311,10 +16315,14 @@ function voltaCurtaHtml(ctx){const fora=ctx.fora||[];
   const rendeu=Math.round(soma(/Colheita da Árvore: ([\d.,]+) Sementes de juros/)+soma(/Cofrinho da Reserva rendeu ([\d.,]+)/));
   const L=[];
   L.push(sem>1?TXT_VOLTA_SEMANAS(sem,!!ctx.congelada):TXT_VOLTA_ANDOU);
+  const said=S.saidasAus||[],extra=[]; // v4.9.1: [texto, ao mostrar]
+  try{const t=TXT_VOLTA_SAIU(said);if(t)extra.push([t])}catch(e){}
   const A=S.avisos||{};
-  try{if(A.selinhos&&A.selinhos.n>0){L.push(TXT_VOLTA_SELINHOS(A.selinhos.n));delete S.avisos.selinhos;evento('aviso_fase0','selinhos:volta')}
-    if(A.sementes){L.push(TXT_VOLTA_SEMENTES);delete S.avisos.sementes;S.avisos.sementesVisto=1;evento('aviso_fase0','sementes:volta')}}catch(e){}
-  if(rendeu>=1)L.push(TXT_VOLTA_RENDEU(rendeu)); // os avisos da Fase 0 entram no resumo (antes viravam mais uma janela); o rendimento fica em "semana a semana" se não couber
+  try{if(A.selinhos&&A.selinhos.n>0)extra.push([TXT_VOLTA_SELINHOS(A.selinhos.n),()=>{delete S.avisos.selinhos;evento('aviso_fase0','selinhos:volta')}]);
+    if(A.sementes)extra.push([TXT_VOLTA_SEMENTES,()=>{delete S.avisos.sementes;S.avisos.sementesVisto=1;evento('aviso_fase0','sementes:volta')}])}catch(e){}
+  try{const r=TXT_VOLTA_REGA(said);if(r)extra.push([r])}catch(e){}
+  if(rendeu>=1)extra.push([TXT_VOLTA_RENDEU(rendeu)]);
+  extra.slice(0,2).forEach(([t,f])=>{L.push(t);try{f&&f()}catch(e){}});delete S.saidasAus; // os avisos da Fase 0 entram no resumo (antes viravam mais uma janela); o rendimento fica em "semana a semana" se não couber
   save();
   return `<ul class="volta-resumo-f">${L.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul>
     <details class="volta-detalhe-f"><summary style="min-height:44px;cursor:pointer;font-weight:700">Ver semana a semana</summary><ul style="font-size:13px">${fora.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
@@ -16322,6 +16330,23 @@ const TXT_VOLTA_SEMANAS=(n,parou)=>parou?`Você ficou mais de ${AUSENCIA_SEMANAS
 const TXT_VOLTA_ANDOU='O tempo do jogo andou um pouco.';
 const TXT_VOLTA_RENDEU=n=>`O Sonho e a Reserva ${S.faixa==='5-7'?'cresceram':'renderam'} ${n} Semente${n===1?'':'s'}.`;
 const TXT_VOLTA_SELINHOS=n=>`Os selinhos saíram da Loja: ${n} Sementes voltaram para o Agora.`;
+// v4.9.1: o que saiu de cada pote durante a ausência, e por quê (texto provisório; Curadoria revisa, FILA 29/11)
+// Curadoria (Ajustar, 29/11): gasto e transferência em linhas separadas; a rega só muda de pote.
+// Ordem dos potes (Agora, Reserva, Sonho); mesmo motivo no mesmo pote soma; "Sementes" no primeiro número; 5–7 em frases curtas.
+const ORD_POTE_AUS=['agora','reserva','sonho'],ORD_MOT_AUS=['conserto','imprevisto','parcela'];
+const POTE_AUS={agora:['o','Agora'],reserva:['a','Reserva'],sonho:['o','Sonho']};
+const MOT57_AUS={conserto:'pagou um conserto',imprevisto:'pagou um imprevisto',parcela:'pagou um pedaço da compra'};
+function agruparAus(lista,f){const g={};lista.filter(f).forEach(x=>{const k=x.p+'|'+x.m;g[k]=(g[k]||0)+x.v});
+  return Object.keys(g).map(k=>{const [p,m]=k.split('|');return {p,m,v:Math.round(g[k])}}).filter(x=>x.v>0)
+    .sort((a,b)=>(ORD_POTE_AUS.indexOf(a.p)-ORD_POTE_AUS.indexOf(b.p))||(ORD_MOT_AUS.indexOf(a.m)-ORD_MOT_AUS.indexOf(b.m)))}
+const juntarE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+function TXT_VOLTA_SAIU(lista){const it=agruparAus(lista||[],x=>x.m!=='rega');if(!it.length)return '';
+  if(S.faixa==='5-7')return it.map((x,i)=>{const [art,nome]=POTE_AUS[x.p]||['o',x.p];
+    return i===0?`Enquanto você esteve fora, o pote ${nome} ${MOT57_AUS[x.m]||x.m}: ${x.v} Sementes.`:`${art.toUpperCase()} ${nome} ${MOT57_AUS[x.m]||x.m}: ${x.v} Sementes.`}).join(' ');
+  return 'Enquanto você esteve fora, saíram dos potes: '+juntarE(it.map((x,i)=>{const [art,nome]=POTE_AUS[x.p]||['o',x.p];
+    return `${x.v}${i===0?' Sementes':''} ${art==='a'?'da':'do'} ${nome} (${x.m})`}))+'.'}
+function TXT_VOLTA_REGA(lista){const v=Math.round((lista||[]).filter(x=>x.m==='rega').reduce((a,x)=>a+x.v,0));if(!(v>0))return '';
+  return S.faixa==='5-7'?`${v} Sementes foram do Agora para o Sonho, como você marcou.`:`A rega que você marcou levou ${v} Sementes do Agora para o Sonho.`}
 const TXT_VOLTA_SEMENTES='As Sementes novas vêm do que você aprende e decide.';
 {const _carta=cartaDiaPotes;
  cartaDiaPotes=function(ctx){
@@ -16954,7 +16979,7 @@ function encaixarGuia(trail){const w=trail.querySelector('.atual-f');if(!w)retur
     const esq=Math.min(T.left,w.querySelector('.node').getBoundingClientRect().left),dir=I.right-I.width*.12;
     const folga=(C.right-dir)-(esq-C.left);let dx=0;if(esq<C.left+2)dx=C.left+2-esq;else if(dir>C.right)dx=C.right-dir;
     if(esq+dx>=C.left+1&&dir+dx<=C.right+1){w.style.translate=dx?dx+'px 0':'';return}
-    if(!img)return;const h=img.getBoundingClientRect().height;if(h<=141){w.style.translate=(folga/2)+'px 0';return}
+    if(!img)return;const h=Math.min(img.offsetHeight||0,parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pers-h"))||999);if(h<=141){w.style.translate=(folga/2)+'px 0';return}
     img.style.height=Math.max(140,h-6)+'px'}}
 function ajustarZig(trail){const W=trail.getBoundingClientRect().width;if(!W)return;const rot=Math.min(132,Math.max(96,W-40));
   const zig=Math.max(0,Math.min(2,(W/2-rot/2-4)/72,W*0.22/72)); /* v4.8 (27/11): em telas largas o zigue-zague abre com a largura (até 2x) */trail.style.setProperty('--zig',zig.toFixed(3));trail.style.setProperty('--rot-max',rot+'px')}
