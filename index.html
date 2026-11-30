@@ -1518,7 +1518,7 @@ body.calmo .tr-fantasma{display:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"4.9.1"} /* Trilha v4.9.1 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"4.9.2"} /* Trilha v4.9.2 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -15158,7 +15158,9 @@ const ASSENT_PERG=[
   {q:'Quem vê o que você faz no jogo?',o:['Só você e a sua família.','Todo mundo na internet.','Os seus amigos da escola.'],c:0,
    exp:'Ninguém de fora vê o que você faz. A equipe do jogo só recebe números, sem o seu nome.'},
   {q:'Você pode parar de jogar quando quiser?',o:['Sim, quando eu quiser.','Não, tenho que terminar tudo.'],c:0,exp:'Pode parar quando quiser. O que você já ganhou continua seu.'}];
-const precisaAssentimento=()=>!!S.faixa&&!S.assentiu&&!(S.perfil==='resp'||S.perfil==='adulto')&&!S.teste&&!(typeof window!=='undefined'&&window.__semAssentimento);
+/* v4.9.2 (30/11, Rodrigo: 'essa tela aqui pode sair'): a tela 'Antes de começar' (2 perguntas da Turminha) sai para todos. Com o P1 do advogado não há termo formal para jogar. O código fica guardado; para voltar, trocar ASSENTIMENTO_LIGADO para true. */
+let ASSENTIMENTO_LIGADO=false;
+const precisaAssentimento=()=>ASSENTIMENTO_LIGADO&&!!S.faixa&&!S.assentiu&&!(S.perfil==='resp'||S.perfil==='adulto')&&!S.teste&&!(typeof window!=='undefined'&&window.__semAssentimento);
 function assentimentoModal(){const kids=faixa().id==='5-7';let i=0,erros=0;const m=modal('');m.classList.add('assentimento');evento('assentimento','inicio');
   const draw=()=>{
     if(i>=ASSENT_PERG.length){m.firstChild.innerHTML=`<div class="say">${av(guideId(),64)}<div class="bubble"><span class="who">${nomeGuia()}</span>Quer jogar?</div></div>
