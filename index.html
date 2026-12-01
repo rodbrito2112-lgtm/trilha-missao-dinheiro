@@ -1147,6 +1147,8 @@ select{min-height:44px}
 .nav-baixo.nav-f{background:var(--barra);border-top:2px solid var(--borda);z-index:22}
 .nav-f .nb{min-height:var(--barra-h);color:var(--barra-texto);font-size:12.5px;gap:3px;padding:8px 0 8px}
 .nav-f .nb.on{color:var(--barra-on)}
+.nav-f .nb.trava-f{opacity:.45;position:relative}
+.nav-f .nb .nb-cad-f{position:absolute;top:6px;left:calc(50% + 6px);width:14px;height:14px;border-radius:50%;background:var(--barra-texto);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0}
 .nav-f .nb svg{width:26px;height:26px}
 .nav-f .nb.on svg{stroke-width:2.6}
 
@@ -1176,6 +1178,8 @@ body.na-casa .rodape-dados{margin-bottom:calc(var(--barra-h) + var(--acao-h) + 9
 .jogo-ic>svg.medalha-f{display:block;width:100%;height:auto;overflow:visible}
 .jogo-nome{font-family:var(--display);font-weight:800;font-size:var(--fonte-jogo);line-height:1.15;text-align:center;white-space:nowrap;color:var(--jogo-texto);background:var(--jogo-rotulo);border-radius:8px;padding:1px 4px}
 .jogo-f.e-breve .jogo-ic>svg.medalha-f{filter:saturate(.7);opacity:.82}
+/* v5.1: cartão único "Novo jogo em breve" (discreto: ícone apagado, nome em duas linhas) */
+.jogo-breve-f .jogo-ic>svg.medalha-f{filter:saturate(.45);opacity:.6}.jogo-breve-f .jogo-nome{white-space:normal;font-size:calc(var(--fonte-jogo) - 1px);opacity:.85;background:none}
 .jogo-f.e-sem .jogo-ic>svg.medalha-f{filter:saturate(.6);opacity:.72}
 /* ficha do jogo e topo da partida: o mesmo ícone */
 .jogo-cab-f{display:flex;align-items:center;gap:12px;margin:0 0 6px}.jogo-cab-f h2{margin:0}
@@ -1187,6 +1191,22 @@ body.na-casa .rodape-dados{margin-bottom:calc(var(--barra-h) + var(--acao-h) + 9
 .jogo-ponto{position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--ponto);box-shadow:0 0 0 3px var(--superficie)}
 .jogo-modal-estado{margin:6px 0 0}.jogo-modal-premio{font-weight:600}
 
+/* v5.1: baú com prêmio fixo (overlay de ~1,2 s, sem toque) */
+.bau-anim-f{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;pointer-events:none;animation:bauSome 1.2s linear 1 forwards}
+.bau-caixa{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 22px;border-radius:22px;background:var(--superficie-2);border:2px solid var(--borda);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.bau-caixa svg{width:84px;height:77px;overflow:visible}.bau-caixa b{font-family:var(--display);font-weight:800;font-size:26px;color:var(--texto)}
+.bau-tampa{transform-origin:4px 22px;animation:bauTampa .5s ease-out .15s 1 both}
+.bau-caixa b{animation:bauValor .5s ease-out .45s 1 both}
+.bau-anim-f.quieto .bau-tampa{animation:none;transform:rotate(-58deg)}.bau-anim-f.quieto .bau-caixa b{animation:none}.bau-anim-f.quieto{animation:none}
+@keyframes bauTampa{0%{transform:rotate(0)}70%{transform:rotate(-66deg)}100%{transform:rotate(-58deg)}}
+@keyframes bauValor{0%{opacity:0;transform:translateY(8px) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes bauSome{0%,80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bau-tampa,.bau-caixa b,.bau-anim-f{animation:none}.bau-tampa{transform:rotate(-58deg)}}
+/* v5.1: meta do dia (anel + texto) */
+.meta-lic-f{display:flex;align-items:center;justify-content:center;gap:10px;align-self:center;font-family:var(--display);font-weight:800;font-size:15px;color:var(--texto)}
+.meta-lic-f svg{flex:none}.meta-lic-f .ml-trilho{stroke:var(--borda)}.meta-lic-f .ml-prog{stroke:var(--acao);transition:stroke-dashoffset .5s ease}.meta-lic-f.ok .ml-prog{stroke:var(--ponto,var(--acao))}.meta-lic-f .ml-v{stroke:var(--texto)}
+.meta-lic-f.anima svg{animation:metaFeita .9s ease-out 1}
+@keyframes metaFeita{0%{transform:scale(1)}35%{transform:scale(1.3) rotate(-6deg)}70%{transform:scale(.95)}100%{transform:scale(1)}}
 /* Missões no alto da trilha */
 .missoes-f{display:inline-flex;align-items:center;gap:8px;align-self:center;min-height:var(--toque);padding:6px 18px;border-radius:999px;border:2px solid var(--borda);background:var(--superficie-2);color:var(--texto);font-family:var(--display);font-weight:800;font-size:15px}
 .ponto-f{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ponto);vertical-align:2px;margin-left:2px}
@@ -1224,7 +1244,7 @@ body.na-casa .node{width:var(--no-tam);height:calc(var(--no-tam) - 6px);box-shad
 body.na-casa .node svg{width:38px;height:38px}
 body.na-casa .node.locked{background:var(--no-fechado);color:var(--no-fechado-icone);box-shadow:0 var(--no-relevo) 0 var(--no-fechado-borda),inset 0 4px 0 var(--brilho)}
 body.na-casa .node-label{font-size:var(--fonte-rotulo);color:var(--texto);max-width:var(--rot-max,132px);background:var(--superficie-2);border-radius:10px;padding:3px 8px;margin-top:14px;box-shadow:0 2px 0 var(--borda)}
-body.na-casa .start-tag{top:-48px;font-size:12px;padding:4px 7px;letter-spacing:.02em;color:var(--acao-2);background:var(--superficie-2);border-color:var(--borda)}
+body.na-casa .start-tag{top:-58px;display:flex;align-items:center;min-height:44px;font-size:12px;padding:4px 7px;letter-spacing:.02em;color:var(--acao-2);background:var(--superficie-2);border-color:var(--borda)}
 body.na-casa .start-tag::after{background:var(--superficie-2);border-color:var(--borda)}
 body.na-casa .node-wrap.current{margin-top:46px}
 /* nó atual + personagem do jogador numa zona própria */
@@ -1512,13 +1532,180 @@ body.calmo .main.tr-da-dir,body.calmo .main.tr-da-esq,body.calmo .main.tr-sobe,b
 body.calmo .tr-fantasma{display:none}
 .sem-anim .main.tr-da-dir,.sem-anim .main.tr-da-esq,.sem-anim .main.tr-sobe,.sem-anim .main.tr-volta,.sem-anim .modal,.sem-anim .modal .sheet,.sem-anim .lesson,.sem-anim .lesson .l-body,.sem-anim .l-in.tr-entra-dir,.sem-anim .result,.sem-anim .result .r-in{animation:none}
 .sem-anim .tr-fantasma{display:none}
+/* v5.0 (Fase 2) · Memória e jogadas (64-memoria.js): telas do jogo portadas do protótipo v6 (classes jf-*, jogo-tela-f, jogada-causa-f). */
+.jogada-causa-f{display:flex;gap:10px;align-items:center;margin:12px auto 0;max-width:420px;padding:10px 12px;border-radius:14px;background:var(--bilhete);border:2px dashed var(--bilhete-borda);color:var(--bilhete-texto);font-size:14px;text-align:left}
+.bilhete-ic-f{flex:none;width:28px;height:20px;border-radius:5px;background:var(--acao);box-shadow:inset 0 0 0 2px var(--acao-borda)}
+body.em-jogo{overflow:hidden}
+.jogo-tela-f{position:fixed;inset:var(--faixa-h) 0 0 0;z-index:26;background:var(--superficie);color:var(--texto);overflow-y:auto;overflow-x:hidden}
+.jf-in{max-width:560px;margin:0 auto;padding:10px 14px 28px;display:flex;flex-direction:column;gap:12px;min-height:100%}
+.jf-topo{display:flex;align-items:center;gap:10px}
+.jf-sair{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--borda);background:var(--superficie-2);color:var(--texto);display:grid;place-items:center;padding:0}
+.jf-tit{flex:1;min-width:0;display:flex;flex-direction:column}.jf-tit b{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.15}.jf-tit small{font-size:13px;font-weight:700;color:var(--texto-2)}
+.jf-bau{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:14px;background:var(--superficie-2);border:2px solid var(--borda)}
+.jf-bau svg{width:40px;height:34px}.jf-bau span{font-family:var(--display);font-weight:800;font-size:14px;line-height:1.1;display:flex;flex-direction:column}
+.jf-barra{position:relative;height:30px;border-radius:999px;background:var(--superficie-3);border:2px solid var(--borda);overflow:hidden}
+.jf-barra i{position:absolute;inset:0 auto 0 0;background:var(--pote-sonho);border-radius:999px;transition:width .3s}
+.jf-barra span{position:relative;display:flex;height:100%;align-items:center;justify-content:center}.jf-barra b{font-weight:800;font-size:13.5px;color:var(--texto);background:var(--superficie-2);border-radius:999px;padding:1px 10px}
+.jf-grade{display:grid;gap:10px}.jf-grade.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.jf-grade.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jf-carta-w{position:relative}
+.jf-carta{width:100%;min-height:96px;border-radius:16px;border:3px solid var(--borda-forte);background:var(--superficie-2);color:var(--texto);padding:8px 6px;display:grid;place-items:center;text-align:center;font:inherit;box-shadow:0 4px 0 var(--borda-forte)}
+.jf-grade.c2 .jf-carta{min-height:110px}
+.jf-verso{font-family:var(--display);font-weight:800;font-size:30px;color:var(--acao-2)}
+.jf-carta:not(.vira):not(.par){background:var(--superficie-3)}
+.jf-carta.vira{border-color:var(--acao-2);box-shadow:0 4px 0 var(--acao-2)}
+.jf-carta.par{border-color:var(--pote-sonho);box-shadow:0 4px 0 var(--pote-sonho)}
+.jf-carta.dica{outline:4px solid var(--acao);outline-offset:2px}
+.jf-face{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13.5px;line-height:1.25}.jf-carta-w.aberta .jf-carta{padding-bottom:50px}.jf-face b{font-family:var(--display);font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.jf-pote{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px var(--borda-forte)}
+.jf-ouvir{position:absolute;right:2px;bottom:2px;width:48px;height:48px;border:0;background:none;color:var(--texto-2);display:grid;place-items:center;padding:0}
+.jf-ouvir::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--superficie);border:2px solid var(--borda)}.jf-ouvir svg{position:relative}
+.jf-ouvir-q{position:relative;display:inline-grid;vertical-align:middle;margin-left:4px}
+.jf-pe{display:flex;align-items:flex-end;gap:8px;margin-top:auto;position:sticky;bottom:0;z-index:3;padding:6px 0 max(6px,env(safe-area-inset-bottom));background:var(--superficie);box-shadow:0 -10px 10px -4px var(--superficie)}
+.jf-guia{flex:none}.jf-guia .sprite,.jf-guia .sprite img{height:120px;width:auto}
+.jf-fala{flex:1;background:var(--fala);color:var(--fala-texto);border:2px solid var(--borda);border-radius:16px;padding:8px 12px;font-weight:600;margin:0 0 8px}
+.jf-festa,.jf-recomp,.jf-obj{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.jf-festa h2{font-family:var(--display);font-weight:800;font-size:28px}
+.jf-guia-g .sprite,.jf-guia-g .sprite img{height:150px;width:auto}
+.jf-premio{font-size:17px;margin:0}.jf-premio b{font-family:var(--display);font-weight:800}
+.jf-nota{font-size:13.5px;color:var(--texto-2);margin:0}
+.jf-aviso{padding:8px 12px;border-radius:12px;background:var(--superficie-3);border-left:4px solid var(--ponto);text-align:left;margin:0}
+.jf-festa .btn,.jf-recomp .btn,.jf-obj .btn{min-height:52px;width:100%;max-width:360px}.jf-recomp .sbtn,.jf-obj .sbtn{min-height:48px}
+.jf-confete{position:absolute;inset:-10px 0 auto;height:160px;overflow:hidden;pointer-events:none}
+.jf-confete i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:jfcai 1.6s var(--d) ease-in forwards}
+@keyframes jfcai{to{transform:translateY(170px) rotate(260deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.jf-confete{display:none}}
+.jf-bau-aberto{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;border-radius:20px;background:var(--superficie-2);border:2px solid var(--borda);width:100%;max-width:360px}
+.jf-bau-aberto svg{width:72px;height:60px}.jf-bau-aberto b{font-family:var(--display);font-weight:800;font-size:24px}.jf-bau-aberto small{font-size:13.5px;color:var(--texto-2)}
+.jf-obj .say{width:100%;text-align:left}.jf-escolhas{display:flex;flex-direction:column;gap:8px;width:100%}
+.jf-escolhas .choice{min-height:52px;text-align:left}
+.jf-ficha .jf-ficha-est{margin:0}.jf-ficha-premio{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--superficie-2);border:2px solid var(--borda)}
+.jf-ficha-premio svg{flex:none;width:44px;height:38px}.jf-ficha-premio p{margin:0;font-size:14px}
+.jf-ficha .btns .btn,.jf-ficha .btns .sbtn{min-height:48px}
+/* passagem de entrada da tela do jogo e troca de etapa (v4.9: respeita body.calmo e .sem-anim) */
+@keyframes jfEntra{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes jfTroca{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+.jogo-tela-f{animation:jfEntra .34s cubic-bezier(.2,.8,.3,1)}
+.jogo-tela-f .jf-in.jf-troca{animation:jfTroca .3s cubic-bezier(.2,.8,.3,1)}
+.jf-carta.par{animation:jfAchou .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes jfAchou{from{transform:scale(.92)}to{transform:none}}
+.jf-ficha .jf-ficha-est{margin:0}
+body.calmo .jogo-tela-f,body.calmo .jogo-tela-f .jf-in.jf-troca{animation:trEsmaece .2s ease-out}
+body.calmo .jf-carta.par,body.calmo .jf-confete{animation:none}body.calmo .jf-confete{display:none}
+.sem-anim .jogo-tela-f,.sem-anim .jogo-tela-f .jf-in.jf-troca,.sem-anim .jf-carta.par{animation:none}.sem-anim .jf-confete{display:none}
+.jf-premio-dividir{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%}
+/* v5.0 (29/11): Memória mais visual, com a Turminha nas cartas-palavra. Só aparência. */
+.jf-mesa{position:relative;padding:12px;border-radius:24px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,#12B8BB 26%,var(--superficie-2)) 0%,color-mix(in srgb,#12B8BB 12%,var(--superficie-3)) 100%);box-shadow:inset 0 0 0 3px color-mix(in srgb,#09274D 18%,transparent),0 6px 0 color-mix(in srgb,#09274D 22%,transparent)}
+:root[data-tema="escuro"] .jf-mesa{background:radial-gradient(120% 90% at 50% 0%,#0f4a6b 0%,#071b38 100%);box-shadow:inset 0 0 0 3px #12B8BB55,0 6px 0 #00000055}
+.jf-grade{gap:10px;perspective:900px}
+.jf-carta{position:relative;min-height:124px;border-radius:18px;padding:6px;overflow:hidden;transform-style:preserve-3d}
+.jf-grade.c2 .jf-carta{min-height:118px}
+/* verso: igual em todas (nenhuma pista no verso) */
+.jf-carta:not(.vira):not(.par){background:repeating-linear-gradient(45deg,#0d3263 0 10px,#0b2b57 10px 20px);border-color:#FFC12E;box-shadow:0 5px 0 #06203f,inset 0 0 0 3px #09274D,inset 0 0 0 5px #FFC12E66}
+.jf-verso{display:grid;place-items:center;width:100%;height:100%}
+.jf-verso svg{width:54px;height:54px;filter:drop-shadow(0 3px 0 #06203f)}
+.jf-carta:not(.vira):not(.par):active{transform:translateY(3px);box-shadow:0 2px 0 #06203f,inset 0 0 0 3px #09274D,inset 0 0 0 5px #FFC12E66}
+/* carta-palavra: personagem no alto, palavra numa faixa */
+.jf-carta.tipo-p.vira,.jf-carta.tipo-p.par{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 30%,var(--superficie-2)) 0%,var(--superficie-2) 70%);border-color:var(--cc);box-shadow:0 5px 0 color-mix(in srgb,var(--cc) 75%,black)}
+.jf-carta.tipo-p .jf-face{width:100%;gap:2px}
+.jf-retrato{display:block;width:100%;height:66px;overflow:hidden;border-radius:12px 12px 6px 6px}
+.jf-grade.c2 .jf-retrato{height:58px}
+.jf-retrato img{display:block;width:min(80%,96px);height:auto;margin:0 auto;filter:drop-shadow(0 2px 2px rgba(9,39,77,.18))}
+.jf-carta.tipo-p .jf-face b{display:block;width:100%;font-size:15px;line-height:1.15;padding:3px 4px;border-radius:8px;background:var(--superficie-2);color:var(--texto)}
+.jf-pote{position:absolute;top:6px;left:6px;width:22px;height:26px;border-radius:0;box-shadow:none;background:none}
+.jf-pote svg{width:100%;height:100%}
+/* carta-definição: um balão */
+.jf-carta.tipo-d.vira,.jf-carta.tipo-d.par{background:var(--superficie-2);border-color:var(--acao-2);box-shadow:0 5px 0 color-mix(in srgb,var(--acao-2) 70%,black)}
+.jf-carta.tipo-d.par{border-color:var(--cc);box-shadow:0 5px 0 color-mix(in srgb,var(--cc) 75%,black)}
+.jf-carta.tipo-d .jf-face{gap:4px}
+.jf-balao-ic{display:grid;place-items:center;width:34px;height:30px;color:var(--acao-2)}
+.jf-balao-ic svg{width:30px;height:26px}
+.jf-balao-ic img{width:34px;height:34px;object-fit:cover;object-position:50% 0;border-radius:50%;background:color-mix(in srgb,var(--cc) 30%,var(--superficie-2));box-shadow:0 0 0 2px var(--cc)}
+.jf-def{font-size:13.5px;font-weight:700;line-height:1.25}
+/* par achado: selo e brilho */
+.jf-ok{position:absolute;top:4px;right:4px;width:24px;height:24px}.jf-ok svg{width:100%;height:100%}
+.jf-carta.par::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 3px #FFC12E88}
+/* animações só na carta que acabou de virar e no par que acabou de ser achado */
+.jf-carta.par{animation:none}
+.jf-carta-w.gira .jf-carta.vira{animation:jfVira .32s cubic-bezier(.3,1.3,.5,1)}
+.jf-carta-w.gira .jf-carta.par{animation:jfPar .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jfVira{from{transform:rotateY(90deg)}to{transform:none}}
+@keyframes jfPar{0%{transform:scale(.9)}55%{transform:scale(1.08)}100%{transform:none}}
+.jf-pe{align-items:flex-end}
+.jf-guia .sprite,.jf-guia .sprite img{height:84px}
+.jf-fala{position:relative;font-weight:700;border-color:var(--borda-forte)}
+.jf-fala::before{content:"";position:absolute;left:-9px;bottom:18px;width:14px;height:14px;background:inherit;border-left:2px solid var(--borda-forte);border-bottom:2px solid var(--borda-forte);transform:rotate(45deg)}
+body.calmo .jf-carta-w.gira .jf-carta{animation:trEsmaece .2s ease-out}
+.sem-anim .jf-carta-w.gira .jf-carta{animation:none}
+@media (prefers-reduced-motion:reduce){.jf-carta-w.gira .jf-carta{animation:none}}
+:root[data-tema="escuro"] .jf-carta.tipo-p.vira,:root[data-tema="escuro"] .jf-carta.tipo-p.par{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 55%,#2a5b92) 0%,#24507f 72%)}
+:root[data-tema="escuro"] .jf-carta.tipo-d.vira,:root[data-tema="escuro"] .jf-carta.tipo-d.par{background:#24507f}
+:root[data-tema="escuro"] .jf-carta.tipo-p .jf-face b{background:#0f3360;color:#fff}
+:root[data-tema="escuro"] .jf-balao-ic{color:#FFC12E}
+/* v5.0 (30/11): carta-palavra com cena ilustrada (Lote 1 da Redes) */
+.jf-cena{display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--superficie-3)}
+.jf-cena img{display:block;width:100%;height:100%;object-fit:cover}
+.jf-grade.c2 .jf-cena{aspect-ratio:5/4}
+.jf-carta.tipo-p:has(.jf-cena){padding:5px;background:var(--superficie-2)}
+.jf-carta.tipo-p:has(.jf-cena) .jf-face{gap:4px}
+.jf-carta.tipo-p:has(.jf-cena) .jf-face b{font-size:14.5px;padding:2px 4px}
+:root[data-tema="escuro"] .jf-carta.tipo-p:has(.jf-cena){background:#24507f}
+.jf-balao-ic img[src*="memoria/"]{object-position:50% 20%}
+.jf-carta-w:has(.jf-cena) .jf-ouvir{bottom:auto;right:auto;top:2px;left:2px}
+/* E3 (30/11): 5–7 joga com cena + pote */
+.jf-pote57{display:block;width:62px;height:72px;margin:4px auto 2px}.jf-pote57 svg{width:100%;height:100%}
+.jf-carta.tipo-d:has(.jf-pote57) .jf-face b{font-family:var(--display);font-weight:800;font-size:18px}
+.jf-leg57{display:block;font-size:14px;line-height:1.2;padding:2px 4px;border-radius:8px;background:var(--superficie-2)}
+:root[data-tema="escuro"] .jf-leg57{background:#0f3360;color:#fff}
+.jf-nova{position:absolute;left:4px;bottom:4px;z-index:2;padding:2px 8px;border-radius:999px;background:#F35A8B;color:#fff;font-family:var(--display);font-weight:800;font-size:12px;box-shadow:0 2px 0 #b8325f}
+.jf-grade.c3 .jf-carta.tipo-p:has(.jf-cena) .jf-face b{font-size:13px;letter-spacing:-.01em;overflow-wrap:normal;word-break:keep-all}
+/* v5.0 sequencia de dias (junto do Ritmo) */
+.seq-f{margin:4px 0 6px;font-weight:700;font-size:14px}
+.seq-c{display:flex;justify-content:center;margin:2px 0}
+.seq-prot{margin:2px 0 8px}.seq-prot .sbtn{font-size:13px}.seq-conf p{margin:0 0 6px;font-size:14px}.seq-lim{font-size:13px;margin:2px 0 6px}
+/* v5.1 (adesão): nível ao lado das Estrelas e celebração de subida */
+.conta.estrelas .conta-rot{display:none}.conta.estrelas .nivel-f{display:flex;align-items:center;gap:4px;line-height:1.1}
+.nivel-f .nv-t{font-size:10.5px;font-weight:800;color:var(--texto-2);white-space:nowrap;line-height:1.1}
+.nivel-f .nv-b{display:block;flex:none;width:22px;height:5px;border-radius:3px;background:var(--borda);overflow:hidden}
+.nivel-f .nv-b i{display:block;height:100%;background:var(--acao);border-radius:3px}
+.nivel-anim-f{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;pointer-events:none;background:rgba(9,39,77,.28);animation:nivelSome 2s linear 1 forwards}
+.nivel-caixa{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 26px;border-radius:24px;background:var(--superficie-2);border:2px solid var(--borda);box-shadow:0 8px 28px rgba(0,0,0,.25);text-align:center;animation:nivelPula .6s ease-out 1 both}
+.nivel-caixa svg{width:72px;height:72px}.nivel-caixa small{font-size:13px;font-weight:800;color:var(--texto-2)}.nivel-caixa b{font-family:var(--display);font-weight:800;font-size:24px;color:var(--texto)}
+.nivel-anim-f.quieto,.nivel-anim-f.quieto .nivel-caixa{animation:none}.nivel-anim-f.quieto{animation:nivelSome 2s linear 1 forwards}.nivel-anim-f.quieto .nivel-caixa{animation:none}
+@keyframes nivelPula{0%{opacity:0;transform:scale(.7)}60%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes nivelSome{0%,85%{opacity:1}100%{opacity:0}}
+body.sem-anim .nivel-caixa,body.calmo .nivel-caixa{animation:none}
+@media (prefers-reduced-motion:reduce){.nivel-caixa{animation:none}}
+@media (max-width:429px){.nivel-f .nv-p{display:none}.nivel-f .nv-t{font-size:11px}.nivel-f .nv-b{width:18px}}
+/* v5.1 (adesão): acertos seguidos e selo "Mais difícil" na lição */
+.mais-dificil-f{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;border:1.5px solid var(--borda);color:var(--texto-2);font-size:11px;font-weight:800;text-transform:none;letter-spacing:0}
+.l-top .progress.brilho{animation:progBrilho .9s ease-out 1}.l-top .progress.brilho i{box-shadow:0 0 10px var(--yellow)}
+@keyframes progBrilho{0%{filter:brightness(1)}35%{filter:brightness(1.35) saturate(1.3)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.l-top .progress.brilho{animation:none}}
+/* v5.1 (adesão): celebração da sequência (~2,5 s) */
+.seq-festa-f{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;pointer-events:none;background:rgba(9,39,77,.28);animation:seqFestaSome 2.5s linear 1 forwards}
+.seq-festa-caixa{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 26px;border-radius:24px;background:var(--superficie-2);border:2px solid var(--borda);box-shadow:0 8px 28px rgba(0,0,0,.25);text-align:center;animation:nivelPula .6s ease-out 1 both}
+.seq-festa-caixa b{font-family:var(--display);font-weight:800;font-size:24px;color:var(--texto)}.seq-festa-caixa small{font-size:12px;font-weight:700;color:var(--texto-2)}
+.seq-festa-caixa .semana-dots{display:flex;gap:8px;justify-content:center;margin:2px 0}
+.seq-festa-caixa .semana-dots i{width:16px;height:16px;border-radius:50%;background:var(--borda);display:block}.seq-festa-caixa .semana-dots i.on{background:var(--acao)}.seq-festa-caixa .semana-dots i.hoje{outline:2px solid var(--texto);outline-offset:2px}
+.seq-festa-v{font-weight:800;color:var(--texto)}.seq-festa-caixa .seq-planta{width:56px;height:76px}
+.seq-festa-f.quieto,.seq-festa-f.quieto .seq-festa-caixa{animation:none}.seq-festa-f.quieto{animation:seqFestaSome 2.5s linear 1 forwards}
+@keyframes seqFestaSome{0%,88%{opacity:1}100%{opacity:0}}
+body.sem-anim .seq-festa-caixa,body.calmo .seq-festa-caixa{animation:none}
+@media (prefers-reduced-motion:reduce){.seq-festa-caixa{animation:none}}
+.brinde-roupa-f{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;border-radius:16px;border:2px solid var(--borda);background:var(--superficie-2)}
+.brinde-roupa-f .arm-img{width:64px;height:auto;flex:none}.brinde-roupa-f p{margin:0 0 6px;font-weight:700}
+/* v5.1 (adesão): selo de jogadas no ícone do jogo (rosa da marca, pulso suave) */
+.jogo-selo-n{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--rosa);color:#fff;font:800 12px/20px var(--display);text-align:center;box-shadow:0 0 0 3px var(--superficie);animation:seloPulso 2.4s ease-in-out infinite}
+@keyframes seloPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
+@media (prefers-reduced-motion:reduce){.jogo-selo-n{animation:none}}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"4.9.2"} /* Trilha v4.9.2 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.1"} /* Trilha v5.1 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -5789,7 +5976,7 @@ const IMPREVISTOS=[['O guarda-chuva do Tiko rasgou',15],['A cerca da Casa do Clu
 const KEY='mdc-trilha-v3';
 function fresh(){return {v:ESTADO_V,faixa:null,estrelas:0,ritmo:0,recorde:0,ritmoMeta:2,descanso:1,week:1,day:1,dias:{},semanasSemJogar:0,
   done:{},missions:{},selos:{},pots:{agora:0,reserva:0},bank:{cofrinho:0,arvore:0,lots:[],depositado:0,juros:0},
-  aReceber:0,receberLog:[],mutirao:{total:0,meta:150,nivel:1,meu:0,familia:0},mutiraoCasa:{w:1,v:0,fontes:{missao:0,relampago:0},relDia:0,meu0:0},regra:{agora:50,reserva:20,sonho:20,compartilhar:10},rega:0,
+  aReceber:0,receberLog:[],nivelVisto:null,roupaBrinde:false,navAbriu:null,mutirao:{total:0,meta:150,nivel:1,meu:0,familia:0},mutiraoCasa:{w:1,v:0,fontes:{missao:0,relampago:0},relDia:0,meu0:0},regra:{agora:50,reserva:20,sonho:20,compartilhar:10},rega:0,
   owned:{},equip:{},guide:null,wish:{},sonhoMeta:null,parcelas:[],history:[{w:1,total:0,dep:0}],areasDone:{},nextLot:1,
   folhas:0,flores:0,regaDia:0,perguntaDia:0,marcos:{},conserto:null,
   acc:{},obs:{},tempo:{},extra:{},limite:0,recado:null,visitas:'familia',pulou:{},nivelInicial:0,perfil:null,rev:{},grau:{},grauDia:{},
@@ -5808,7 +5995,15 @@ const guideId=()=>S.guide&&CHARS[S.guide]?S.guide:cast('tiko');
 const nomeGuia=()=>S.apelido&&S.guide===guideId()?S.apelido:CHARS[guideId()].name;
 const dicaName=()=>faixa().id==='14-17'?'Dica':'Dica de '+nomeGuia();
 // v3.11: fila de janelas. No máximo uma janela opcional (nivelamento, pergunta de lembrete) por abertura do jogo
-let janelaOpc=null;const janelaOpcional=nome=>{if(janelaOpc&&janelaOpc!==nome)return false;janelaOpc=nome;return true};
+/* v5.1 (adesão): UMA janela opcional por abertura, sempre na ordem: divisão nos potes (só o 1º ganho) → pedido de lembrete → o resto
+   (convite do PIN, "Seu caminho", nivelamento, convite ao Desafio de entrada, perfil, pedido de lembrete do Mais) nos dias seguintes, uma por dia.
+   Regras: (1) uma por abertura (em memória); (2) o "resto" espera a divisão acabar e o lembrete já pedido sair; (3) o "resto" mostra no máximo uma por dia (S.janelaDia, só neste aparelho). */
+let janelaOpc=null;const JANELAS_RESTO_F=['push','caminho','nivel','aval','perfil','pin'];
+const janelaOpcional=nome=>{if(janelaOpc&&janelaOpc!==nome)return false;if(janelaOpc===nome)return true;
+  try{if(S&&S.faixa){const hoje=dayAbs(),j=S.janelaDia;
+    if(JANELAS_RESTO_F.includes(nome)&&(S.tutBanco!==true||S.lembreteDepois1||(j&&j.d===hoje&&j.n!==nome)))return false;
+    S.janelaDia={d:hoje,n:nome}}}catch(e){}
+  janelaOpc=nome;return true};
 const teto=()=>TETO[faixa().id];
 const soloOk=()=>faixa().id==='11-13'||faixa().id==='14-17';
 // v3.7: a Escada de prazos é um recurso extra, liberado ao chegar no nível Renda fixa (11+)
@@ -5937,6 +6132,7 @@ function viewPais(){
       <select data-obs="${i}" aria-label="O que eu observei em ${l.nome}"><option value="">O que eu observei…</option>${NIVEIS.map((t,k)=>`<option value="${k}" ${S.obs[i]===k?'selected':''}>${t}</option>`).join('')}</select></div>`}).join('');
   return `<div class="card"><div class="cast" style="float:right;margin:0 0 6px 10px">${av('natty',48)}${av('rodrigo',48)}</div><div class="eyebrow">Área dos responsáveis · ${f.name}</div><h3>O que está acontecendo na trilha</h3>
     <p>Este painel mostra conceitos, missões e conversas. Ele não mostra erros nem compara com outras crianças. Se uma etapa ainda não fez sentido, volte uma coluna: a aprendizagem não precisa correr.</p></div>
+  ${f.id==='14-17'?'':`<div class="card"><div class="eyebrow">Esta semana</div><h4>Como foi a ajuda nas lições?</h4><p style="font-size:14px">Uma resposta por semana, só para você. Não aparece para a criança.</p><div class="row" style="flex-wrap:wrap;gap:6px">${AJUDA.map(([k,t])=>`<button class="sbtn${(S.ajuda||{})['sem'+S.week]===k?' pri':''}" data-act="ajudaSem" data-k="${k}">${t}</button>`).join('')}</div></div>`}
   <div class="card" style="border-color:var(--turq)"><div class="eyebrow">Teste aberto · diário semanal</div><h4>Resumo da semana ${S.week}</h4>
     <p>${(MODO_PROPOSTA||!envioLiberado())?'Nesta versão, este resumo não é enviado e não há cópia de segurança: tudo fica neste aparelho. Se quiser, copie ou mande pelo WhatsApp.':'Com internet, este resumo vai sozinho para a equipe do teste aberto, junto com uma cópia de segurança do progresso.'} Ele não tem nome nem dado pessoal: só o que aconteceu no jogo. Se preferir, copie e cole no diário semanal.</p>
     <div class="rule-row" style="border:0"><label for="codigo">Código da família</label><input id="codigo" maxlength="10" value="${S.codigo||''}" placeholder="Ex.: F07" autocomplete="off" style="font:inherit;border:2px solid var(--border);border-radius:12px;padding:6px 10px;width:120px;text-transform:uppercase"></div>
@@ -5993,6 +6189,7 @@ function viewSide(){
       <div class="row-sb"><span>${Math.min(feitos,meta)} de ${meta} dias</span><span>${prox?`Próximo marco: ${marcoReq(prox)} semanas`:'Todos os marcos conquistados'}</span></div>
       <div class="row-sb"><span>Objetivos alcançados</span><b>${UV().filter(unitLessonsDone).length} de ${UV().length}</b></div>
       <div class="row-sb"><span>Em Prata · em Ouro</span><b>${UV().filter(u=>grauDe(u)>=2).length} · ${UV().filter(u=>grauDe(u)>=3).length}</b></div>
+      <div class="rule-row" style="border:0;margin-top:6px"><span>Minha meta de hoje</span><select id="meta-lic" aria-label="Meta de lições por dia">${[1,2,3].map(v=>`<option value="${v}" ${(S.metaLic||1)===v?'selected':''}>${v} ${v===1?'lição':'lições'}</option>`).join('')}</select></div>
       <div class="rule-row" style="border:0;margin-top:6px"><span>Minha meta por semana</span><select id="meta" aria-label="Meta de dias por semana">${[2,3,5].map(v=>`<option value="${v}" ${meta===v?'selected':''}>${v} dias</option>`).join('')}</select></div>
       <div class="rule-row" style="border:0"><span>Animações${!S.anim&&sistemaPedeMenos()?'<br><small style="color:var(--muted)">Desligadas porque o seu sistema pede menos movimento</small>':''}</span><button class="sbtn" data-act="anim" aria-pressed="${animOn()}">${animOn()?'Desligar':'Ligar'}</button></div>
       ${calmo()?`<div class="rule-row" style="border:0"><span>Personagens na trilha</span><button class="sbtn" data-act="personagens" aria-pressed="${!S.semPersonagens}">${S.semPersonagens?'Mostrar':'Esconder'}</button></div>`:''}
@@ -6554,7 +6751,10 @@ const vibrar=p=>{try{const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)
   L.seq=ok&&!jaErrou?(L.seq||0)+1:0;
   const bar=document.getElementById('l-p');if(bar&&ok){bar.classList.remove('pulsa');void bar.offsetWidth;bar.classList.add('pulsa')}
   vibrar(ok?15:[10,50,10]);
-  if(L.seq>=3){const h=document.querySelector('#l-f .f-msg h3');if(h)h.insertAdjacentHTML('beforeend',` <span class="seq">${L.seq} seguidas!</span>`)}
+  if(L.seq>=3){const h=document.querySelector('#l-f .f-msg h3');if(h)h.insertAdjacentHTML('beforeend',` <span class="seq">${L.seq} seguidas!</span>`);
+    // v5.1 (adesão): som que sobe de tom a cada acerto seguido e brilho na barra de progresso (calmo e sem-anim: sem brilho; som desligado: mudo)
+    try{SOM.seguidas(L.seq)}catch(e){}
+    if(bar&&animOn()&&!calmo()&&!document.body.classList.contains('sem-anim')){const pg=bar.parentNode;pg.classList.remove('brilho');void pg.offsetWidth;pg.classList.add('brilho')}}
   return r}}
 function celebrar(titulo,texto,iconeSvg){
   const m=modal(`<div class="celebra"><div class="celebra-ico" aria-hidden="true">${iconeSvg||''}</div><h2>${titulo}</h2><p>${texto}</p><button class="btn" id="cb-ok">Continuar</button></div>`);
@@ -6613,7 +6813,7 @@ function comoFuncionaCard(){
 {const _vb=viewBanco;viewBanco=function(){return comoFuncionaCard()+_vb.apply(this,arguments)}}
 // dispara depois da primeira lição de verdade (não no nivelamento), uma vez
 {const _r=render;render=function(){const out=_r.apply(this,arguments);
-  if(S.faixa&&!S.tutBanco&&(S.ev||[]).some(e=>e[2]==='licao')&&!document.querySelector('.modal')&&!document.getElementById('lesson')&&!document.getElementById('res'))setTimeout(()=>{if(!S.tutBanco&&!document.querySelector('.modal')&&!document.getElementById('res'))primeirosPassos(false)},500);
+  if(S.faixa&&!S.tutBanco&&(S.ev||[]).some(e=>e[2]==='licao')&&!document.querySelector('.modal')&&!document.getElementById('lesson')&&!document.getElementById('res'))setTimeout(()=>{if(!S.tutBanco&&janelaOpcional('divisao')&&!document.querySelector('.modal')&&!document.getElementById('res'))primeirosPassos(false)},500);
   return out}}
 /* PRIMEIROS-PASSOS-FIM */
 
@@ -6919,6 +7119,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('change',e=>{
   if(e.target.id==='rega'){S.rega=+e.target.value;save();toast(S.rega?`Toda semana, ${S.rega} Sementes vão do Agora para o Sonho antes de você gastar.`:'Rega automática desligada.')}
   if(e.target.id==='codigo'){const novo=limparCodigo(e.target.value);if(novo!==S.codigo)S.nuvem={seg:(S.nuvem||{}).seg};S.codigo=novo;save();render();toast(S.codigo?`Código da família: ${S.codigo}.`:'Código apagado.');sincronizarNuvem({force:true})}
+  if(e.target.id==='meta-lic'){S.metaLic=Math.min(3,Math.max(1,+e.target.value||1));evento('meta_lic',String(S.metaLic));save();render()}
   if(e.target.id==='meta'){S.ritmoMeta=+e.target.value;save();render();toast(`Meta: ${S.ritmoMeta} dias por semana.`)}
   if(e.target.id==='limite'){S.limite=+e.target.value;S.limiteMan=true;save();render();toast(S.limite?`Limite de ${S.limite} minutos por dia.`:'Sem limite de tempo.')}
   if(e.target.id==='visitas'){S.visitas=e.target.value;save();toast('Preferência de visitas salva.')}
@@ -6941,6 +7142,7 @@ const ACT={
   confmiss:d=>{const u=UNITS.find(x=>x.id===d.u);completeMission(u,'familia');render();toast(u._mutirao>0?`Missão "${u.mission.nome}" confirmada. 80 Sementes vão para o ${nomeMesada()} da criança e ${u._mutirao} para o Mutirão da casa.`:`Missão "${u.mission.nome}" confirmada. 80 Sementes vão para o ${nomeMesada()} da criança. O Mutirão da casa já recebeu as ${typeof MUTIRAO_CASA_TETO!=='undefined'?MUTIRAO_CASA_TETO:60} Sementes desta semana.`)},
   liberar:()=>{S.extra[dayAbs()]=(S.extra[dayAbs()]||0)+15;save();render();toast('Mais 15 minutos liberados hoje.')},
   copiar:()=>copiarResumo(),
+  ajudaSem:d=>{S.ajuda=S.ajuda||{};S.ajuda['sem'+S.week]=d.k;evento('ajuda','sem'+S.week+':'+d.k);save();render()}, // v5.1: a pergunta de ajuda saiu do fim da lição e fica na Área dos responsáveis, uma por semana
   cadastro:()=>cadastroModal(true),
   tutorialRever:()=>primeirosPassos(true),
   turma:()=>escolherTurma(true),
@@ -7043,11 +7245,12 @@ function sincronizarTempo(){
   if(semanaAlvo===S.week){S.day=diaAlvo;save();render();return}
   sincronizando=true;
   // semanas inteiras longe do jogo: passam em silêncio; a última mostra o resumo e a divisão da Mesada
-  const n=semanaAlvo-S.week; // semanas a atravessar (opção C da ausência: ver advanceWeek)
+  const n=semanaAlvo-S.week;S.voltaDias=alvo-dayAbs(); // dias fora (boas-vindas, 55)
+  // semanas a atravessar (opção C da ausência: ver advanceWeek)
   ausenciaCtx=n>=2?{imprevLeft:AUSENCIA_IMPREV_MAX}:null;let i=0;if(n>=2){S.saidasAus=[];registraSaidasAus=true}
-  try{while(S.week<semanaAlvo-1){advanceWeek({silencio:true,congelada:i>=AUSENCIA_SEMANAS_CORRE});i++}
+  try{while(S.week<semanaAlvo-1){advanceWeek({silencio:true,congelada:n>=2&&i>=AUSENCIA_SEMANAS_CORRE});i++}
     sincronizando=false;
-    advanceWeek({dia:diaAlvo,congelada:i>=AUSENCIA_SEMANAS_CORRE})}
+    advanceWeek({dia:diaAlvo,congelada:n>=2&&i>=AUSENCIA_SEMANAS_CORRE})}
   finally{sincronizando=false;ausenciaCtx=null;registraSaidasAus=false}
 }
 function alternarTeste(){
@@ -7121,7 +7324,7 @@ function envioLiberado(){return TERMO_RESPONSAVEL_NO_JOGO===true&&!!(S&&S.termo&
 const envioOn=j=>!!(j&&j.envio)&&envioLiberado();
 const TXT_ENVIO_TRAVADO='O envio de dados ainda não está disponível nesta versão: tudo o que você faz fica só neste aparelho.'; // provisório (Copy: texto legal)
 (function(){const f0=window.fetch.bind(window);window.fetch=(u,...a)=>{if((MODO_PROPOSTA||!envioLiberado())&&/supabase\.co/i.test(String(u&&u.url||u))){window.__bloqueios=(window.__bloqueios||0)+1;return Promise.reject(new Error("proposta_local"))}return f0(u,...a)}})();
-const NUVEM={url:'https://scawamgnzqrsesicqmqg.supabase.co',key:'sb_publishable_cM9dUhu-c0WNCqRrgzspcw_ZveIxsB8'};
+const NUVEM={url:'https://scawamgnzqrsesicqmqg.supabase.co',key:'sb_publishable_i8s5Mxie88SWEp4MmpuS1A_Q-AwNQIF'};
 const NUVEM_MIN=5*60*1000;
 const codigoNuvem=c=>/^[A-Z][0-9]{2}[A-Z]?$/.test(c||'');
 function nuvemAtiva(){return !MODO_PROPOSTA&&piloto()&&codigoNuvem(S.codigo)&&!!NUVEM.key&&!/KEY_AQUI/.test(NUVEM.key)}
@@ -7152,14 +7355,14 @@ function dadosResumo(){
 /* v4.5.2 (Mapa de dados, C1): a cópia de progresso leva só a LISTA DO QUE SOBE. Ficam só no aparelho: o PIN dos responsáveis,
    os apelidos do guia, o recado, o perfil do jogador, o nome dos prêmios da família, o código, a nuvem e o ID do jogador.
    Chave nova no estado só sobe depois de entrar nesta lista. */
-const ESTADO_SOBE=['v','avisos','selinhosDevolvidos','aReceber','abertura','acc','adapt','ajuda','areasDone','ateAmanhaD','aval','avalConvite','bank','boasVindas','cadDesde','cadOk','calcDia',
+const ESTADO_SOBE=['v','avisos','selinhosDevolvidos','aReceber','nivelVisto','roupaBrinde','navAbriu','abertura','acc','adapt','ajuda','areasDone','ateAmanhaD','aval','avalConvite','bank','boasVindas','cadDesde','cadOk','calcDia',
  'caminhoVisto','colecao','conc','concRev','concTeste','concV','conserto','day','descanso','dias','diversao','dominada','done','equip','equipe','essencial',
  'estrelas','etapaInicial','ev','evt','extra','faixa','flores','folhas','foraLog','grau','grauDia','guiasLib','guiasV','guide','herdada','history','idadeConf',
  'inicio','licHoje','licoesIni','limite','limiteDef','limiteMan','limiteV','marcos','md','medalhas','mesadaHoje','metaDia','metaDiaOk','missPend','missions',
  'mutirao','nextLot','nivApos','nivNovo','nivPerg','nivelInicial','novas','obs','ouvirAuto','owned','parcelas','passagens','perfil','perfilJogPerg','perfilNome',
  'perguntaDia','persist','pontes','pontosMes','pots','premios','puloTent','pulos','pulou','pv','receberLog','recorde','compSaldo','rega','regaDia','regra','regraEscolhida',
  'regraMudou','regraSemana','relampagoDia','retomar','rev','ritmo','ritmoMeta','roupa','roupasAvisadas','selos','semPersonagens','semanasSemJogar','som',
- 'sonhoMeta','assentiu','treinoSem','soloSem','premiosAviso','telR','tema','tempo','teste','tiko','tutBanco','ultimaTela','viradaPend','visitas','vozLe','week','wish','regraRasc','tut','tutorial','recSemF','turminhaAcomp','decSem','decSemUsadas','regraVaziaVista','autoPagoF','guiasOrigem','guiasComprados','pracaF','mutiraoDestino','mutiraoDestinos','mutiraoCasa'];
+ 'sonhoMeta','boasVoltaDia','metaLic','metaLicOk','assentiu','memDeck','treinoSem','soloSem','premiosAviso','telR','tema','tempo','teste','tiko','tutBanco','ultimaTela','viradaPend','visitas','vozLe','week','wish','regraRasc','tut','tutorial','recSemF','turminhaAcomp','decSem','decSemUsadas','regraVaziaVista','autoPagoF','guiasOrigem','guiasComprados','pracaF','mutiraoDestino','mutiraoDestinos','mutiraoCasa','fj','seq'];
 function estadoCopia(){const c={};ESTADO_SOBE.forEach(k=>{if(S[k]!==undefined)c[k]=JSON.parse(JSON.stringify(S[k]))});
   if(c.decSem){c.decSem=Object.assign({},c.decSem);delete c.decSem.just} // a frase da Decisão da semana fica só no aparelho
   if(Array.isArray(c.premios))c.premios=c.premios.map(p=>{const q=Object.assign({},p);delete q.nome;return q});
@@ -7200,6 +7403,9 @@ function nuvemStatus(){
   if(n.ultimo)return `Enviado para a equipe e cópia de segurança feita em ${new Date(n.ultimo).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.`;
   return 'Enviando…';
 }
+/* v4.7 (R1): a cópia da nuvem passa pela mesma cadeia de migrações e junção profunda. E2 (v5.0): o save() que fecha esta função mescla a carteira
+   dos jogos (S.fj) com a do aparelho (64-memoria.js, fjMescla): uma cópia mais velha nunca reabre tentativa paga nem devolve jogada. */
+function aplicarRecuperacaoNuvem(est,cod,seg){S=carregarEstado(est,fresh()).S;premiosSemNome();S.codigo=cod;S.nuvem={seg,ultimo:Date.now()};S.boasVindas=true;save()}
 function recuperarProgresso(){
   if(MODO_PROPOSTA){toast("Proposta local: sem envio nem cópia no servidor. A recuperação de progresso está desligada.");return}
   const m=modal(`<h2>Recuperar progresso</h2>
@@ -7215,7 +7421,7 @@ function recuperarProgresso(){
     msg.style.color='var(--muted)';msg.textContent='Buscando a cópia…';
     try{
       const est=await rpc('piloto_restaurar',{p_codigo:cod,p_segredo:seg});
-      S=carregarEstado(est,fresh()).S;premiosSemNome(); /* v4.7 (R1): a cópia da nuvem passa pela mesma cadeia de migrações e junção profunda */S.codigo=cod;S.nuvem={seg,ultimo:Date.now()};S.boasVindas=true;save();
+      aplicarRecuperacaoNuvem(est,cod,seg);
       m.remove();toast('Progresso recuperado.');setTimeout(()=>location.reload(),600);
     }catch(e){msg.style.color='var(--coral)';msg.textContent=e.message==='sem_copia'?'Ainda não existe cópia para este código.':e.message==='codigo_em_uso'?'O código de recuperação não confere.':e.message==='codigo_desconhecido'?'Este código não é do teste aberto.':'Sem conexão. Tente de novo com internet.'}
   };
@@ -7235,13 +7441,14 @@ function nextDay(){
    esperam). O limite de 1 imprevisto vale só quando n>=2; a virada de uma semana é a virada de sempre. */
 /* v4.9.1 (Rodrigo 29/11, "Vamos mudar essa lógica"; Head: Aprovado): as cobranças da ausência correm só nas 2 primeiras semanas, não mais em 4.
    O que sai de cada pote durante a ausência fica em S.saidasAus e vira uma linha no resumo da volta (voltaCurtaHtml, 55). */
-const AUSENCIA_SEMANAS_CORRE=2, AUSENCIA_IMPREV_MAX=1;
+/* v5.1 (adesão, Rodrigo 30/11): a ausência congela desde a 1ª semana (0 semanas correm): nada é cobrado nem rende enquanto o jogador está fora. */
+const AUSENCIA_SEMANAS_CORRE=0, AUSENCIA_IMPREV_MAX=1;
 let registraSaidasAus=false;
 function saidaAus(pote,v,motivo){if(!registraSaidasAus||!(v>0))return;(S.saidasAus=S.saidasAus||[]).push({p:pote,v:+v,m:motivo})}
 let ausenciaCtx=null; // {imprevLeft} enquanto sincronizarTempo atravessa uma ausência
 const TXT_VOLTA_COBROU='Enquanto você esteve fora, o tempo do jogo andou e chegaram alguns consertos (veja acima). A Reserva serve para isso. Suas Estrelas, roupas e figurinhas continuam aqui.';
 const TXT_VOLTA_NADA='Enquanto você esteve fora, o tempo do jogo andou e nada foi cobrado. O que você conquistou continua aqui.';
-const TXT_VOLTA_CONGELOU='Você ficou mais de '+AUSENCIA_SEMANAS_CORRE+' semanas fora. Depois de '+AUSENCIA_SEMANAS_CORRE+' semanas, o Banco do jogo para e espera: desde então, nada mais aconteceu com as suas Sementes.';
+const TXT_VOLTA_CONGELOU='Enquanto você esteve fora, o Banco do jogo parou e esperou: nada foi cobrado e nada mudou nas suas Sementes.'; // TEXTO PROVISÓRIO: Curadoria
 /* v4.7 (teste do Rodrigo no celular, 25/11; proposta 5 aprovada): a volta depois de semanas fora mostra no máximo 3 linhas
    (o saldo do período, o que está esperando e 1 novidade). A lista semana a semana fica atrás de "Ver semana a semana".
    A novidade dos selinhos (ou das Sementes por presença) entra aqui e não abre mais em janela separada. Textos provisórios: Curadoria. */
@@ -7502,7 +7709,7 @@ function startLesson(lesson,unit,practice){
   L={lesson,unit,practice,queue:lesson.ex.map((_,i)=>i),total:lesson.ex.length,doneCount:0,firstTry:0,missed:new Set(),hints:nh,state:null};
   document.body.insertAdjacentHTML('beforeend',`<div class="lesson" id="lesson">
     <div class="l-top"><button class="icon-btn" id="l-x" aria-label="Sair da lição">${I.close}</button><div class="progress"><i id="l-p" style="width:0"></i></div>
-    <button class="hint" id="l-hint">${dicaName()} · ${nh}</button></div>
+    <button class="hint" id="l-hint">${lesson.grau?`${dicaName()} · ${nh}`:dicaName()}</button></div>
     <div class="l-body"><div class="l-in" id="l-in"></div></div><div class="l-foot" id="l-f"></div></div>`);
   $('#l-x').onclick=()=>{$('#lesson').remove();L=null;render()};
   $('#l-hint').onclick=useHint;
@@ -7513,13 +7720,16 @@ function nextEx(){
   if(!L.queue.length)return finishLesson();
   const ex=L.lesson.ex[L.queue[0]];L.state={ex,answer:null,checked:false};
   const who=cast(ex.who);
-  $('#l-in').innerHTML=`<div class="kind">${L.missed.has(L.queue[0])?'<span class="corrija">Corrija o erro de antes</span> ':''}${KIND[ex.type]}${faixa().id==='5-7'?' · leia junto com um adulto':''}</div>
+  $('#l-in').innerHTML=`<div class="kind">${L.missed.has(L.queue[0])?'<span class="corrija">Corrija o erro de antes</span> ':''}${KIND[ex.type]}${L.total>=4&&L.doneCount>=L.total-2&&!L.lesson.grau?' <span class="mais-dificil-f">Mais difícil</span>':''}${faixa().id==='5-7'?' · leia junto com um adulto':''}</div>
     <div class="palco">${comPersonagens()?`<div class="quem">${calmo()?av(who,80):sprite(who,280,L.doneCount===0&&!L.missed.size?'oi':(L.doneCount%3===2?'obj':'aponta'))}${PROP_UNIT[L.unit&&L.unit.id]?`<span class="prop" aria-hidden="true">${PROP[PROP_UNIT[L.unit.id]]}</span>`:''}</div>`:''}<div class="bubble"><span class="who">${CHARS[who].name}</span>${glossar(ex.q)}</div></div><div id="ex"></div>`;
   ({choice:rChoice,sort:rSort,match:rMatch,order:rOrder,split:rSplit})[ex.type](ex);
   if(ex.type!=='match')footCheck();
   updHint();
 }
-function updHint(){const h=$('#l-hint');if(h){h.textContent=`${dicaName()} · ${L.hints}`;h.disabled=!L.hints||L.state.checked}}
+// v5.1 (adesão): dicas SEM limite por lição (sem contagem no botão); L.hints segue descendo a cada dica usada (pode ficar negativo) para os registros de domínio/telemetria
+// (os Desafios de Prata e Ouro, lesson.grau, continuam com Dicas contadas: "menos Dicas" é a regra deles)
+const dicasLivresF=()=>!!(L&&L.lesson&&!L.lesson.grau);
+function updHint(){const h=$('#l-hint');if(h){if(dicasLivresF()){h.textContent=dicaName();h.disabled=L.state.checked}else{h.textContent=`${dicaName()} · ${L.hints}`;h.disabled=!L.hints||L.state.checked}}}
 function footCheck(){const f=$('#l-f');f.className='l-foot';f.innerHTML='<div class="f-in">'+(L&&L.lesson&&L.lesson.grau?'':'<button class="sbtn" id="pular" type="button">Pular</button>')+'<button class="btn" id="chk" disabled>Verificar</button></div>';$('#chk').onclick=check;const pb=$('#pular');if(pb)pb.onclick=pular}
 // R12: pular não conta como erro, não volta no fim e não diminui a precisão (que é calculada só sobre o que foi respondido)
 function pular(){if(!L||!L.state||L.state.checked)return;const ex0=L.state.ex;const qi=L.queue.shift();L.pulados=(L.pulados||0)+1;evento('pulo',(L.lesson.id||'')+':'+((ex0&&ex0._cid)||((L.lesson.id||'?')+'#'+qi)));L.total=Math.max(L.doneCount+L.queue.length,1);save();nextEx()}
@@ -7581,7 +7791,7 @@ function rMatch(ex){
   L.state.hint=()=>{const i=ex.pairs.findIndex((p,k)=>!$('#ex').querySelector(`[data-l="${k}"]`).classList.contains('ok'));if(i<0)return false;done(i);return true};
 }
 function useHint(){
-  if(!L||!L.state||L.state.checked||L.hints<=0)return;
+  if(!L||!L.state||L.state.checked||(!dicasLivresF()&&L.hints<=0))return;
   if(L.state.hint&&L.state.hint()){L.hints--;updHint()}
 }
 function check(){
@@ -7665,7 +7875,7 @@ function finishLesson(){
   const est=practice?5:(10+(perfect||persistiu?5:0));
   // v4.6 (item 5): o treino paga +3 só na 1ª vez por lição em cada semana
   const tr=S.treinoSem&&S.treinoSem.w===S.week?S.treinoSem:(S.treinoSem={w:S.week,ids:{}});const treinoPago=practice&&!tr.ids[lesson.id];if(practice)tr.ids[lesson.id]=1;
-  const sem=practice?(treinoPago?3:0):5+Math.round(acc/100*5);
+  const sem=practice?3:5+Math.round(acc/100*5); // v5.1 (adesão): o treino paga +3 sempre que concluído (o teto semanal está no receber(), 54-banco-fase1.js)
   const voltou=S.semanasSemJogar>=2;
   const uObj=UNITS.find(u=>u.lessons.some(l=>l.id===lesson.id));const antes=uObj?unitLessonsDone(uObj):true;
   S.estrelas+=est;if(emRota(lesson.id))markPractice();if(sem>0)receber(sem,practice?'Treino':'Lição');
@@ -7676,7 +7886,7 @@ function finishLesson(){
   evento(practice?'treino':'licao',lesson.id);if(!practice&&(perfect||persistiu))evento('bonus',(perfect?'perfeito':'persistiu')+':'+lesson.id);if(L.pulados)evento('pulos',lesson.id+':'+L.pulados);{const nh0=lesson.hints!==undefined?lesson.hints:(faixa().id==='5-7'?3:2),usadas=nh0-L.hints;if(usadas>0)evento('dicas',lesson.id+':'+usadas)}
   const alcancou=uObj&&!antes&&unitLessonsDone(uObj);if(alcancou)S.estrelas+=10;
   save();$('#lesson').remove();L=null;
-  const g=guideId();
+  const g=guideId(),prox=(()=>{try{return window.__semProximaLicao?null:proximaLicao()}catch(e){return null}})(); // __semProximaLicao: só os testes antigos (que esperam o "Continuar" que volta à casa) // TEXTO PROVISÓRIO: Curadoria ("Próxima lição", "Próxima:")
   document.body.insertAdjacentHTML('beforeend',`<div class="result" id="res"><div class="r-in">${cenaResultado(g,sem)}
     ${alcancou?`<div class="mission" style="text-align:left;width:100%"><div class="eyebrow">Objetivo alcançado ✓ · +10 Estrelas</div><b style="font-family:var(--display);font-size:18px">${OBJETIVOS[uObj.id]}</b><p style="margin:4px 0 0;color:var(--muted);font-size:14px">${S.missions[uObj.id]?'':'Agora a Missão na Vida Real está aberta: ela vale o Selo de Competência.'}</p></div>`:''}
     <h2>${voltou?'Que bom te ver de novo!':practice?'Treino feito!':'Lição concluída!'}</h2>
@@ -7685,10 +7895,11 @@ function finishLesson(){
       <div class="tile-s" style="--tc:var(--teal-fill);--tk:#fff"><small>Precisão</small><b>${acc}%</b></div>
       <div class="tile-s" style="--tc:#2E8B57;--tk:#fff"><small>Sementes</small><b>+${sem}</b></div></div>
     <p style="margin:0;color:var(--muted)">Ao continuar, você divide estas Sementes nos potes. Dias de prática nesta semana: ${Math.min(diasPratica(),S.ritmoMeta)} de ${S.ritmoMeta}.${emRota(lesson.id)?'':' Esta lição é Extra: não conta dia de prática.'}</p>
-    ${faixa().id==='14-17'?'':`<div class="ajuda" style="width:100%;text-align:left"><p style="margin:4px 0;font-size:14px"><b>Para o adulto:</b> como foi a ajuda nesta lição?</p><div class="row" style="flex-wrap:wrap;gap:6px">${AJUDA.map(([k,t])=>`<button class="sbtn" data-aj="${k}" data-l="${lesson.id}">${t}</button>`).join('')}</div></div>`}
-    <button class="btn" id="res-go" style="margin:8px auto 0;min-width:220px">Continuar</button></div></div>`);
-  setTimeout(()=>burst(document.querySelector('#res .sprite'),10),750);$('#res-go').onclick=()=>{$('#res').remove();render()};
-  document.querySelectorAll('#res [data-aj]').forEach(b=>b.onclick=()=>{S.ajuda=S.ajuda||{};S.ajuda[b.dataset.l]=b.dataset.aj;evento('ajuda',b.dataset.l+':'+b.dataset.aj);save();document.querySelectorAll('#res [data-aj]').forEach(x=>x.classList.toggle('pri',x===b))});
+    ${prox?`<p class="prox-licao">Próxima: <b>${prox.l.title}</b></p>`:''}
+    <button class="btn" id="res-go" style="margin:8px auto 0;min-width:220px"${prox?' data-prox="'+prox.l.id+'"':''}>${prox?'Próxima lição':'Continuar'}</button></div></div>`);
+  setTimeout(()=>burst(document.querySelector('#res .sprite'),10),750);
+  // v5.1 (adesão): o botão principal já abre a próxima lição (sem a pergunta de ajuda: ela foi para a Área dos responsáveis, semanal)
+  $('#res-go').onclick=()=>{const b=$('#res-go'),id=b&&b.dataset.prox;$('#res').remove();if(id&&ACT.rota)ACT.rota({l:id});else render()};
   $('#res-go').focus();
 }
 document.addEventListener('keydown',e=>{
@@ -7736,6 +7947,7 @@ window.addEventListener('error',ev=>{try{const hoje=(S.ev||[]).filter(e=>e[2]===
    Agora, ao voltar de uma lição, missão ou desafio, abre a divisão nos potes (já preenchida pela regra da pessoa: um toque confirma).
    A virada da semana continua com a Árvore rendendo, imprevistos, parcelas e a Escada. */
 function pagarSementes(){
+  try{relerDinheiroF()}catch(e){} // E2: a outra aba pode já ter dividido isso
   const total=Math.round(S.aReceber||0);if(total<1)return false;
   const n=(S.receberLog||[]).length;S.aReceber=0;S.receberLog=[];save();evento('sementes',String(total));
   askSplit(total,n>1?`Suas Sementes · ${n} conquistas`:'Suas Sementes de agora',undefined,'conquistas');return true}
@@ -8124,6 +8336,8 @@ const SOM={
   acerto:()=>notas([[660,0,0.18,0.14],[880,0.1,0.22,0.14]]),
   erro:()=>notas([[300,0,0.2,0.1,'triangle'],[220,0.12,0.26,0.1,'triangle']]),
   conquista:()=>notas([[523,0,0.16,0.12],[659,0.11,0.16,0.12],[784,0.22,0.16,0.12],[1047,0.33,0.4,0.14]]),
+  // v5.1 (adesão): acertos seguidos, cada um um pouco mais agudo (n = 3, 4, 5…; sobe um semitom por acerto, até 8)
+  seguidas:n=>{const f=659*Math.pow(2,Math.min(Math.max(n-3,0),8)/12);notas([[f,0,0.14,0.12],[f*1.26,0.09,0.14,0.12],[f*1.5,0.18,0.26,0.13]])},
   moedas:()=>notas([[1319,0,0.08,0.06,'triangle'],[1568,0.07,0.08,0.06,'triangle'],[2093,0.14,0.14,0.06,'triangle']]),
 };
 // o tone() antigo (acerto/erro na lição, compras, prêmios) passa a usar os sons novos e respeita o liga/desliga
@@ -8255,13 +8469,13 @@ function atualizaSeq(){const c=$('#l-seq');if(c&&L){const v=L.seq||0;c.textConte
   const u=unidadeDaLicao(id),casa=u&&FACA_CASA[u.id],p=proximaLicao();
   let html='';
   if(casa&&!practice)html+=`<div class="faca-casa"><div class="eyebrow">Faça hoje em casa</div><p>${casa}</p></div>`;
-  if(p&&p.l.id!==id)html+=`<p class="prox-licao">Na próxima lição: <b>${p.l.title}</b></p>`;
+  if(p&&p.l.id!==id&&!res.querySelector('.prox-licao'))html+=`<p class="prox-licao">Na próxima lição: <b>${p.l.title}</b></p>`;
   if(ateAmanha){
     const feitos=Object.keys(S.dias||{}).map(Number);
     html=`<div class="ate-amanha"><h3>Então você volta amanhã?</h3><p>Hoje já foram ${S.licHoje.n} lições. Aprender um pouco todo dia fixa mais do que muito num dia só.</p>
       <div class="semana-dots" aria-label="Dias de prática nesta semana">${[1,2,3,4,5,6,7].map(d=>`<i class="${feitos.includes(d)?'on':''}${d===S.day?' hoje':''}"></i>`).join('')}</div>
       <small>${Math.min(diasPratica(),S.ritmoMeta)} de ${S.ritmoMeta} dias de prática nesta semana</small></div>`+html;
-    go.textContent='Até amanhã';evento('ate_amanha',String(S.licHoje.n));
+    go.textContent='Até amanhã';delete go.dataset.prox;evento('ate_amanha',String(S.licHoje.n));
   }
   if(html)go.insertAdjacentHTML('beforebegin',html);
   return out}}
@@ -8505,19 +8719,73 @@ aplicarPistas();
 
 /* ---------- 99 · Missões do dia em cartões ---------- */
 const MISSAO_PROG={licao:()=>[Math.min(hoje('licao')+hoje('treino'),1),1]};
+/* v5.0 (30/11), passo 1 do desenho da Liga/Sequência/Missões (Head) com os textos da Curadoria (Textos_Missoes_do_dia_2026-11-30.md):
+   a missão paga só por tarefa de aprender feita; nada de "entrar hoje"; sem horas nem aviso de perda (a que ficar para trás some sem texto);
+   sem o botão "Abrir cofrinho" (o gesto de abrir para receber lembrava caixa de recompensa): a missão feita é creditada sozinha, com o
+   mesmo prêmio de antes (Sementes fixas por tarefa feita; a Pergunta do dia conta no progresso). Menores de 14: medalha do mês sem contagem de dias. */
+const TXT_MD_F={tit8:'Missões do dia',tit57:'Missões de hoje',prazo8:'Novas missões amanhã.',todas8:'Missões de hoje feitas! Novas amanhã.',todas57:'Você fez todas as missões de hoje!',
+  aFazer:'A fazer',feita:'Feita ✔',perguntaFeita8:'Feita ✔ · conta no seu progresso',
+  t:{licao:['Faça 1 lição','Faça uma lição'],revisao:['Faça 1 revisão','Revise o que você aprendeu'],pergunta:['Responda à Pergunta do dia','Responda à pergunta de hoje'],
+     primeira810:'Numa lição, acerte de primeira 4 em cada 5 perguntas',primeira11:'Faça uma lição com 80% de acertos de primeira'}};
+/* v5.1 (adesão, Rodrigo 30/11): 3 MISSÕES POR DIA, VARIADAS: uma fácil, uma média e um desafio, escolhidas de forma FIXA pelo dia absoluto (sem Math.random).
+   Fácil: Faça 1 lição / Responda à Pergunta do dia. Média: Faça 1 revisão (só se houver revisão devida) / Jogue uma partida da Memória.
+   Desafio: Lição com 80% de primeira (8+) / Cumpra o objetivo de uma fase da Memória (5–7: só este). Segue valendo: paga só por tarefa feita, crédito ao abrir a aba
+   (creditarMissaoF), sem horas nem aviso de perda. Na 1ª semana a média vira Loja ou regra dos potes (introdução de antes, v3.11). */
+const memHoje=pref=>(S.ev||[]).filter(e=>e[0]===dayAbs()&&e[2]==='memoria'&&String(e[3]||'').indexOf(pref)===0&&e[3]!=='concluiu:repetido').length;
+Object.assign(MISSOES,{
+  memoria:{t:'Jogue uma partida da Memória',ok:()=>memHoje('concluiu')>=1}, // TEXTO PROVISÓRIO: Curadoria
+  objmem:{t:'Cumpra o objetivo de uma fase da Memória',ok:()=>memHoje('objetivo:')>=1} // TEXTO PROVISÓRIO: Curadoria
+});
+TXT_MD_F.t.memoria=['Jogue uma partida da Memória','Jogue uma partida da Memória']; // TEXTO PROVISÓRIO: Curadoria
+TXT_MD_F.t.objmem=['Cumpra o objetivo de uma fase da Memória','Acerte o objetivo de uma fase da Memória']; // TEXTO PROVISÓRIO: Curadoria
+function missoesEscolhaF(d,kids,temRev,semJog){
+  const facil=['licao','pergunta'][d%2];
+  let media=['revisao','memoria'][d%2];if(media==='revisao'&&!temRev)media='memoria';
+  let desafio=kids?'objmem':['primeira','objmem'][Math.floor(d/2)%2];
+  // v5.1 (adesão): sem jogadas na carteira dos minijogos, nenhuma missão pede a Memória (seria impossível); troca fixa, sem sorteio
+  if(semJog){const usa=x=>x===facil||x===media||x===desafio,livre=l=>l.find(x=>!usa(x))||l[l.length-1];
+    if(media==='memoria')media=temRev?'revisao':livre(['licao','pergunta']);
+    if(desafio==='objmem')desafio=kids?livre(['licao','revisao','pergunta']):'primeira'}
+  return [facil,media,desafio]}
+missoesDoDia=function(){
+  const d=S.md;if(d&&d.dia===dayAbs()&&d.v51)return d;
+  const kids=faixa().id==='5-7',semJog=(()=>{try{return carteiraF().jog<=0}catch(e){return false}})(),ids=missoesEscolhaF(dayAbs(),kids,revisoesDevidas().length>0,semJog);
+  if(S.week===1){ids[1]=dayAbs()%2?'loja':'regra'}
+  ids.forEach((x,i)=>{if(ids.indexOf(x)!==i)ids[i]=['licao','pergunta','revisao'].find(y=>!ids.includes(y))||ids[i]}); // sem repetir missão
+  S.md={dia:dayAbs(),ids,rec:(d&&d.dia===dayAbs()&&d.rec)||{},v51:true,v311:true};save();return S.md};
+window.__missoesEscolhaF=missoesEscolhaF;
+const tituloMissaoF=(id,kids)=>{const T=TXT_MD_F.t;if(id==='primeira')return faixa().id==='8-10'?T.primeira810:T.primeira11;const x=T[id];return x?x[kids?1:0]:(MISSOES[id]||{}).t||id};
+const menor14F=()=>{try{return ['5-7','8-10','11-13'].includes(faixa().id)}catch(e){return true}};
 missoesCard=function(){
-  const d=missoesDoDia(),h=horasFimDia(),k=mesChave(),pts=(S.pontosMes||{})[k]||0,med=(S.medalhas||[]).includes(k),dm=diasFimMes(),kids=faixa().id==='5-7';
-  const prazo=kids?'acabam quando o dia terminar':(h?`renovam em ${h} h`:'renovam quando virar o dia');
-  const cartoes=d.ids.map(id=>{const m=MISSOES[id];if(!m)return '';const feita=m.ok(),rec=!!d.rec[id];const [a,t]=(MISSAO_PROG[id]||(()=>[feita?1:0,1]))();
-    return `<div class="md-cartao ${rec?'rec':feita?'pronta':''}"><div class="md-topo"><b>${m.t}</b><span class="md-premio">${id==='pergunta'?TXT_MISSAO_SEM_SEMENTES:`+${MISSAO_SEMENTES} Sementes`}</span></div>
-      <div class="md-prog"><div class="ev-bar"><i style="width:${Math.min(100,a/t*100)}%"></i></div><small>${Math.min(a,t)} de ${t}</small></div>
-      ${rec?'<span class="md-ok">Recebido ✔</span>':`<button class="sbtn ${feita?'pri':''}" data-act="mdRec" data-id="${id}" ${feita?'':'disabled'}>${feita?(id==='pergunta'?'Marcar como feita':'Abrir cofrinho'):'A fazer'}</button>`}</div>`}).join('');
+  const d=missoesDoDia(),k=mesChave(),pts=(S.pontosMes||{})[k]||0,med=(S.medalhas||[]).includes(k),dm=diasFimMes(),kids=faixa().id==='5-7';
+  const ids=d.ids.filter(id=>MISSOES[id]&&!(kids&&id==='primeira'));
+  const todas=ids.length&&ids.every(id=>d.rec[id]);
+  const cartoes=ids.map(id=>{const feita=MISSOES[id].ok(),rec=!!d.rec[id];const [a,t]=(MISSAO_PROG[id]||(()=>[feita?1:0,1]))();
+    const fim=rec?(id==='pergunta'?(kids?TXT_MD_F.feita:TXT_MD_F.perguntaFeita8):(kids?TXT_MD_F.feita:`${TXT_MD_F.feita} · +${MISSAO_SEMENTES} Sementes`)):TXT_MD_F.aFazer;
+    return `<div class="md-cartao ${rec?'rec':''}"><div class="md-topo"><b>${tituloMissaoF(id,kids)}</b></div>
+      <div class="md-prog"><div class="ev-bar"><i style="width:${Math.min(100,a/t*100)}%"></i></div>${kids?'':`<small>${Math.min(a,t)} de ${t}</small>`}</div>
+      <span class="${rec?'md-ok':'md-afazer'}">${fim}</span></div>`}).join('');
   const coll=(S.medalhas||[]).map(x=>`<span class="md-med" title="Medalha de ${mesNome(x)}">🏅 ${mesNome(x)}</span>`).join('');
-  return `<div class="missoes"><div class="row-sb"><div class="eyebrow">Missões do dia</div><span class="md-prazo">${prazo}</span></div><div class="md-cartoes">${cartoes}</div>
-    <div class="md-mes"><div class="row-sb"><b>Medalha de ${mesNome(k)}</b><span>${med?'Conquistada':`${pts} de ${MEDALHA_PONTOS} pontos · ${dm<=1?'último dia':`faltam ${dm} dias`}`}</span></div>
+  const mesTxt=med?'Conquistada':(menor14F()?`${pts} de ${MEDALHA_PONTOS} pontos`:`${pts} de ${MEDALHA_PONTOS} pontos · ${dm<=1?'último dia':`faltam ${dm} dias`}`);
+  return `<div class="missoes"><div class="row-sb"><div class="eyebrow">${kids?TXT_MD_F.tit57:TXT_MD_F.tit8}</div>${kids?'':`<span class="md-prazo">${TXT_MD_F.prazo8}</span>`}</div>
+    ${todas?`<p class="md-todas">${kids?TXT_MD_F.todas57:TXT_MD_F.todas8}</p>`:''}<div class="md-cartoes">${cartoes}</div>
+    <div class="md-mes"><div class="row-sb"><b>Medalha de ${mesNome(k)}</b><span>${mesTxt}</span></div>
     <div class="ev-bar"><i style="width:${Math.min(100,pts/MEDALHA_PONTOS*100)}%"></i></div>
     <p class="md-nota">Cada missão do dia vale 1 ponto. A medalha de ${mesNome(k)} só pode ser ganha em ${mesNome(k)}.</p>${coll?`<div class="md-coll">${coll}</div>`:''}</div></div>`;
 };
+/* crédito silencioso: o mesmo prêmio de receberMissao (Sementes fixas; Pergunta do dia sem Sementes; ponto da medalha do mês), sem redesenhar
+   a tela nem abrir janela (não atrapalha a fila de janelas depois da lição). A medalha do mês vira aviso curto em vez de janela. */
+function creditarMissaoF(id){const d=missoesDoDia();if(d.rec[id]||!d.ids.includes(id)||!MISSOES[id]||!MISSOES[id].ok())return;
+  d.rec[id]=true;const paga=id!=='pergunta';if(paga)receber(MISSAO_SEMENTES,'Missão do dia');const k=mesChave(),pm=S.pontosMes||(S.pontosMes={});pm[k]=(pm[k]||0)+1;
+  evento('missao_dia',id);const med=S.medalhas||(S.medalhas=[]);let msg=paga?'Missão feita: +'+MISSAO_SEMENTES+' Sementes.':'Missão feita.';
+  if(pm[k]>=MEDALHA_PONTOS&&!med.includes(k)){med.push(k);S.estrelas+=20;evento('medalha_mes',k);msg='Medalha de '+mesNome(k)+'! +20 Estrelas.'}
+  save();try{if(!document.querySelector('.modal')&&!document.getElementById('lesson')&&!document.getElementById('res'))toast(msg)}catch(e){}
+  try{const c=document.querySelector('.missoes');if(c&&TAB==='missoes')c.outerHTML=missoesCard()}catch(e){}}
+/* crédito da missão feita sem gesto de "abrir": ao abrir a aba Missões, as já cumpridas são creditadas, uma vez cada (mesmo momento em que antes se tocava em "Abrir cofrinho") */
+{const _r=render;let _mdPend=0;render=function(){const out=_r.apply(this,arguments);
+  if(!_mdPend&&S&&S.faixa&&TAB==='missoes')_mdPend=setTimeout(()=>{_mdPend=0;try{const d=missoesDoDia(),kids=faixa().id==='5-7';
+    d.ids.filter(id=>MISSOES[id]&&!d.rec[id]&&!(kids&&id==='primeira')&&MISSOES[id].ok()).forEach(id=>creditarMissaoF(id))}catch(e){}},60);
+  return out}}
 
 /* ---------- 70 e 94 · Coleção da Turminha ---------- */
 const grausPrata=()=>UV().filter(u=>grauDe(u)>=2).length;
@@ -15326,17 +15594,45 @@ function irPara1aLicao(){TAB='trilha';const nx=nextLesson();const x=nx&&licaoDaR
   if(x&&!LESSONS.some(n=>S.done[n.id])){primeiraLicaoCC=true;try{rolarTrilha=true}catch(e){}evento('cadastro','trilha')}
   render()}
 // "Nesta lição" vira cabeçalho na 1ª pergunta, só na 1ª lição (da 2ª em diante, o cartão continua)
-{const _cl=cartaoLicao;cartaoLicao=function(){if(!primeiraLicaoCC)return _cl.apply(this,arguments);primeiraLicaoCC=false;
+/* v5.1 (adesão): a 1ª lição da vida é garantida: vai direto à 1ª pergunta (sem o cartão "Nesta lição") e tem só 3 perguntas, as mais fáceis do conjunto
+   (escolha simples antes de arrastar/ordenar/dividir; enunciado curto primeiro). Dá para ganhar na primeira tentativa; o resultado comemora com o confete. */
+const ehPrimeiraDaVidaF=()=>!!(!window.__semPrimeiraGarantida&&L&&L.lesson&&!L.practice&&!L.lesson.grau&&L.lesson.id&&!L.lesson._ponte&&!L.lesson._pulo&&!L.lesson._revConc&&!LESSONS.some(n=>S.done[n.id])&&!(S.ev||[]).some(e=>e[2]==='licao'));
+const PRIM_PERGUNTAS_F=3,PESO_TIPO_F={choice:0,match:1,sort:2,order:3,split:4};
+function aparar1aLicaoF(){if(!ehPrimeiraDaVidaF()||L.total<=PRIM_PERGUNTAS_F)return false;
+  const ex=L.lesson.ex,esc=ex.map((e,i)=>({i,k:(PESO_TIPO_F[e.type]!=null?PESO_TIPO_F[e.type]:5)*1000+String(e.q||'').length+(Array.isArray(e.opts)?e.opts.length*10:0)}));
+  const ficam=esc.sort((a,b)=>a.k-b.k||a.i-b.i).slice(0,PRIM_PERGUNTAS_F).map(x=>x.i).sort((a,b)=>a-b);
+  L.lesson=Object.assign({},L.lesson,{ex:ficam.map(i=>ex[i])});L.total=PRIM_PERGUNTAS_F;L.queue=L.lesson.ex.map((_,i)=>i);L.primeira=true;return true}
+{const _cl=cartaoLicao;cartaoLicao=function(){const prim=ehPrimeiraDaVidaF();if(prim)aparar1aLicaoF();if(!primeiraLicaoCC&&!prim)return _cl.apply(this,arguments);primeiraLicaoCC=false;
   if(!L)return;const l=L.lesson,n=L.total,min=Math.max(2,Math.round(n*0.7)),c=TXT_CC.licao(l.title,n,min);nextEx();
   try{const k=document.querySelector('#l-in .kind');const cab=`<div class="cab-licao-f"><b>${c.a}</b><span>${c.b}</span></div>`;
     if(k)k.insertAdjacentHTML('beforebegin',cab);else document.getElementById('l-in').insertAdjacentHTML('afterbegin',cab)}catch(e){}
   evento('cartao_licao','cabecalho:'+(l.id||''))}}
 
 /* ---------- depois da 1ª lição: convite ao adulto (PIN) e pedido de lembrete com a caixa marcada ---------- */
-{const _fl=finishLesson;finishLesson=function(){const era1=!!(L&&!L.practice&&!L.lesson.grau&&!LESSONS.some(n=>S.done[n.id]));const out=_fl.apply(this,arguments);
-  try{if(era1&&S.cadCurto&&LESSONS.some(n=>S.done[n.id])){const r=document.querySelector('#res .r-in');
-    if(r&&!S.pin)r.insertAdjacentHTML('beforeend',`<p class="convite-pin-f">${TXT_CC.pinConvite}</p>`);
-    const go=document.getElementById('res-go');if(go&&S.lembreteDepois1){go.addEventListener('click',()=>{S.lembreteDepois1=false;save();setTimeout(lembreteDepois1,400)},{once:true})}}}catch(e){console.error('52-fim1',e)}
+// v5.1 (adesão): o convite do PIN deixa de sair na 1ª lição (ali vem a divisão nos potes): sai no resultado de uma lição de um dia seguinte, uma vez por dia
+{const _fl=finishLesson;finishLesson=function(){const quer=!!(L&&!L.practice&&!L.lesson.grau&&S.cadCurto&&!S.pin&&LESSONS.some(n=>S.done[n.id]));const out=_fl.apply(this,arguments);
+  try{if(quer&&LESSONS.some(n=>S.done[n.id])&&janelaOpcional('pin')){const r=document.querySelector('#res .r-in');
+    if(r)r.insertAdjacentHTML('beforeend',`<p class="convite-pin-f">${TXT_CC.pinConvite}</p>`)}}catch(e){console.error('52-fim1',e)}
+  return out}}
+// o pedido de lembrete (caixa marcada) vem na abertura seguinte à divisão nos potes, antes de qualquer outra janela opcional
+{const _r=render;render=function(){const out=_r.apply(this,arguments);
+  try{if(S.faixa&&S.lembreteDepois1&&S.tutBanco===true&&TAB==='trilha'&&LESSONS.some(n=>S.done[n.id]))setTimeout(()=>{try{
+    if(!S.lembreteDepois1||document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res')||window.__semAvisoFase0)return;
+    if(!janelaOpcional('lembrete'))return;S.lembreteDepois1=false;save();lembreteDepois1()}catch(e){}},900)}catch(e){}
+  return out}}
+/* v5.1 (adesão): comemoração maior no resultado da 1ª lição (confete) e UM presente da Turminha: uma roupa grátis do Meu armário (arte pronta, do guia do jogador),
+   já vestida, uma vez na vida, sem custo e sem nada para comprar. Textos TEXTO PROVISÓRIO: Curadoria. */
+const TXT_PRIM_F={tit:'Primeira lição feita!',txt:'Você deu o primeiro passo.',brinde:n=>`Presente da Turminha: roupa nova para ${n}!`,brindeA:n=>`Presente da Turminha: acessório novo para ${n}!`,ver:'Ver no armário'};
+function roupaBrindeF(){try{if(S.roupaBrinde||typeof armarioAtivo!=='function'||!armarioAtivo())return null;
+  const g=guideId(),prontas=ROUPAS.filter(roupaPronta),r=prontas.find(x=>x.quem===g&&x.roupa==='esporte')||prontas.find(x=>x.quem===g)||null;if(!r)return null;
+  S.owned=S.owned||{};S.owned[r.id]=true;S.roupa=S.roupa||{};S.roupa[r.quem]=r.id;S.roupaBrinde=true;evento('roupa_brinde',r.id);save();return r}catch(e){return null}}
+{const _fl=finishLesson;finishLesson=function(){const prim=!!(L&&L.primeira&&!(L.pulados&&!L.doneCount));const out=_fl.apply(this,arguments);
+  try{const res=document.getElementById('res');if(prim&&res){const r=res.querySelector('.r-in'),go=document.getElementById('res-go'),h=r&&r.querySelector('h2');
+    if(h)h.textContent=TXT_PRIM_F.tit;
+    const q=roupaBrindeF();
+    if(r&&go){go.insertAdjacentHTML('beforebegin',q?`<div class="brinde-roupa-f"><img class="arm-img" src="${q.arte.oi}" alt="" onerror="this.remove()"><div><p>${ehAcess(q.quem)?TXT_PRIM_F.brindeA(nomeGuia()):TXT_PRIM_F.brinde(nomeGuia())}</p><button type="button" class="sbtn" id="ver-arm-f">${TXT_PRIM_F.ver}</button></div></div>`:'');
+      const b=document.getElementById('ver-arm-f');if(b&&q)b.onclick=()=>{document.querySelectorAll('#res').forEach(x=>x.remove());armarioQuem=q.quem;TAB='armario';render();window.scrollTo(0,0)}}
+    if(animOn()&&typeof burst==='function'){[300,900,1500].forEach(t=>setTimeout(()=>{try{burst(document.querySelector('#res .sprite')||document.querySelector('#res .r-in'),30)}catch(e){}},t))}}}catch(e){console.error('52-prim',e)}
   return out}}
 function lembreteDepois1(){if(typeof pushApi!=='function'||!pushApi())return; // sem notificação neste navegador: nada a pedir
   if(document.querySelector('.modal')||document.getElementById('lesson'))return setTimeout(lembreteDepois1,800);
@@ -15389,7 +15685,7 @@ ACT.caminho=()=>{caminhoJanela(false)};
 // 1ª vez: depois da 1ª lição, quando não houver outra janela
 {const _r=render;render=function(){const out=_r.apply(this,arguments);
   try{if(caminhoPendente()&&TAB==='trilha')setTimeout(()=>{try{
-      if(S.caminhoVisto||document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res')||window.__semAvisoFase0)return;caminhoJanela(true)}catch(e){}},1600)}catch(e){}
+      if(S.caminhoVisto||document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res')||window.__semAvisoFase0)return;if(!janelaOpcional('caminho'))return;caminhoJanela(true)}catch(e){}},1600)}catch(e){}
   return out}}
 // Desafio de entrada: fora do topo da trilha (só o cartão de entrada; o de saída fica)
 {const _ac=avalCard;avalCard=function(){if(!S.faixa)return '';if(!avalFeito('entrada')&&entradaNoPrazo())return '';return _ac.apply(this,arguments)}}
@@ -16117,7 +16413,7 @@ const TXT_DESFAZER='Desfazer', TXT_DESFEITO='Voltou para "a dividir". Divida no 
 function snapDivF(){return JSON.stringify({pots:S.pots,arv:S.bank.arvore,dep:S.bank.depositado,mut:S.mutirao,est:S.estrelas,rec:S.recSemF||null,tur:S.turminhaAcomp||null,ult:S.ultimaDivF||null})}
 function restauraDivF(s){const o=JSON.parse(s);S.pots=o.pots;S.bank.arvore=o.arv;S.bank.depositado=o.dep;S.mutirao=o.mut;S.estrelas=o.est;S.recSemF=o.rec;S.turminhaAcomp=o.tur;if(o.ult)S.ultimaDivF=o.ult;else delete S.ultimaDivF}
 // aplica pela regra o que está esperando e guarda como voltar (snapshot) para o "Desfazer" e o "Mudar"
-function aplicarRegraPendF(){const total=Math.round(S.aReceber||0);if(total<1)return null;
+function aplicarRegraPendF(){try{relerDinheiroF()}catch(e){}const total=Math.round(S.aReceber||0);if(total<1)return null;
   const snap=snapDivF(),log=(S.receberLog||[]).slice();S.aReceber=0;S.receberLog=[];const v=divisaoPelaRegra(total);aplicarDivisao(v);
   const txt=TXT_LINHA_DIV(total,v)+' '+TXT_LINHA_REGRA;S.ultimaDivF={w:S.week,txt,t:Date.now()};save();evento('sementes',String(total));evento('divisao','regra:conquistas');
   window.__divRes={snap,total,log,txt};return window.__divRes}
@@ -16132,6 +16428,7 @@ function pagarSementes(){
 function dividirAgora(onde){
   if(window.__divRes&&!(S.aReceber>=1))desfazerDivF(); // "Mudar" logo depois de entrar pela regra: devolve e abre a janela
   delete S.aguardaDividirF;
+  try{relerDinheiroF()}catch(e){}
   const total=Math.round(S.aReceber||0);if(total<1)return false;
   const n=(S.receberLog||[]).length;S.aReceber=0;S.receberLog=[];save();evento('sementes',String(total));
   askSplit(total,n>1?`Suas Sementes · ${n} conquistas`:'Suas Sementes de agora',()=>{window.__divRes=null;const l=document.querySelector('.linha-div-f');if(l)l.innerHTML=`<span>${TXT_DIVIDIDO_SEU_JEITO}</span>`},'conquistas');return true}
@@ -16316,6 +16613,8 @@ function voltaCurtaHtml(ctx){const fora=ctx.fora||[];
   const soma=re=>fora.reduce((a,x)=>{const m=x.match(re);return a+(m?numPt(m[1]):0)},0);
   const rendeu=Math.round(soma(/Colheita da Árvore: ([\d.,]+) Sementes de juros/)+soma(/Cofrinho da Reserva rendeu ([\d.,]+)/));
   const L=[];
+  // v5.1 (adesão): volta depois de 7+ dias fora paga +5 Sementes de boas-vindas, no máximo 1 vez a cada 14 dias (dia absoluto do jogo)
+  try{const dv=S.voltaDias||0;delete S.voltaDias;if(dv>=7&&!(S.boasVoltaDia&&dayAbs()-S.boasVoltaDia<14)){S.boasVoltaDia=dayAbs();receber(5,'Boas-vindas de volta');L.push(TXT_VOLTA_BOAS);evento('volta','boas_vindas')}}catch(e){}
   L.push(sem>1?TXT_VOLTA_SEMANAS(sem,!!ctx.congelada):TXT_VOLTA_ANDOU);
   const said=S.saidasAus||[],extra=[]; // v4.9.1: [texto, ao mostrar]
   try{const t=TXT_VOLTA_SAIU(said);if(t)extra.push([t])}catch(e){}
@@ -16324,11 +16623,12 @@ function voltaCurtaHtml(ctx){const fora=ctx.fora||[];
     if(A.sementes)extra.push([TXT_VOLTA_SEMENTES,()=>{delete S.avisos.sementes;S.avisos.sementesVisto=1;evento('aviso_fase0','sementes:volta')}])}catch(e){}
   try{const r=TXT_VOLTA_REGA(said);if(r)extra.push([r])}catch(e){}
   if(rendeu>=1)extra.push([TXT_VOLTA_RENDEU(rendeu)]);
-  extra.slice(0,2).forEach(([t,f])=>{L.push(t);try{f&&f()}catch(e){}});delete S.saidasAus; // os avisos da Fase 0 entram no resumo (antes viravam mais uma janela); o rendimento fica em "semana a semana" se não couber
+  extra.slice(0,L.length>1?1:2).forEach(([t,f])=>{L.push(t);try{f&&f()}catch(e){}});delete S.saidasAus; // os avisos da Fase 0 entram no resumo (antes viravam mais uma janela); o rendimento fica em "semana a semana" se não couber
   save();
   return `<ul class="volta-resumo-f">${L.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul>
     <details class="volta-detalhe-f"><summary style="min-height:44px;cursor:pointer;font-weight:700">Ver semana a semana</summary><ul style="font-size:13px">${fora.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
-const TXT_VOLTA_SEMANAS=(n,parou)=>parou?`Você ficou mais de ${AUSENCIA_SEMANAS_CORRE} semanas fora. O Banco do jogo parou e esperou por você.`:`Você ficou ${n} semanas fora.`;
+const TXT_VOLTA_SEMANAS=(n,parou)=>parou?`Você ficou ${n} semanas fora. O Banco do jogo parou e esperou por você.`:`Você ficou ${n} semanas fora.`;
+const TXT_VOLTA_BOAS='Que bom ter você de volta! +5 Sementes de boas-vindas.'; // TEXTO PROVISÓRIO: Curadoria
 const TXT_VOLTA_ANDOU='O tempo do jogo andou um pouco.';
 const TXT_VOLTA_RENDEU=n=>`O Sonho e a Reserva ${S.faixa==='5-7'?'cresceram':'renderam'} ${n} Semente${n===1?'':'s'}.`;
 const TXT_VOLTA_SELINHOS=n=>`Os selinhos saíram da Loja: ${n} Sementes voltaram para o Agora.`;
@@ -16673,7 +16973,7 @@ window.__jogoPronto=true;try{(window.__cartaFila||[]).splice(0).forEach(c=>carta
    (60-fechamento-casa.js). Entra por último na montagem do render: embrulha o render dos módulos anteriores e reorganiza a tela depois que eles desenham.
    O que vale (decisões do Rodrigo e do Head, 25/11): depois do cadastro o jogador cai na trilha com o balão COMEÇAR no 1º nó; um toque no nó atual
    começa a lição (não há barra "Continuar trilha"); "Seu caminho" e "Mostre o que você já sabe" ficam no Mais; barra Trilha · Banco · Praça · Loja · Mais.
-   Diferenças do protótipo (anotadas no pacote): os 8 jogos ficam "em breve" até a Fase 2 (não há Jogadas nem bilhete); o tema padrão escuro dos 14+ vale
+   Diferenças do protótipo (anotadas no pacote): os 8 jogos ficavam "em breve" até a Fase 2; na v5.0 a Memória abre e o bilhete de jogadas aparece (64-memoria.js); o tema padrão escuro dos 14+ vale
    só para quem ainda não escolheu e ainda não terminou o cadastro (quem já joga mantém o tema); a lição em andamento mostra "CONTINUAR" no balão do nó. */
 const FECH={chaveTema:'mdc-trilha-v3-tema'};
 const idadeDaFaixa=()=>{try{const f=faixa().id;if(f==='14-17'&&(S.perfil==='adulto'||S.perfil==='resp'))return 'adulto';return {'5-7':'57','8-10':'810','11-13':'1113','14-17':'1417'}[f]||'810'}catch(e){return '810'}};
@@ -16700,7 +17000,11 @@ const JOGOS_F={
  oficina:{nome:'Oficina',obj:'Produza, calcule o custo e decida o preço de venda.'}
 };
 // mesmos 4 + 4 em todas as faixas (esquerda | direita)
-const LADOS_F=[['memoria','blocos','potes','jardim'],['mercado','caca','cofre','oficina']];
+/* v5.1 (adesão, Rodrigo 30/11): a casa mostra só os jogos jogáveis (hoje, a Memória), à esquerda; no lugar dos outros 7 "em breve", um só cartão discreto
+   "Novo jogo em breve" à direita, com o ícone do próximo (Potes). Quando outro jogo abrir, entra em JOGAVEIS_F e o cartão passa ao seguinte da fila. */
+const JOGAVEIS_F=['memoria'],FILA_BREVE_F=['potes','blocos','jardim','mercado','caca','cofre','oficina'];
+const proximoJogoF=()=>FILA_BREVE_F.find(id=>!JOGAVEIS_F.includes(id));
+const LADOS_F=[JOGAVEIS_F,['@breve']];
 const ladosDaFaixa=()=>LADOS_F;
 
 /* ==========================================================================================================
@@ -16763,14 +17067,24 @@ window.ICONE_JOGOS_F=ICONE_JOGOS_F;
 const CAD_F='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="var(--jogo-placa)" stroke="var(--j-contorno)" stroke-width="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="var(--j-contorno)" stroke-width="2.2"/></svg>';
 // M2b (Head): o estado vira SELO no ícone. Relógio = em breve; bilhete riscado = sem jogadas; ponto = pode jogar.
 // v1.1: sem cadeado por progresso (o desenho do cadeado fica guardado, sem uso). O estado escrito fica no nome acessível e na ficha.
-const SELO_F={bloq:SELO_UI('cadeado'),relogio:SELO_UI('relogio'),breve:SELO_UI('relogio')};
-// Fase 1: os 8 jogos aparecem nos dois lados, sem cadeado, e todos "em breve" (a Memória e as Jogadas chegam na Fase 2)
+// v5.0 (Fase 2): bilhete riscado = sem jogadas (traço próprio, o mesmo bilhete de ICO_UI com um risco)
+if(!ICO_UI.bilheteSem)ICO_UI.bilheteSem=ICO_UI.bilhete.split('</svg>').join('<path d="M6 18L18 6"/></svg>');
+const SELO_F={bloq:SELO_UI('cadeado'),relogio:SELO_UI('relogio'),breve:SELO_UI('relogio'),sem:SELO_UI('bilheteSem')};
+// Fase 1: os 8 jogos aparecem nos dois lados, sem cadeado; na v5.0 só a Memória abre, os outros 7 seguem "em breve"
 const TXT_JOGO_BREVE='Este jogo ainda não abriu. Quando abrir, você joga com o que aprende na trilha. Por enquanto, siga a trilha: cada lição vale.'; // TXT provisório (Curadoria)
-const estadoJogo=id=>'breve';
-const ESTADO_TXT={breve:()=>'em breve'};
-function tileJogo(id){const j=JOGOS_F[id],e=estadoJogo(id),nome=j.curto||j.nome;
-  return `<button type="button" class="jogo-f e-${e}" data-act="jogoF" data-j="${id}" aria-label="${j.nome}: ${ESTADO_TXT[e](j)}">
-    <span class="jogo-ic">${iconeJogoF(id)}${SELO_F[e]?`<span class="jogo-selo">${SELO_F[e]}</span>`:''}</span>
+// v5.0 (Fase 2): a Memória abre (pode jogar / sem jogadas / partida para terminar); os outros 7 seguem "em breve".
+// O saldo e a partida em andamento vêm da carteira de jogadas (64-memoria.js, S.fj); sem ela, 0 jogadas.
+const jogadasF=()=>{try{if(typeof JOG==='object'&&JOG)return JOG.saldo()}catch(e){}return 0};
+function estadoJogo(id){if(id!=='memoria')return 'breve';
+  try{if(typeof JOG==='object'&&JOG&&JOG.emAndamento())return 'retomar'}catch(e){}return jogadasF()>0?'jogar':'sem'}
+const ESTADO_TXT={breve:()=>'em breve',jogar:()=>'pode jogar',sem:()=>'sem jogadas agora',retomar:()=>'partida para terminar'};
+const TXT_JOGO_NOVO_BREVE='Novo jogo em breve'; // TEXTO PROVISÓRIO: Curadoria
+function tileBreve(){const id=proximoJogoF();if(!id)return '';
+  return `<button type="button" class="jogo-f jogo-breve-f e-breve" data-act="jogoF" data-j="${id}" aria-label="${TXT_JOGO_NOVO_BREVE}"><span class="jogo-ic">${iconeJogoF(id)}</span><span class="jogo-nome">${TXT_JOGO_NOVO_BREVE}</span></button>`}
+// v5.1 (adesão): com jogada disponível (e o jogo jogável), o ícone ganha um selo rosa com o número de jogadas, com pulso suave (sem pulso em calmo e sem-anim); sem jogada, sem selo
+function tileJogo(id){if(id==='@breve')return tileBreve();const j=JOGOS_F[id],e=estadoJogo(id),nome=j.curto||j.nome,nj=e==='jogar'&&JOGAVEIS_F.includes(id)?jogadasF():0;
+  return `<button type="button" class="jogo-f e-${e}" data-act="jogoF" data-j="${id}" aria-label="${nj>0?`${j.nome}, ${nj} ${nj===1?'jogada':'jogadas'}`:`${j.nome}: ${ESTADO_TXT[e](j)}`}">
+    <span class="jogo-ic">${iconeJogoF(id)}${SELO_F[e]?`<span class="jogo-selo">${SELO_F[e]}</span>`:''}${nj>0?`<span class="jogo-selo-n" aria-hidden="true">${nj}</span>`:(e==='retomar'?'<span class="jogo-ponto" aria-hidden="true"></span>':'')}</span>
     <span class="jogo-nome">${nome}</span></button>`}
 ACT.jogoF=d=>{const j=JOGOS_F[d.j];if(!j)return;
   const m=modal(`${cabecaJogoF(d.j)}<p>${j.obj}</p><p class="jogo-modal-estado"><b>Em breve</b></p><p>${TXT_JOGO_BREVE}</p><div class="btns"><button class="btn" data-fechar>Entendi</button></div>`);
@@ -16832,12 +17146,27 @@ const FALA_CASA=()=>calmo()?'Próximo passo':'Sua vez!';
   if(!ICO_UI.setaBaixo)ICO_UI.setaBaixo=t('<path d="M12 5v14M6 13l6 6 6-6"/>')})();
 const ICO_ESTRELA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="var(--acao)" stroke="var(--acao-borda)" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const ICO_SEMENTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-2.5-6-6.5-4.5-11 1-3 3-5 4.5-7 1.5 2 3.5 4 4.5 7 1.5 4.5 0 8.5-4.5 11z" fill="var(--pote-sonho)" stroke="var(--m-verde-d)" stroke-width="1.4"/><path d="M12 19V8" stroke="var(--j-claro)" stroke-width="1.6" stroke-linecap="round"/></svg>';
+/* v5.1 (adesão): o NÍVEL (1 a cada 50 Estrelas, o mesmo do social, nivelEstrelas) fica visível: barra pequena ao lado das Estrelas e, ao subir,
+   uma celebração curta em tela cheia (~2 s, sem modal, não captura toque; calmo e sem-anim: sem movimento). Textos TEXTO PROVISÓRIO: Curadoria. */
+const NIVEL_PASSO_F=()=>(typeof SOCIAL_LIM!=='undefined'&&SOCIAL_LIM.estrelasPorNivel)||50;
+const TXT_NIVEL_F={n:n=>`Nível ${n}`,sobe:n=>`Você chegou ao nível ${n}!`,falta:(f,n)=>`Mais ${f} Estrelas e você chega ao nível ${n}`}; // Curadoria 01/12
+function nivelTxtF(){const p=NIVEL_PASSO_F(),e=Math.max(0,+S.estrelas||0),n=1+Math.floor(e/p),dentro=e%p;
+  return {n,pct:Math.round(dentro/p*100),aria:TXT_NIVEL_F.n(n)+'. '+TXT_NIVEL_F.falta(p-dentro,n+1)}}
+function nivelBarraF(){const x=nivelTxtF();return `<span class="nivel-f"><span class="nv-t"><span class="nv-p">Nível </span>${x.n}</span><span class="nv-b" aria-hidden="true"><i style="width:${x.pct}%"></i></span></span>`}
+function nivelSobeF(){try{const n=nivelTxtF().n;if(S.nivelVisto==null){S.nivelVisto=n;save();return false}
+  if(n<=S.nivelVisto)return false;
+  if(document.getElementById('lesson')||document.getElementById('res')||document.querySelector('.modal')||document.querySelector('.nivel-anim-f')||TAB!=='trilha')return false; // fica pendente até a casa
+  S.nivelVisto=n;save();evento('nivel',String(n));
+  const quieto=calmo()||!animOn()||document.body.classList.contains('sem-anim'),o=document.createElement('div');o.className='nivel-anim-f'+(quieto?' quieto':'');o.setAttribute('role','status');o.setAttribute('aria-label',TXT_NIVEL_F.sobe(n));
+  o.innerHTML=`<div class="nivel-caixa">${ICO_ESTRELA}<small>${TXT_NIVEL_F.n(n)}</small><b>${TXT_NIVEL_F.sobe(n)}</b></div>`;
+  document.body.appendChild(o);try{SOM.conquista()}catch(e){}setTimeout(()=>o.remove(),2000);return true}catch(e){return false}}
+window.nivelSobeF=nivelSobeF;
 function topoF(hud){
   const som=hud.querySelector('.som-topo'),tema=hud.querySelector('.tema-topo'),ev=hud.querySelector('.ev-icone'),brand=hud.querySelector('.brand');
   if(brand){const v=brand.querySelector('.ver');if(v)v.remove()}
   const novo=document.createElement('div');novo.className='hud-in topo-f';
   novo.innerHTML=`<span class="topo-esq"></span>
-    <span class="topo-contas"><span class="conta estrelas" role="img" aria-label="${S.estrelas} Estrelas" title="Estrelas">${ICO_ESTRELA}<b class="num">${S.estrelas}</b><span class="conta-rot">Estrelas</span></span>
+    <span class="topo-contas"><span class="conta estrelas" role="img" aria-label="${S.estrelas} Estrelas. ${nivelTxtF().aria}" title="Estrelas">${ICO_ESTRELA}<b class="num">${S.estrelas}</b><span class="conta-rot">Estrelas</span>${nivelBarraF()}</span>
     <button type="button" class="conta sementes" data-act="tab" data-tab="banco" aria-label="${f0(S.pots.agora)} Sementes para usar, no pote Agora. Abrir o Banco">${ICO_SEMENTE}<b class="num">${f0(S.pots.agora)}</b><span class="conta-rot">para usar</span></button></span>
     <span class="topo-dir"></span>`;
   if(brand)novo.querySelector('.topo-esq').appendChild(brand);
@@ -16853,9 +17182,20 @@ const NAV_F=[['trilha','Trilha','<path d="M5 20c5 0 4-6 9-6s3-8 6-9" fill="none"
  ['mais','Mais','<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
 // v1.2: os ícones vêm de ICO_UI (60a), o mesmo traço de toda a interface
 NAV_F.forEach(x=>{if(ICO_UI[x[0]])x[2]=ICO_UI[x[0]]});
+/* v5.1 (adesão): casa progressiva. Com menos de 3 lições feitas a barra de baixo mostra só Trilha e Mais; Banco, Praça e Loja abrem ao completar a 3ª lição,
+   com um aviso curto (um só). Quem já passou de 3 lições não vê diferença. S.navAbriu: null = ainda não olhado; false = barra reduzida; true = completa. */
+/* 01/12 (Rodrigo): a barra fica sempre inteira; Banco, Praça e Loja aparecem travados (cadeado) até a 1ª lição. O toque num travado avisa o que fazer. */
+const NAV_LICOES_F=1,TXT_NAV_TRAVA_F={banco:'Faça a primeira lição para abrir o Banco.',praca:'Faça a primeira lição para abrir a Praça.',loja:'Faça a primeira lição para abrir a Loja.'},NAV_TRAVA_TABS_F={banco:'banco',cofre:'banco',praca:'praca',mutirao:'praca',loja:'loja'},TXT_NAV_ABRIU_F='Novo: o Banco, a Praça e a Loja abriram!'; // Curadoria 01/12 (cita todas as abas que abrem)
+const licoesFeitasNavF=()=>{try{return LESSONS.filter(n=>S.done[n.id]).length}catch(e){return 99}};
+const navCompletaF=()=>!S.faixa||S.navAbriu===true||licoesFeitasNavF()>=NAV_LICOES_F;
+function navAbriuF(){try{if(!S.faixa)return;const n=licoesFeitasNavF();
+  if(S.navAbriu==null){S.navAbriu=n>=NAV_LICOES_F;save();return}
+  if(S.navAbriu===false&&n>=NAV_LICOES_F&&!document.getElementById('lesson')&&!document.getElementById('res')){S.navAbriu=true;save();evento('nav','abriu');toast(TXT_NAV_ABRIU_F)}}catch(e){}}
+window.navAbriuF=navAbriuF;
+{const _t=ACT.tab;ACT.tab=function(d){const k=d&&NAV_TRAVA_TABS_F[d.tab];if(k&&S.faixa&&!navCompletaF()){toast(TXT_NAV_TRAVA_F[k]);return}return _t.apply(this,arguments)}}
 navBaixo=function(){
   const ativa=t=>TAB===t||(t==='mais'&&['eventos','mais','pais'].includes(TAB))||(t==='banco'&&TAB==='cofre')||(t==='praca'&&['praca','mutirao'].includes(TAB))||(t==='trilha'&&TAB==='missoes');
-  return `<nav class="nav-baixo nav-f" aria-label="Seções">${NAV_F.map(([k,n,ic])=>`<button class="nb ${ativa(k)?'on':''}" data-act="tab" data-tab="${k}" ${ativa(k)?'aria-current="page"':''}>${ic}${n}</button>`).join('')}</nav>`;
+  return `<nav class="nav-baixo nav-f" aria-label="Seções">${NAV_F.map(([k,n,ic])=>{const tr=!navCompletaF()&&!!NAV_TRAVA_TABS_F[k];return `<button class="nb ${ativa(k)?'on':''}${tr?' trava-f':''}" data-act="tab" data-tab="${k}" ${ativa(k)?'aria-current="page"':''}${tr?` aria-disabled="true" aria-label="${n}, abre depois da primeira lição"`:''}>${ic}${tr?'<span class="nb-cad-f" aria-hidden="true"></span>':''}${n}</button>`}).join('')}</nav>`;
 };
 // Mais: Missões entram na lista (além do botão no alto da trilha)
 {const _vm=viewMais;viewMais=function(){const h=_vm.apply(this,arguments);
@@ -16874,6 +17214,19 @@ const CEU_SVG=()=>`<svg class="ceu-alto" viewBox="0 0 400 220" preserveAspectRat
   <path class="ceu-colina-1" d="M0 245 C80 215 150 238 230 220 S350 205 400 228 V300 H0Z"/>
   <g class="ceu-casas"><path d="M40 232h26v-20l13-11 13 11v20" /><path d="M300 222h22v-18l11-9 11 9v18"/><rect class="ceu-janela" x="72" y="214" width="6" height="7" rx="1"/><rect class="ceu-janela" x="330" y="206" width="5" height="6" rx="1"/></g>
 </svg>`;
+/* v5.1 (adesão, Rodrigo 30/11): META DO DIA na casa (estilo "XP do dia"). Anel "Meta de hoje: X de Y lições"; Y = S.metaLic (1, 2 ou 3; padrão 1, escolha em Mais > Ritmo).
+   Conta lições concluídas hoje (evento 'licao', ids distintos). Sem prêmio novo: o prêmio do dia é o da Sequência (67). Ao bater: anel completo, animação curta
+   (nunca no calmo nem em .sem-anim) e toast. Na 5–7 o anel aparece sem número. */
+const TXT_META_HOJE={tit:(x,y)=>`Meta de hoje: ${x} de ${y} ${y===1?'lição':'lições'}`,feita:'Meta de hoje feita!',aria57:(x,y)=>`Meta de hoje: ${x} de ${y}`}; // TEXTO PROVISÓRIO: Curadoria
+const metaLicY=()=>Math.min(3,Math.max(1,+S.metaLic||1));
+const metaLicX=()=>new Set((S.ev||[]).filter(e=>e[0]===dayAbs()&&e[2]==='licao').map(e=>e[3])).size;
+function metaDiaHtml(anim){const y=metaLicY(),x=Math.min(metaLicX(),y),C=2*Math.PI*15,off=(C*(1-x/y)).toFixed(2),c57=S.faixa==='5-7',ok=x>=y;
+  return `<div class="meta-lic-f${ok?' ok':''}${anim?' anima':''}" data-meta-lic role="img" aria-label="${TXT_META_HOJE.tit(x,y)}"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle class="ml-trilho" cx="20" cy="20" r="15" fill="none" stroke-width="5"/><circle class="ml-prog" cx="20" cy="20" r="15" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${off}" transform="rotate(-90 20 20)"/>${ok?'<path class="ml-v" d="M13 20.5l5 5 9-10" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>${c57?'':`<span>${TXT_META_HOJE.tit(x,y)}</span>`}</div>`}
+// bateu a meta hoje (1 vez por dia): marca, avisa e devolve se deve animar
+function metaDiaBateu(){const ok=metaLicX()>=metaLicY();if(!ok||S.metaLicOk===dayAbs())return false;S.metaLicOk=dayAbs();save();try{evento('meta_lic_ok',String(metaLicY()))}catch(e){}
+  // v5.1 (adesão): bater a meta do dia dá +1 jogada para os jogos, uma vez por dia (metaLicOk), até o máximo guardado (JOG_TETO_JOGADAS); a causa vem escrita como as outras
+  try{if(typeof JOG==='object'&&JOG){const x=JOG.ganhar(1,'meta');setTimeout(()=>{try{if(!document.getElementById('lesson')&&!document.getElementById('res')&&!document.getElementById('jogo-f'))toast(x?`+1 jogada para os jogos: ${TXT_CAUSA.meta}.`:`Você já tem ${JOG_TETO_JOGADAS} jogadas guardadas, que é o máximo.`)}catch(e){}},2600)}}catch(e){}
+  setTimeout(()=>{try{if(!document.getElementById('lesson')&&!document.getElementById('res')&&!document.getElementById('jogo-f'))toast(TXT_META_HOJE.feita)}catch(e){}},500);return !calmo()&&animOn()}
 function casaF(main){
   const trail=main.querySelector('.trail');if(!trail)return;
   // v1.2 (Rodrigo): não há barra nem cartão "Próxima lição". O nó atual, com o balão COMEÇAR, é o botão de começar.
@@ -16886,6 +17239,8 @@ function casaF(main){
   const [esq,dir]=ladosDaFaixa();
   casa.innerHTML=`<div class="col-jogos esq" role="group" aria-label="Jogos"><div class="col-in">${esq.map(tileJogo).join('')}</div></div><div class="trilha-centro"></div><div class="col-jogos dir" role="group" aria-label="Mais jogos"><div class="col-in">${dir.map(tileJogo).join('')}</div></div>`;
   const centro=casa.querySelector('.trilha-centro');filhos.forEach(n=>centro.appendChild(n));
+  // v5.0: o bilhete de jogadas fica no alto da coluna da esquerda, com o saldo real; um toque explica de onde vêm
+  {const nj=jogadasF(),colE=casa.querySelector('.col-jogos.esq .col-in');if(colE)colE.insertAdjacentHTML('afterbegin',`<button type="button" class="bilhete-jog-f" data-act="jogadasInfoF" aria-label="${nj} ${nj===1?'jogada':'jogadas'} para os jogos. Toque para saber como ganhar">${ICO_UI.bilhete}<b class="num">${nj}</b></button>`)}
   /* v4.8 (27/11): só no build de teste, um selo pequeno com a versão e o commit, para conferir qual versão está aberta (no fluxo, não cobre nada) */
   if(BUILD.proposta){const sv=document.createElement('p');sv.className='selo-versao-f';sv.textContent=`versão de teste v${BUILD.versao} · ${BUILD.commit||'sem commit'}`;centro.insertBefore(sv,centro.firstChild)}
   // Missões no alto da trilha: 1 toque a partir da casa, como a aba de hoje
@@ -16893,8 +17248,9 @@ function casaF(main){
   const linha=centro.querySelector('.semana-linha');
   const missoes=`<button type="button" class="missoes-f" data-act="tab" data-tab="missoes">${ICO_UI.missoes}<span>Missões${falta?' <span class="ponto-f" aria-hidden="true"></span>':''}</span>${falta?'<span class="sr-f">, tem missão para fazer</span>':''}</button>`;
   // Ritmo (D15: a sequência continua na tela da criança) entra na linha da semana
-  if(linha){const s=linha.querySelector('span');if(s)s.insertAdjacentHTML('beforeend',` · Ritmo ${S.ritmo} ${S.ritmo===1?'semana':'semanas'}`);linha.insertAdjacentHTML('afterend',missoes)}
-  else centro.insertAdjacentHTML('afterbegin',missoes);
+  const metaH=(()=>{try{return metaDiaHtml(metaDiaBateu())}catch(e){return ''}})();
+  if(linha){const s=linha.querySelector('span');if(s)s.insertAdjacentHTML('beforeend',` · Ritmo ${S.ritmo} ${S.ritmo===1?'semana':'semanas'}`);linha.insertAdjacentHTML('afterend',metaH+missoes)}
+  else centro.insertAdjacentHTML('afterbegin',metaH+missoes);
   main.innerHTML='';main.appendChild(casa);
   // céu por hora do dia (camada de fundo, fora do fluxo, sem nada clicável)
   if(!document.querySelector('.ceu-f')){const c=document.createElement('div');c.className='ceu-f';c.setAttribute('aria-hidden','true');c.innerHTML=CEU_SVG();document.body.insertBefore(c,document.body.firstChild)}
@@ -17049,6 +17405,7 @@ botaoMeuPasso=function(){
     const main=app.querySelector('.main');
     document.body.classList.remove('na-casa');const acao=document.querySelector('.acao-f');
     if(TAB==='trilha'&&main)casaF(main);else if(acao)acao.remove();
+    setTimeout(nivelSobeF,350);navAbriuF();
     const ceu=document.querySelector('.ceu-f');if(ceu&&TAB!=='trilha')ceu.remove();const pr=document.querySelector('.preso-f');if(pr&&TAB!=='trilha')pr.remove();
   }catch(e){console.error('60-fechamento',e)}
   return out}}
@@ -17751,6 +18108,673 @@ try{
       navSincH()});
     new MutationObserver(()=>{clearTimeout(window.__navT2);window.__navT2=setTimeout(()=>{try{navSincH()}catch(e){}},0)}).observe(document.body,{childList:true})
   }else NAV_HOK=false}catch(e){NAV_HOK=false}
+/* 64 · v5.0 (Fase 2): Jogadas e Memória, portadas do protótipo v6 (prototipos/v6_fechamento/src/js/62-fechamento-jogos.js).
+   Entra antes do 63 (o 63 faz o render final da carga e continua sendo o último módulo).
+   Economia da partida (ECO_F):
+   - a jogada é RESERVADA ao começar e GASTA só ao concluir; sair devolve;
+   - prêmio fixo, anunciado antes e igual com ou sem ajuda: 3 Sementes pela partida + 2 pelo objetivo da fase
+     (14–17 e Adulto/Responsável: 2 + 2); teto próprio do jogo por semana (25; 20 a partir dos 14); 0 Estrelas;
+   - paga uma vez só: cada partida tem um id de tentativa; concluir de novo, depois de recarregar ou em outra aba, não paga;
+     antes de mudar a carteira, ela é relida do aparelho (a outra aba pode ter pago).
+   - AS SEMENTES ENTRAM PELO CAMINHO DO JOGO: receber() (S.aReceber), o mesmo de lição, missão e Mesada; depois a divisão nos potes é a de
+     sempre (regra da pessoa, 55-dia-potes.js). O e.sementes da carteira é só um contador do que os jogos já pagaram (para o teto da semana).
+   Jogadas (Plano v1.3.2 §2.1): 2 de boas-vindas; +1 por lição nova, "Já sei isso" e Missão; marcos do Ritmo +1 (+2 na 5–7); teto de 5.
+   Nunca compradas, nunca por relógio, nunca perdidas por derrota. A causa aparece escrita no fim da lição.
+   Gravação: a carteira é S.fj, dentro do save normal do jogo (chave KEY = 'mdc-trilha-v3'); sobe para a nuvem por ESTADO_SOBE.
+   Memória jogável em todas as faixas, arranjo FIXO por fase (gerador determinístico com semente faixa+fase, sem Math.random), "Ouvir" em
+   cada carta aberta, ajuda crescente, barra da fase, baú com o prêmio visível e festa. Os outros 7 jogos continuam "em breve" (59-casa.js). */
+const JOG_TETO_JOGADAS=5,JOG_BOAS_VINDAS=2;
+const ECO_F={
+ regra(fx){const mad=fx==='1417'||fx==='adulto';return {partida:mad?2:3,objetivo:2,teto:mad?20:25}},
+ jogavel:id=>id==='memoria',
+ garante(e){e.tent=e.tent||{};e.seqT=e.seqT||0;e.ganhoSem=e.ganhoSem||{};e.semana=e.semana||1;e.sementes=e.sementes||0;e.fases=e.fases||{};if(e.jog==null)e.jog=0;return e},
+ iniciar(e,id){ECO_F.garante(e);if(!ECO_F.jogavel(id))return {demo:true,tid:null};
+   if(e.partida&&e.tent[e.partida.tid]&&e.tent[e.partida.tid].st==='reservada')return {tid:e.partida.tid,retomada:true};
+   if(e.jog<=0)return {erro:'sem jogadas'};
+   const tid='t'+(++e.seqT)+'-'+id;e.tent[tid]={id,st:'reservada',w:e.semana,pago:0,obj:false};e.partida={id,tid,prog:null};return {tid}},
+ livreNoTeto(e,fx){return Math.max(0,ECO_F.regra(fx).teto-(e.ganhoSem[e.semana]||0))},
+ paga(e,fx,v){const x=Math.min(v,ECO_F.livreNoTeto(e,fx));e.ganhoSem[e.semana]=(e.ganhoSem[e.semana]||0)+x;e.sementes+=x;return x},
+ concluir(e,tid,fx){ECO_F.garante(e);const t=e.tent[tid];if(!t||t.st!=='reservada')return {pago:0,repetido:true};
+   if(e.jog<=0){t.st='devolvida';if(e.partida&&e.partida.tid===tid)e.partida=null;return {pago:0,repetido:true}} // reservada sem jogada (duas linhas do tempo): não paga
+   e.jog=Math.max(0,e.jog-1);t.st='paga';t.pago=ECO_F.paga(e,fx,ECO_F.regra(fx).partida);if(e.partida&&e.partida.tid===tid)e.partida=null;return {pago:t.pago}},
+ objetivo(e,tid,fx){ECO_F.garante(e);const t=e.tent[tid];if(!t||t.st!=='paga'||t.obj)return {pago:0,repetido:true};t.obj=true;const x=ECO_F.paga(e,fx,ECO_F.regra(fx).objetivo);t.pago+=x;return {pago:x}},
+ sair(e,tid){ECO_F.garante(e);const t=e.tent[tid];if(t&&t.st==='reservada')t.st='devolvida';if(e.partida&&e.partida.tid===tid)e.partida=null;return {pago:0}}
+};
+
+/* ---------- carteira no save (S.fj), relida do aparelho antes de cada mudança (duas abas) ----------
+   E2 (v5.0): a carteira nunca é SOBRESCRITA por outra mais velha; ela é MESCLADA (fjMescla): tentativa paga fica paga (só sobe de estado),
+   o teto da semana e os contadores só crescem, e cada tentativa paga gasta uma jogada mesmo vindo de outra linha do tempo (outra aba, nuvem).
+   Reinício deliberado (testes, telas de captura): sobe o "ep" da carteira; ep maior vence sem mesclar. */
+const RANK_T_F={reservada:1,devolvida:2,paga:3};
+const fjCopia=o=>JSON.parse(JSON.stringify(o));
+function fjMescla(a,b){
+  if(!b)return a;if(!a)return fjCopia(b);
+  const ea=a.ep||0,eb=b.ep||0;if(ea!==eb)return ea>eb?a:fjCopia(b);
+  const np=w=>Object.values(w.tent||{}).filter(t=>t&&t.st==='paga').length;
+  let base=a,out=b;const ra=a.rev||0,rb=b.rev||0;
+  if(rb>ra||(rb===ra&&(np(b)>np(a)||(np(b)===np(a)&&JSON.stringify(b)>JSON.stringify(a)))))[base,out]=[b,a];
+  const r=ECO_F.garante(fjCopia(base));let mudou=false;
+  for(const tid of Object.keys(out.tent||{})){const t=out.tent[tid],x=r.tent[tid];if(!t)continue;
+    if(!x){r.tent[tid]=fjCopia(t);mudou=true;if(t.st==='paga')r.jog=Math.max(0,r.jog-1);continue}
+    const kt=RANK_T_F[t.st]||0,kx=RANK_T_F[x.st]||0;
+    if(kt>kx){if(t.st==='paga')r.jog=Math.max(0,r.jog-1);r.tent[tid]=fjCopia(t);mudou=true}
+    else if(kt===kx&&t.st==='paga'&&((t.obj&&!x.obj)||(t.pago||0)>(x.pago||0))){x.obj=!!(x.obj||t.obj);x.pago=Math.max(x.pago||0,t.pago||0);mudou=true}}
+  // teto da semana e total pago: recomputados das tentativas e nunca abaixo do que qualquer linha já tinha
+  const porSem={};let tot=0;for(const t of Object.values(r.tent)){if(t&&t.st==='paga'){porSem[t.w]=(porSem[t.w]||0)+(t.pago||0);tot+=(t.pago||0)}}
+  const ws=new Set([...Object.keys(porSem),...Object.keys(a.ganhoSem||{}),...Object.keys(b.ganhoSem||{})]);
+  for(const w of ws){const v=Math.max(porSem[w]||0,(a.ganhoSem||{})[w]||0,(b.ganhoSem||{})[w]||0);if((r.ganhoSem[w]||0)!==v){r.ganhoSem[w]=v;mudou=true}}
+  const sm=Math.max(tot,a.sementes||0,b.sementes||0);if(r.sementes!==sm){r.sementes=sm;mudou=true}
+  for(const k of ['seqT','semana','vDom','vMar','vPulos','bv']){if(a[k]==null&&b[k]==null)continue;const v=Math.max(a[k]||0,b[k]||0);if(r[k]!==v){r[k]=v;mudou=true}}
+  for(const g of new Set([...Object.keys(a.fases||{}),...Object.keys(b.fases||{})])){const v=Math.max((a.fases||{})[g]||0,(b.fases||{})[g]||0);if((r.fases[g]||0)!==v){r.fases[g]=v;mudou=true}}
+  // a partida em andamento só vale se a tentativa ainda estiver reservada
+  const ok=p=>p&&r.tent[p.tid]&&r.tent[p.tid].st==='reservada';
+  const pr=ok(r.partida)?r.partida:(ok(out.partida)?fjCopia(out.partida):null);
+  if((pr&&pr.tid)!==(r.partida&&r.partida.tid))mudou=true;r.partida=pr;
+  r.rev=Math.max(ra,rb)+(mudou?1:0);return r}
+function fjDoAparelhoS(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function fjDoAparelho(){const s=fjDoAparelhoS();return s&&s.fj||null}
+// O que a outra aba já gravou vale: sem isso, uma aba velha pagaria ou dividiria a mesma coisa de novo (e gravaria por cima da divisão nos potes).
+// Junção em 3 vias, campo a campo: base = o que ESTA aba gravou ou adotou por último (RAW_F); se o campo mudou aqui, vale o daqui;
+// se não mudou, vale o do aparelho. A carteira dos jogos (S.fj) é sempre MESCLADA (fjMescla), nunca trocada.
+let RAW_F=null;
+function relerDinheiroF(){try{if(!S||!S.faixa)return;const raw=localStorage.getItem(KEY);if(!raw||raw===RAW_F)return;
+  let base={},teu=JSON.parse(raw);try{base=JSON.parse(RAW_F||'{}')||{}}catch(e){}
+  if(!teu||typeof teu!=='object')return;
+  const migrado=carregarEstado(teu,fresh()).S;
+  for(const k of Object.keys(migrado)){if(k==='fj')continue;if(JSON.stringify(S[k])===JSON.stringify(base[k])&&teu[k]!==undefined)S[k]=migrado[k]}
+  if(migrado.fj)S.fj=fjMescla(S.fj,migrado.fj);
+  RAW_F=raw}catch(e){}} // RAW_F = exatamente o que foi lido e juntado (se a outra aba gravar de novo no meio, a próxima gravação junta outra vez)
+function fjAdota(d){const m=fjMescla(S.fj,d);if(!S.fj||JSON.stringify(m)!==JSON.stringify(S.fj))S.fj=m}
+function carteiraF(){const nova=!S.fj;
+  if(nova){const d=fjDoAparelho();if(d)S.fj=fjCopia(d)}
+  const criou=!S.fj;
+  // a carteira nasce já com a linha de base de "Já sei isso" e de marcos do que o save tem (o desenho da tela não precisa mexer nela)
+  if(criou)S.fj={jog:JOG_BOAS_VINDAS,rev:1,causas:[{c:'boas-vindas',n:JOG_BOAS_VINDAS,w:S.week}],bv:1,vDom:Object.keys(S.dominada||{}).length,vMar:Object.keys(S.marcos||{}).filter(k=>S.marcos[k]).length,vPulos:(S.pulos||[]).length};const e=ECO_F.garante(S.fj);e.semana=S.week;if(criou)save();return e}
+// relê a carteira gravada e mescla com a da memória (a outra aba pode ter pago ou devolvido)
+function fjRelê(){const d=fjDoAparelho();if(d)fjAdota(d);return carteiraF()}
+function fjMuda(f){relerDinheiroF();const e=fjRelê();const r=f(e);e.rev=(e.rev||0)+1;save();return r}
+// outra aba gravou: a carteira e o dinheiro a receber valem na hora; com a tela parada (sem lição, janela ou jogo abertos), o save inteiro dela também
+// cura: o navegador entrega a gravação de uma aba à outra com atraso; se a outra gravou por cima de um pagamento nosso, regrava a carteira já mesclada
+const semRevF=w=>{const c=fjCopia(w);delete c.rev;return JSON.stringify(c)};
+function seguirOutraAbaF(){try{if(!S||!S.faixa)return;relerDinheiroF();
+  const d=fjDoAparelho();if(d&&S.fj){const m=fjMescla(d,S.fj);if(semRevF(m)!==semRevF(d))save()}
+  const parado=!document.getElementById('jogo-f')&&!document.querySelector('.modal')&&!document.getElementById('lesson')&&!document.getElementById('res');
+  if(parado)try{render()}catch(e){}}catch(e){}}
+try{addEventListener('storage',ev=>{if(ev.key===KEY)seguirOutraAbaF()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)seguirOutraAbaF()})}catch(e){}
+const JOG={
+  saldo:()=>carteiraF().jog,
+  emAndamento:()=>{const e=carteiraF();return !!(e.partida&&e.tent[e.partida.tid]&&e.tent[e.partida.tid].st==='reservada')},
+  regra:()=>ECO_F.regra(idadeDaFaixa()),
+  ganhar(n,causa){return fjMuda(e=>{const x=Math.max(0,Math.min(n,JOG_TETO_JOGADAS-e.jog));e.jog+=x;(e.causas=e.causas||[]).push({c:causa,n:x,w:S.week});if(e.causas.length>40)e.causas.splice(0,e.causas.length-40);evento('jogada',causa+':'+x);return x})}
+};
+window.JOG=JOG;window.ECO_F=ECO_F;
+
+/* ---------- de onde vêm as jogadas ---------- */
+const TXT_PAUSA_PREMIO_F='+1 pausa para a sua sequência',TXT_PAUSA_CHEIA_F='Você já tem o máximo de pausas guardadas.'; // Curadoria 01/12
+const TXT_CAUSA={licao:'você fez uma lição nova',jasei:'você mostrou que já sabe ("Já sei isso")',missao:'você fez uma Missão',marco:'você chegou a um marco do Ritmo',meta:'você bateu a meta de hoje'};
+function linhaJogada(x,causa){return x>0?`<p class="jogada-causa-f"><span class="bilhete-ic-f" aria-hidden="true"></span><span><b>+${x} ${x===1?'jogada':'jogadas'} para os jogos</b>: ${TXT_CAUSA[causa]}. Você tem ${JOG.saldo()} de ${JOG_TETO_JOGADAS}.</span></p>`
+  :`<p class="jogada-causa-f"><span class="bilhete-ic-f" aria-hidden="true"></span><span>Você já tem ${JOG_TETO_JOGADAS} jogadas guardadas, que é o máximo. Elas esperam por você.</span></p>`}
+{const _fl=finishLesson;finishLesson=function(){const id=L&&L.lesson&&L.lesson.id,pr=L&&L.practice,antes=id&&S.done[id];const out=_fl.apply(this,arguments);
+  try{if(id&&!pr&&!antes&&S.done[id]){const x=JOG.ganhar(1,'licao');const r=document.querySelector('#res .r-in');if(r)r.insertAdjacentHTML('beforeend',linhaJogada(x,'licao'))}}catch(e){console.error('64',e)}return out}}
+{const _rm=receberMissao;receberMissao=function(id){const d=missoesDoDia(),ja=d.rec[id];const out=_rm.apply(this,arguments);
+  try{if(!ja&&missoesDoDia().rec[id]){const x=JOG.ganhar(1,'missao');setTimeout(()=>toast(x?`+1 jogada para os jogos: ${TXT_CAUSA.missao}.`:`Você já tem ${JOG_TETO_JOGADAS} jogadas guardadas, que é o máximo.`),900)}}catch(e){}return out}}
+// "Já sei isso" e marcos: conferidos a cada desenho (o teste de pulo e a virada da semana gravam em S.dominada e S.marcos)
+function conferirConquistasF(){const e=carteiraF();const dom=Object.keys(S.dominada||{}).length,mar=Object.keys(S.marcos||{}).filter(k=>S.marcos[k]).length;
+  if(e.vDom==null||e.vMar==null){e.vDom=dom;e.vMar=mar;return}
+  if(dom>e.vDom){const nPulos=(S.pulos||[]).length;e.vDom=dom;if(nPulos!==e.vPulos){e.vPulos=nPulos;const x=JOG.ganhar(1,'jasei');setTimeout(()=>toast(x?`+1 jogada para os jogos: ${TXT_CAUSA.jasei}.`:`Você já tem ${JOG_TETO_JOGADAS} jogadas guardadas, que é o máximo.`),600)}}
+  if(mar>e.vMar){const n=(mar-e.vMar)*(faixa().id==='5-7'?2:1);e.vMar=mar;const x=JOG.ganhar(n,'marco');setTimeout(()=>toast(x?`+${x} ${x===1?'jogada':'jogadas'} para os jogos: ${TXT_CAUSA.marco}.`:`Você já tem ${JOG_TETO_JOGADAS} jogadas guardadas, que é o máximo.`),700)}}
+{const _r=render;render=function(){try{if(S&&S.faixa)conferirConquistasF()}catch(e){}return _r.apply(this,arguments)}}
+// o bilhete da casa: um toque explica de onde vêm as jogadas (sem "sozinho" nem "com um adulto": vale igual para todos)
+ACT.jogadasInfoF=()=>{const n=jogadasF();const m=modal(`<div class="jog-info-f"><span class="jog-info-ic" aria-hidden="true">${ICO_UI.bilhete}</span><h2>${n} ${n===1?'jogada':'jogadas'} para os jogos</h2>
+  <p>Cada partida dos jogos usa 1 jogada. Ela só é gasta quando a fase termina; se você sair antes, volta.</p>
+  <p>Jogadas vêm do que você aprende: lição nova (+1), "Já sei isso" (+1), Missão (+1), meta do dia batida (+1, uma vez por dia) e marcos do Ritmo. Dá para guardar até ${JOG_TETO_JOGADAS}. Nunca se compram.</p>
+  <div class="row"><button class="btn" data-fechar>Entendi</button></div></div>`);m.querySelector('[data-fechar]').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}};
+
+/* ---------- Memória: pares por grupo de idade, arranjo fixo por fase ----------
+   Cada par: [palavra, pote (cor da carta, vazio se não for pote), o que quer dizer, img opcional].
+   O 4º campo (img) é a arte da cena, que entra depois (5–7): ainda não é usado. */
+const PARES_F={
+ p:[['Agora','agora','Usar hoje'],['Reserva','reserva','Para quando algo der errado'],['Sonho','sonho','Esperar para ter'],['Compartilhar','compartilhar','Ajudar alguém']],
+ m:[['Agora','agora','Usar no dia a dia'],['Reserva','reserva','Para um imprevisto'],['Sonho','sonho','Juntar para algo maior'],['Compartilhar','compartilhar','Ajudar alguém'],['Preço','','Quanto algo custa'],['Troco','','O que volta quando você paga a mais']],
+ g:[['Orçamento','','Plano do que entra e do que sai'],['Parcela','','Pedaço de uma compra paga aos poucos'],['Juros','','Custo de usar dinheiro emprestado'],['Reserva','reserva','Dinheiro guardado para imprevistos'],['Rendimento','','O que o dinheiro guardado ganha com o tempo'],['Desejo','','Algo que você quer, mas pode esperar']],
+ // 14–17 e Adulto: textos aprovados pela Curadoria (P3, bloco 3, 25/11)
+ t:[['Rotativo','','Juros de quando a fatura não é paga inteira'],['CET','','O custo total de um empréstimo, com tudo'],['Líquido','','O que sobra do salário depois dos descontos'],['Liquidez','','Quão rápido o dinheiro pode ser usado'],['Score','','Pontuação que mostra o histórico de pagamentos'],['Juros compostos','','Juros que rendem sobre juros']],
+ a:[['CDI','','Taxa de referência que muitos investimentos seguem'],['FGC','','Garantia de depósitos, até um limite por pessoa e por banco'],['Portabilidade','','Levar uma dívida ou o salário para outro banco'],['IOF','','Imposto cobrado em operações como crédito e câmbio'],['Reserva de emergência','','Meses de gasto guardados, com saque rápido'],['Inflação','','Preços subindo, o dinheiro comprando menos']]};
+// objetivo da fase: a 1ª opção é a certa (✔) nos textos aprovados; a ordem é fixa, nunca sorteada
+const OBJ_MEM_F={
+ p:{q:'Algo quebrou. Qual pote foi feito para isso?',ops:['Reserva','Sonho'],ok:0,dica:'É o pote para quando algo dá errado.'},
+ m:{q:'Você quer um jogo que custa mais do que você tem agora. Em qual pote você junta para ele?',ops:['Agora','Reserva','Sonho'],ok:2,dica:'É o pote em que você junta aos poucos para algo maior.'},
+ g:{q:'O que é rendimento?',ops:['O que o dinheiro guardado ganha com o tempo','O custo de pagar uma compra em parcelas','O dinheiro que você recebe por um trabalho'],ok:0,dica:'Pense no que acontece com o Sonho guardado no Banco, com o tempo.'},
+ t:{q:'Quem paga só o mínimo da fatura entra em quê?',ops:['No rotativo, com juros altos','Em nada: está em dia','Num desconto'],ok:0,dica:'Pense no que acontece com o resto da fatura.'},
+ a:{q:'Onde a reserva de emergência fica melhor?',ops:['Onde dá para sacar no mesmo dia, com risco baixo','Na aplicação que rende mais, com 2 anos de carência','Na conta-corrente, sem render'],ok:0,dica:'O imprevisto não espera a data da aplicação.'}};
+// ordem das opções do objetivo: embaralhada de forma FIXA por faixa e fase (mesma fase, mesma ordem; sem Math.random); dica e acerto seguem a opção certa
+function objMemF(g,fase,fx){const o=OBJ_MEM_F[g],r=geradorF(sementeF((fx||idadeDaFaixa())+':objetivo:'+fase)),ix=o.ops.map((_,i)=>i);
+  for(let k=ix.length-1;k>0;k--){const j=Math.floor(r()*(k+1)),x=ix[k];ix[k]=ix[j];ix[j]=x}return {q:o.q,dica:o.dica,ops:ix.map(i=>o.ops[i]),ok:ix.indexOf(o.ok)}}
+const GRUPO_MEM_F={'57':'p','810':'m','1113':'g','1417':'t',adulto:'a'};
+const grupoMemF=()=>GRUPO_MEM_F[idadeDaFaixa()]||'g';
+const comPalavraF=g=>['g','t','a'].includes(g); // grupos em que a carta é "palavra / o que quer dizer"
+function sementeF(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function geradorF(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+// arranjo FIXO: a mesma faixa e a mesma fase dão sempre o mesmo arranjo; muda de uma fase para a outra; nunca mexe no prêmio
+function arranjoMemoriaF(fx,fase,n){const r=geradorF(sementeF(fx+':memoria:'+fase)),c=[];for(let i=0;i<n;i++){c.push({t:'t',i});c.push({t:'d',i})}
+  for(let k=c.length-1;k>0;k--){const j=Math.floor(r()*(k+1)),x=c[k];c[k]=c[j];c[j]=x}return c}
+window.arranjoMemoriaF=arranjoMemoriaF;
+
+/* ---------- a partida (tela cheia #jogo-f) ---------- */
+let MP=null; // partida em tela: {tid,fase,g,cartas,achados,viradas,erros,errSeq,ajuda,pagoPartida,pagoObj,etapa}
+const ICO_OUVIR=(()=>{try{return (botaoOuvir().match(/<svg[\s\S]*<\/svg>/)||[''])[0]||'🔊'}catch(e){return '🔊'}})();
+const ouvirJogoF=()=>{try{return ouvirOk()}catch(e){return false}};
+/* v5.1 (adesão, Rodrigo 30/11): BAÚ COM PRÊMIO FIXO. Overlay curto (~1,2 s) de um baú que abre e mostra o valor JÁ CONHECIDO (+2, +10...). Sem sorteio, sem modal,
+   não captura toque, some sozinho e nunca aparece durante a lição ou o resultado dela. No calmo (14–17) e em .sem-anim o baú aparece aberto, sem movimento.
+   Quem usa: a Sequência (prêmio do dia e marcos, 67) e a Memória (partida e objetivo, aqui). */
+const TXT_BAU_F=v=>`+${v} ${v===1?'Semente':'Sementes'}`; // TEXTO PROVISÓRIO: Curadoria
+function bauAnim(v){try{v=Math.round(+v);if(!(v>0)||document.getElementById('lesson')||document.getElementById('res')||document.querySelector('.bau-anim-f'))return false;
+  const quieto=calmo()||!animOn()||document.body.classList.contains('sem-anim'),o=document.createElement('div');o.className='bau-anim-f'+(quieto?' quieto':'');o.setAttribute('role','status');o.setAttribute('aria-label','Baú aberto: '+TXT_BAU_F(v));
+  o.innerHTML='<div class="bau-caixa"><svg viewBox="0 0 48 44" aria-hidden="true"><rect x="4" y="20" width="40" height="22" rx="4" fill="var(--pote-agora)" stroke="var(--texto)" stroke-width="2.4"/><rect x="20" y="24" width="8" height="9" rx="2" fill="var(--superficie)" stroke="var(--texto)" stroke-width="2"/><g class="bau-tampa"><path d="M4 22c0-9 8-14 20-14s20 5 20 14z" fill="var(--acao-borda)" stroke="var(--texto)" stroke-width="2.4" stroke-linejoin="round"/></g></svg><b>'+TXT_BAU_F(v)+'</b></div>';
+  document.body.appendChild(o);setTimeout(()=>o.remove(),1200);return true}catch(e){return false}}
+window.bauAnim=bauAnim;
+const ICO_BAU='<svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="16" width="40" height="22" rx="4" fill="var(--pote-agora)" stroke="var(--j-contorno)" stroke-width="2.4"/><path d="M4 18c0-9 8-14 20-14s20 5 20 14" fill="var(--acao-borda)" stroke="var(--j-contorno)" stroke-width="2.4"/><rect x="20" y="20" width="8" height="9" rx="2" fill="var(--j-claro)" stroke="var(--j-contorno)" stroke-width="2"/></svg>';
+function progSalva(){fjMuda(e=>{if(e.partida&&MP&&e.partida.tid===MP.tid)e.partida.prog={fase:MP.fase,achados:MP.achados.slice(),erros:MP.erros,ks:(MP.pares||[]).map(p=>p.k)}})}
+function abrirMemoria(tid){const e=carteiraF(),g=grupoMemF(),pr=e.partida&&e.partida.tid===tid&&e.partida.prog;
+  const fase=pr&&pr.fase||((e.fases[g]||0)+1),pares=paresDaPartidaF(g,fase,pr&&pr.ks);
+  MP={tid,fase,g,pares,cartas:arranjoMemoriaF(idadeDaFaixa(),fase,pares.length),achados:pr?pr.achados.slice():[],viradas:[],erros:pr?pr.erros||0:0,errSeq:0,trav:false,etapa:'jogo',fala:pr?'Você voltou para a mesma partida. A jogada é a mesma.':(g==='p'?TXT_MEM57_F.falaInicio:comPalavraF(g)?'Toque em duas cartas. Ache a palavra e o que ela quer dizer.':'Toque em duas cartas. Ache o par.')};
+  if(!pr)progSalva();desenharJogo()}
+function fecharJogo(){const j=document.getElementById('jogo-f');if(j)j.remove();document.body.classList.remove('em-jogo');MP=null;try{calar()}catch(e){}render()}
+function topoJogo(tit,sub){const rg=JOG.regra(),pares=MP.pares||PARES_F[MP.g],n=MP.achados.length,tot=pares.length;
+  return `<div class="jf-topo"><button type="button" class="jf-sair" data-act="jfSair" aria-label="Sair da partida">${ICO_UI.fechar}</button>
+    <span class="jf-ic" aria-hidden="true">${iconeJogoF('memoria')}</span><div class="jf-tit"><b>${tit}</b><small>${sub}</small></div>
+    <div class="jf-bau" role="img" aria-label="Baú da fase: ${rg.partida} Sementes pela partida e ${rg.objetivo} pelo objetivo da fase">${ICO_BAU}<span><b>+${rg.partida}</b> +${rg.objetivo}</span></div></div>
+    <div class="jf-barra" role="progressbar" aria-label="Pares encontrados" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${n}"><i style="width:${n/tot*100}%"></i><span><b>${n} de ${tot} pares</b></span></div>`}
+const pendenteF=()=>Math.round(S.aReceber||0);
+// personagem de cada carta-palavra: ordem fixa por grupo (só ilustração; ninguém "é dono" de um conceito). Só personagens com arte pronta.
+const ELENCO_MEM_F={p:['caio','tiko','mel','leticia'],m:['caio','tiko','mel','leticia','mel','bia'], // Curadoria 30/11: idades fixas da Bíblia
+  g:['leticia','vinicius','caio','caio','mel','tiko'],
+  t:['vinicius','leticia','leticia','caio','vinicius','tiko'],a:['natty','rodrigo','natty','rodrigo','natty','rodrigo']};
+/* v5.0 (30/11): cartas ilustradas da Memória (Redes no Flow, cenas pela Curadoria). Só entram aqui as APROVADAS pelo Head,
+   por grupo e palavra; sem arte aprovada, a carta segue com o retrato. Arquivos em arte/memoria/<lote>/. */
+const ARTE_MEM_F={ // Lote 1 v2 (Redes, 30/11), aprovado pelo Head; na 5–7 a chave é a legenda da cena
+  p:{"Comprar um picolé":'lote1_v2/mem-p-agora.webp',"O brinquedo quebrou":'lote1_v2/mem-p-reserva.webp',"Esperar pela bicicleta":'lote1_v2/mem-p-sonho.webp',"Dividir o lanche":'lote1_v2/mem-p-compartilhar.webp'},
+  m:{"Agora":'lote1_v2/mem-m-agora.webp',"Reserva":'lote1_v2/mem-m-reserva.webp',"Sonho":'lote1_v2/mem-m-sonho.webp',"Compartilhar":'lote1_v2/mem-m-compartilhar.webp',"Preço":'lote1_v2/mem-m-preco.webp',"Troco":'lote1_v2/mem-m-troco.webp'},
+  g:{"Orçamento":'lote1_v2/mem-g-orcamento.webp',"Parcela":'lote1_v2/mem-g-parcela.webp',"Juros":'lote1_v2/mem-g-juros.webp',"Reserva":'lote1_v2/mem-g-reserva.webp',"Rendimento":'lote1_v2/mem-g-rendimento.webp',"Desejo":'lote1_v2/mem-g-desejo.webp'},
+  t:{"Rotativo":'lote1_v2/mem-t-rotativo.webp',"CET":'lote1_v2/mem-t-cet.webp',"Líquido":'lote1_v2/mem-t-liquido.webp',"Liquidez":'lote1_v2/mem-t-liquidez.webp',"Score":'lote1_v2/mem-t-score.webp',"Juros compostos":'lote1_v2/mem-t-juros-compostos.webp'},
+  a:{"CDI":'lote1_v2/mem-a-cdi.webp',"FGC":'lote1_v2/mem-a-fgc.webp',"Portabilidade":'lote1_v2/mem-a-portabilidade.webp',"IOF":'lote1_v2/mem-a-iof.webp',"Reserva de emergência":'lote1_v2/mem-a-reserva-emergencia.webp',"Inflação":'lote1_v2/mem-a-inflacao.webp'}};
+const arteMemF=(g,palavra)=>(ARTE_MEM_F[g]||{})[palavra]||null;
+/* E3 (30/11), 5–7: quem ainda não lê joga com CENA + POTE (decisão do Head sobre o parecer da Curadoria). A carta "t" é a cena
+   (sem pote desenhado, para a cor não entregar a resposta) e a carta "d" é o pote: ícone grande na cor certa e o nome, com Ouvir.
+   Textos da Curadoria (30/11). */
+// textos finais da Curadoria (30/11, Textos_Memoria_Fase2_57_e_dicas_14mais_2026-11-30.md)
+const TXT_MEM57_F={
+  agora:{cena:'Comprar um picolé',ouvirCena:'O Caio está comprando um picolé.',ouvirPote:'Pote Agora: o que eu uso agora.'},
+  reserva:{cena:'O brinquedo quebrou',ouvirCena:'O carrinho do Tiko quebrou.',ouvirPote:'Pote Reserva: para quando algo der errado.'},
+  sonho:{cena:'Esperar pela bicicleta',ouvirCena:'A Mel marca os dias até ter a bicicleta.',ouvirPote:'Pote Sonho: para o que eu quero muito.'},
+  compartilhar:{cena:'Dividir o lanche',ouvirCena:'A Letícia dividiu o lanche com a Bia.',ouvirPote:'Pote Compartilhar: para ajudar alguém.'},
+  falaInicio:'Vire duas cartas. Ache a cena e o pote dela.',
+  dica:'Dica: cada cena combina com um pote. Toque no botão de ouvir.',
+  dicaNovo:'Qual pote combina com essa cena?'};
+const DICA_MEM_F={
+  g:{velho:'Dica: cada palavra tem uma carta que diz o que ela quer dizer.',novo:'Qual carta diz o que essa palavra quer dizer?'},
+  t:{velho:'Dica: pense onde esse termo aparece na vida real, como na fatura ou no holerite. A carta certa conta essa situação.',novo:'Onde esse termo aparece de verdade? Procure a carta que conta isso.'},
+  a:{velho:'Dica: comece pelos termos que você já conhece e ache os outros por eliminação.',novo:'Qual desses termos você já viu num extrato ou num contrato? Comece por ele.'}};
+function face57F(c,par,quem,cena){const t=Object.assign({},TXT_MEM57_F[par[1]]||{},par.cena?{cena:par.cena}:{});
+  if(c.t==='t')return `${cena?`<span class="jf-cena" aria-hidden="true"><img src="${ART}memoria/${cena}" alt="" onerror="this.closest('.jf-cena').remove()"></span>`
+      :`<span class="jf-retrato" aria-hidden="true"><img src="${ART}${quem}-oi.webp" alt="" onerror="this.remove()"></span>`}<b class="jf-leg57">${escF(t.cena||par[2])}</b>`;
+  return `<span class="jf-pote57" style="--pc:var(--pote-${par[1]})" aria-hidden="true">${ICO_POTINHO_F}</span><b>${escF(par[0])}</b>`}
+function rotulo57F(c){const p=MP.pares[c.i],t=TXT_MEM57_F[p[1]]||{};return c.t==='t'?(p.cena||t.cena||p[2]):'Pote '+p[0]}
+function elencoMemF(g,i){const l=ELENCO_MEM_F[g]||ELENCO_MEM_F.m;return l[i%l.length]}
+const ICO_VERSO_F='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#FFC12E" stroke="#C98A00" stroke-width="3"/><circle cx="32" cy="32" r="15" fill="none" stroke="#C98A00" stroke-width="2" stroke-dasharray="3 3"/><path d="M32 20c6 4 7 12 0 22c-7-10-6-18 0-22z" fill="#2E8B57"/><path d="M32 24v16" stroke="#1E6B42" stroke-width="2"/></svg>';
+const ICO_BALAO_F='<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M4 3h24a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H13l-6 5v-5H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="currentColor"/><circle cx="10" cy="12" r="2" fill="var(--superficie-2)"/><circle cx="16" cy="12" r="2" fill="var(--superficie-2)"/><circle cx="22" cy="12" r="2" fill="var(--superficie-2)"/></svg>';
+const ICO_POTINHO_F='<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="5" y="2" width="14" height="5" rx="2" fill="var(--j-contorno,#09274D)"/><path d="M4 9h16v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="var(--pc)" stroke="var(--j-contorno,#09274D)" stroke-width="2"/></svg>';
+const ICO_OK_F='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFC12E" stroke="#09274D" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#09274D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function desenharJogo(){let j=document.getElementById('jogo-f');if(!j){j=document.createElement('div');j.id='jogo-f';j.className='jogo-tela-f';j.setAttribute('role','dialog');j.setAttribute('aria-modal','true');j.setAttribute('aria-label','Memória');document.body.appendChild(j);document.body.classList.add('em-jogo')}
+  const pares=MP.pares||PARES_F[MP.g],cols=['m','g'].includes(MP.g)?3:2,rg=JOG.regra(),ouve=ouvirJogoF();let h='';
+  if(MP.etapa==='jogo'){
+    /* v5.0 (29/11, pedido do Rodrigo: "mais visual e atrativo, com os personagens"). Só aparência; a regra não muda.
+       A carta da PALAVRA traz um personagem da Turminha; a da DEFINIÇÃO é um balão, sem personagem, para o par ser achado pelo
+       sentido e não pela figura (regra de ouro 1). Depois do par achado, a definição ganha o rostinho do mesmo personagem. */
+    const cartas=MP.cartas.map((c,k)=>{const par=pares[c.i],ach=MP.achados.includes(c.i),vir=MP.viradas.includes(k),txt=MP.g==='p'?rotulo57F(c):(c.t==='t'?par[0]:par[2]),aberta=ach||vir,dica=MP.dicaK===k,
+        quem=elencoMemF(MP.g,c.i),cor=MP.g==='p'&&!ach?'#5B6B85':(CHARS[quem]||CHARS.tiko).color, /* 5–7: borda neutra até achar o par (a cor do personagem não pode lembrar a do pote) */gira=MP.gira===k||(MP.giraPar||[]).includes(k);
+      const cena=arteMemF(MP.g,MP.g==='p'?(par.cena||par[0]):par[0]),nova=c.t==='t'&&ehNovaF(par);
+      const face=MP.g==='p'?face57F(c,par,quem,cena):c.t==='t'?(cena?`<span class="jf-cena" aria-hidden="true"><img src="${ART}memoria/${cena}" alt="" onerror="this.closest('.jf-cena').remove()"></span><b>${escF(par[0])}</b>`
+          :`<span class="jf-retrato" aria-hidden="true"><img src="${ART}${quem}-oi.webp" alt="" onerror="this.remove()"></span>${par[1]?`<span class="jf-pote" style="--pc:var(--pote-${par[1]})" aria-hidden="true">${ICO_POTINHO_F}</span>`:''}<b>${escF(par[0])}</b>`)
+        :`<span class="jf-balao-ic" aria-hidden="true">${ach?`<img src="${ART}${cena?'memoria/'+cena:quem+'-oi.webp'}" alt="" onerror="this.remove()">`:ICO_BALAO_F}</span><span class="jf-def">${escF(par[2])}</span>`;
+      return `<div class="jf-carta-w${aberta?' aberta':''}${gira?' gira':''}" style="--cc:${cor}"><button type="button" class="jf-carta ${c.t==='t'?'tipo-p':'tipo-d'}${ach?' par':vir?' vira':''}${dica?' dica':''}" data-act="jfCarta" data-k="${k}" aria-label="${aberta?escF(txt)+(ach?', par encontrado':''):`Carta virada para baixo, ${k+1} de ${MP.cartas.length}`}"${ach?' aria-disabled="true"':''}>${aberta?`<span class="jf-face">${face}</span>${nova&&aberta&&!ach?'<span class="jf-nova">Nova!</span>':''}${ach?`<span class="jf-ok" aria-hidden="true">${ICO_OK_F}</span>`:''}`:`<span class="jf-verso" aria-hidden="true">${ICO_VERSO_F}</span>`}</button>${aberta&&ouve?`<button type="button" class="jf-ouvir" data-act="jfOuvir" data-k="${k}" aria-label="Ouvir: ${escF(txt)}">${ICO_OUVIR}</button>`:''}</div>`}).join('');
+    MP.gira=null;MP.giraPar=null;
+    h=topoJogo('Memória',`Fase ${MP.fase}`)+`<div class="jf-mesa"><div class="jf-grade c${cols}">${cartas}</div></div><div class="jf-pe"><div class="jf-guia">${sprite(guiaJogoF(),120,'oi')}</div><p class="jf-fala" role="status">${MP.fala}</p></div>`;
+  }else if(MP.etapa==='festa'){
+    h=topoJogo('Memória',`Fase ${MP.fase}`)+`<div class="jf-festa">${calmo()||!animOn()?'':'<div class="jf-confete" aria-hidden="true">'+Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;--d:${(i%7)*.08}s;background:var(--${['acao','pote-reserva','m-rosa','m-roxo','pote-sonho'][i%5]})"></i>`).join('')+'</div>'}
+      <div class="jf-guia-g">${sprite(guiaJogoF(),150,'fim')}</div><h2 tabindex="-1">${calmo()?'Fase completa.':'Fase completa!'}</h2><p>Você achou os ${pares.length} pares.</p>
+      ${MP.repetido?'<p class="jf-aviso">Esta partida já tinha sido paga. Nada foi cobrado nem pago de novo.</p>':`<p class="jf-premio"><b>+${MP.pagoPartida} Sementes</b> pela partida concluída. A jogada foi usada agora.</p><p class="jf-nota">Se quiser, tem o objetivo da fase: +${rg.objetivo} Sementes, com ou sem dica.</p>`}
+      <button type="button" class="btn" data-act="jfObjetivo">${MP.repetido?'Ver o prêmio':'Fazer o objetivo da fase'}</button></div>`;
+  }else if(MP.etapa==='objetivo'){const o=objMemF(MP.g,MP.fase);
+    h=topoJogo('Objetivo da fase',`Fase ${MP.fase}`)+`<div class="jf-obj"><div class="say">${av(guiaJogoF(),64)}<div class="bubble">${o.q}${ouve?`<button type="button" class="jf-ouvir jf-ouvir-q" data-act="jfOuvirQ" aria-label="Ouvir a pergunta">${ICO_OUVIR}</button>`:''}</div></div>
+      <div class="jf-escolhas" role="group" aria-label="Respostas">${o.ops.map((x,i)=>`<button type="button" class="choice${MP.resp===i?(i===o.ok?' certo':' ainda'):''}" data-act="jfResp" data-i="${i}" ${MP.feito?'disabled':''}>${x}</button>`).join('')}</div>
+      ${MP.resp!=null&&MP.resp!==o.ok&&!MP.feito?`<p class="jf-aviso" role="status">Ainda não. Dica: ${o.dica} Tente de novo: o prêmio é o mesmo.</p>`:''}
+      ${MP.feito?`<p class="jf-premio" role="status">Objetivo da fase feito: +${MP.pagoObj} Sementes${MP.pausaObj==='sim'?` e ${TXT_PAUSA_PREMIO_F}`:''}${MP.dicas?' (com dica, prêmio igual)':''}.</p><button type="button" class="btn" data-act="jfPremio">Ver o prêmio</button>`
+        :`<button type="button" class="sbtn" data-act="jfPremio">Ver o prêmio sem o objetivo</button><p class="jf-nota">Sem o objetivo, você leva as Sementes da partida. O prêmio de ${rg.objetivo} pelo objetivo é sempre o mesmo, na próxima partida também.</p>`}</div>`;
+  }else if(MP.etapa==='premio'){const e=carteiraF(),tot=(MP.pagoPartida||0)+(MP.pagoObj||0),pend=pendenteF(),usado=e.ganhoSem[e.semana]||0;
+    h=topoJogo('Você ganhou',`Fase ${MP.fase}`)+`<div class="jf-recomp"><div class="jf-bau-aberto">${ICO_BAU}<b>+${tot} Sementes</b><small>${MP.pagoPartida||0} pela partida${MP.pagoObj?` + ${MP.pagoObj} pelo objetivo da fase`:' (objetivo da fase não feito)'}</small>${MP.pausaObj==='sim'?`<small class="jf-pausa-f"><b>${TXT_PAUSA_PREMIO_F}</b></small>`:MP.pausaObj==='cheio'?`<small class="jf-pausa-f">${TXT_PAUSA_CHEIA_F}</small>`:''}</div>
+      <p class="jf-nota">${idadeDaFaixa()==='57'?`${rg.partida} pela partida e ${rg.objetivo} pelo objetivo. Toda partida vale igual.`:`Regra do prêmio: ${rg.partida} por partida concluída + ${rg.objetivo} pelo objetivo da fase, até ${rg.teto} por semana do jogo. Nesta semana: ${usado} de ${rg.teto}. Estrelas não mudam nos jogos.`}</p>
+      ${!MP.repetido&&tot<rg.partida+(MP.feito?rg.objetivo:0)?`<p class="jf-aviso">Você chegou ao limite de ${rg.teto} Sementes dos jogos nesta semana. O que passou do limite não entra; na semana que vem o limite volta.</p>`:''}
+      ${pend>0?`<div class="jf-premio-dividir"><p class="jf-nota">${pend} ${pend===1?'Semente espera':'Sementes esperam'} a divisão nos potes. Ao voltar para a Trilha, elas entram pela sua regra. Se preferir, divida agora do seu jeito.</p><button type="button" class="btn" data-act="jfDividir">Dividir do meu jeito</button></div>`:'<p class="jf-premio">Sementes já divididas nos potes.</p>'}
+      <button type="button" class="sbtn" data-act="jfVoltar">Voltar para a Trilha</button>
+      <p class="jf-nota">Jogadas: ${e.jog} de ${JOG_TETO_JOGADAS}. ${e.jog?'Você pode jogar de novo, seguir na Trilha ou parar por hoje.':'Para jogar de novo, faça a próxima lição da Trilha: ela dá 1 jogada.'}</p></div>`}
+  const velha=j.dataset.etapa;j.dataset.etapa=MP.etapa;
+  j.innerHTML=`<div class="jf-in${velha&&velha!==MP.etapa&&animOn()?' jf-troca':''}">${h}</div>`;const f=j.querySelector('h2[tabindex]');if(f)f.focus()}
+const guiaJogoF=()=>{try{return guiaCasa()}catch(e){return guideId()}};
+function textoCartaF(k){const c=MP.cartas[k],p=MP.pares[c.i];if(MP.g==='p'){const t=TXT_MEM57_F[p[1]]||{};return c.t==='t'?(p.ouvir||t.ouvirCena||p.cena||t.cena||p[2]):(t.ouvirPote||p[0])}return c.t==='t'?p[0]:p[2]}
+// ajuda crescente: 2 erros seguidos → dica escrita; 4 → a carta par da que está aberta brilha; 6 → um par inteiro aparece um instante
+function ajudaF(){const pares=MP.pares,falta=pares.map((_,i)=>i).filter(i=>!MP.achados.includes(i));if(!falta.length)return;
+  if(MP.errSeq>=6){const i=falta[0],ks=MP.cartas.map((c,k)=>c.i===i?k:-1).filter(k=>k>=0);MP.fala=`Olhe com atenção: estas duas formam um par (${pares[i][0]}).`;MP.flash=ks;MP.errSeq=0;MP.ajuda=3}
+  else if(MP.errSeq>=4){MP.ajuda=2;MP.fala='Dica: vire uma carta e procure a que brilha. É o par dela.'}
+  else if(MP.errSeq>=2){MP.ajuda=Math.max(MP.ajuda||0,1);MP.fala=MP.g==='p'?(guiaMaisNovoF(guiaJogoF())?TXT_MEM57_F.dicaNovo:TXT_MEM57_F.dica):DICA_MEM_F[MP.g]?DICA_MEM_F[MP.g][guiaMaisNovoF(guiaJogoF())?'novo':'velho']:guiaMaisNovoF(guiaJogoF())?(comPalavraF(MP.g)?'Qual carta diz o que essa palavra quer dizer?':'Qual carta diz para que serve esse pote?'):(comPalavraF(MP.g)?'Dica: cada palavra tem uma carta que diz o que ela quer dizer.':'Dica: cada pote tem uma carta que diz para que ele serve.')}}
+const esperaF=ms=>calmo()||!animOn()?Math.min(ms,120):ms;
+/* v5.0 (30/11, Rodrigo: "a segunda carta fecha em 1 segundo, nem dá pra ver"): o tempo para LER as cartas não encolhe no modo calmo nem sem animação (antes ia a 0,12 s na 14–17). Par errado fica aberto 2,2 s; a ajuda que mostra o par, 2 s. */
+const VER_ERRO_F=2200,VER_AJUDA_F=2000; // sem relógio contra o jogador: a espera é só para ver a carta; nada conta tempo
+ACT.jfCarta=d=>{if(!MP||MP.trav||MP.etapa!=='jogo')return;const k=+d.k,c=MP.cartas[k];if(MP.achados.includes(c.i)||MP.viradas.includes(k))return;
+  MP.viradas.push(k);MP.dicaK=null;MP.gira=k;
+  if(MP.viradas.length===1&&MP.ajuda>=2){const par=MP.cartas.findIndex((x,i)=>i!==k&&x.i===c.i);MP.dicaK=par}
+  desenharJogo();if(MP.viradas.length<2)return;
+  const a=MP.cartas[MP.viradas[0]],b=MP.cartas[MP.viradas[1]];MP.trav=true;
+  if(a.i===b.i&&a.t!==b.t){setTimeout(()=>{if(!MP)return;MP.achados.push(a.i);MP.giraPar=MP.cartas.map((x,q)=>x.i===a.i?q:-1).filter(q=>q>=0);MP.viradas=[];MP.errSeq=0;MP.dicaK=null;const par=MP.pares[a.i];MP.fala=`${['Achou! ','Isso! ','Boa! '][MP.achados.length%3]}${par[0]}: ${par[2].toLowerCase()}.`;MP.trav=false;progSalva();try{SOM.acerto()}catch(e){}desenharJogo();
+      if(MP.achados.length===MP.pares.length)setTimeout(concluirF,calmo()?0:350)},esperaF(300))}
+  else{MP.erros++;MP.errSeq++;try{marcarErroF(MP.pares[a.i],MP.pares[b.i])}catch(e){}setTimeout(()=>{if(!MP)return;MP.fala='Ainda não. Lembre onde elas estão!';ajudaF();MP.viradas=[];MP.trav=false;progSalva();desenharJogo();
+      if(MP.flash){const ks=MP.flash;MP.flash=null;ks.forEach(x=>{if(!MP.viradas.includes(x))MP.viradas.push(x)});MP.trav=true;desenharJogo();setTimeout(()=>{if(!MP)return;MP.viradas=[];MP.trav=false;desenharJogo()},VER_AJUDA_F)}},VER_ERRO_F)}};
+// pagar: o prêmio entra por receber() (S.aReceber), no mesmo save que muda a carteira; a partida paga uma vez só (id da tentativa)
+function concluirF(){if(!MP||MP.etapa!=='jogo')return;try{marcarVistosF(MP.pares)}catch(e){}const fx=idadeDaFaixa();const r=fjMuda(e=>{const x=ECO_F.concluir(e,MP.tid,fx);if(!x.repetido){e.tent[MP.tid].g=MP.g;e.tent[MP.tid].fase=MP.fase;e.fases[MP.g]=(e.fases[MP.g]||0)+1;if(x.pago>0)receber(x.pago,'Memória: partida concluída')}return x});
+  MP.pagoPartida=r.pago;MP.repetido=!!r.repetido;MP.etapa='festa';if(!r.repetido)bauAnim(r.pago);evento('memoria','concluiu:'+(r.repetido?'repetido':r.pago));try{SOM.conquista()}catch(e){}desenharJogo()}
+ACT.jfOuvir=(d,b)=>{if(!MP)return;try{falar(textoCartaF(+d.k),b)}catch(e){}};
+ACT.jfOuvirQ=(d,b)=>{if(!MP)return;const o=objMemF(MP.g,MP.fase);try{falar(o.q+' '+o.ops.map((x,i)=>`Opção ${i+1}: ${x}.`).join(' '),b)}catch(e){}};
+ACT.jfObjetivo=()=>{if(!MP)return;if(MP.repetido){MP.etapa='premio';desenharJogo();return}MP.etapa='objetivo';desenharJogo()};
+ACT.jfResp=d=>{if(!MP||MP.feito)return;const o=objMemF(MP.g,MP.fase),i=+d.i;MP.resp=i;
+  if(i===o.ok){const r=fjMuda(e=>{const x=ECO_F.objetivo(e,MP.tid,idadeDaFaixa());if(x.pago>0)receber(x.pago,'Memória: objetivo da fase');return x});MP.pagoObj=r.pago;MP.feito=true;if(!r.repetido&&typeof seqGanhaPausa==='function'&&faixa().id!=='5-7')MP.pausaObj=seqGanhaPausa();bauAnim(r.pago);evento('memoria','objetivo:'+MP.fase)}else MP.dicas=(MP.dicas||0)+1;desenharJogo()};
+ACT.jfPremio=()=>{if(!MP)return;MP.etapa='premio';desenharJogo()};
+// dividir do seu jeito: a mesma janela de sempre (askSplit, 55-dia-potes.js), com o que está esperando; a divisão por regra é a do jogo
+ACT.jfDividir=()=>{relerDinheiroF();const total=pendenteF();if(total<1){if(MP)desenharJogo();return}
+  delete S.aguardaDividirF;const n=(S.receberLog||[]).length;S.aReceber=0;S.receberLog=[];save();evento('sementes',String(total));
+  askSplit(total,n>1?`Suas Sementes · ${n} conquistas`:'Prêmio da Memória',()=>{try{window.__divRes=null}catch(e){}if(MP)desenharJogo()},'conquistas')};
+ACT.jfVoltar=()=>fecharJogo();
+ACT.jfSair=()=>{if(!MP)return;if(MP.etapa!=='jogo'){if(MP.etapa==='objetivo'||MP.etapa==='festa'){MP.etapa='premio';desenharJogo();return}fecharJogo();return}
+  const m=modal(`<h2>Sair da partida?</h2><p>A jogada volta para você: ela só é gasta quando a fase termina. Os pares que você achou ficam guardados até você voltar.</p><div class="btns"><button class="btn" data-x="ficar">Continuar jogando</button><button class="sbtn" data-x="sair">Sair e guardar</button><button class="sbtn" data-x="devolver">Sair e devolver a jogada</button></div>`);
+  m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;m.remove();if(x==='ficar')return;
+    if(x==='devolver'){fjMuda(e=>ECO_F.sair(e,MP.tid));toast('Você saiu da partida. A jogada voltou.')}else toast('Partida guardada. Toque na Memória para continuar.');fecharJogo()})};
+// a divisão por regra (15 e 55) não roda com a partida na tela: o prêmio espera até a pessoa voltar para a Trilha
+{const _ps=pagarSementes;pagarSementes=function(){if(document.getElementById('jogo-f'))return false;return _ps.apply(this,arguments)}}
+
+/* ---------- ficha da Memória: pré-partida (prêmio anunciado antes), retomada, sem jogadas (os outros 7: em breve, em 59) ---------- */
+{const _j=ACT.jogoF;ACT.jogoF=d=>{if(d.j!=='memoria')return _j(d);const e=carteiraF(),st=estadoJogo('memoria'),rg=JOG.regra(),j=JOGOS_F.memoria,g=grupoMemF();
+  let corpo,bts;
+  // objetivo que ficou para trás (a página recarregou entre concluir e responder): na mesma semana, antes de tudo
+  const cheio=ECO_F.livreNoTeto(e,idadeDaFaixa())<=0;
+  const pend=cheio?null:Object.keys(e.tent).filter(k=>{const t=e.tent[k];return t.id==='memoria'&&t.st==='paga'&&!t.obj&&t.w===e.semana&&t.g}).sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1))).pop();
+  if(st==='retomar'){const pr=e.partida.prog;corpo=`<p class="jf-ficha-est"><b>Partida em andamento</b> · Fase ${pr&&pr.fase||'?'} · ${(n=>n===1?"1 par achado":n+" pares achados")((pr&&pr.achados.length)||0)}</p><p>A jogada desta partida já está reservada. Continuar não usa outra.</p>`;
+    bts=`<button class="btn" data-x="cont">Continuar a partida</button><button class="sbtn" data-x="dev">Encerrar e devolver a jogada</button><button class="sbtn" data-x="nao">Agora não</button>`}
+  else if(st==='sem'){corpo=`<p class="jf-ficha-est"><b>Sem jogadas agora</b></p><p>Jogadas vêm do que você aprende: lição nova (+1), "Já sei isso" (+1), Missão (+1) e marcos do Ritmo. Dá para guardar até ${JOG_TETO_JOGADAS}.</p>`;
+    bts=`<button class="btn" data-x="trilha">Fazer a próxima lição</button><button class="sbtn" data-x="nao">Agora não</button>`}
+  else{const fase=(e.fases[g]||0)+1,livre=ECO_F.livreNoTeto(e,idadeDaFaixa());corpo=`<p class="jf-ficha-est"><b>Fase ${fase}</b> · ${PARES_F[g].length} pares</p>
+      <div class="jf-ficha-premio">${ICO_BAU}<p>${idadeDaFaixa()==='57'?`<b>Prêmio: ${rg.partida} Sementes pela partida e ${rg.objetivo} pelo objetivo.</b> Igual com ajuda.`:`<b>Prêmio fixo: ${rg.partida} Sementes pela partida + ${rg.objetivo} pelo objetivo da fase.</b> Igual com ou sem ajuda. Nesta semana: ${e.ganhoSem[e.semana]||0} de ${rg.teto}.`}</p></div>
+      ${livre<=0?`<p class="jf-aviso jf-aviso-teto" role="status"><b>O prêmio desta semana já chegou ao teto: esta partida usa 1 jogada e rende 0 Sementes.</b></p>`:''}
+      <p>Usa 1 jogada (você tem ${e.jog}). Ela só é gasta quando a fase termina; se sair antes, ela volta.</p>`;
+    bts=`<button class="btn" data-x="jogar">Jogar a fase ${fase}</button><button class="sbtn" data-x="nao">Agora não</button>`}
+  if(pend){bts=`<button class="btn" data-x="obj" data-t="${pend}">Fazer o objetivo da fase (+${rg.objetivo})</button>`+bts.replace('class="btn"','class="sbtn"');corpo=`<p class="jf-ficha-est"><b>Objetivo da fase ${e.tent[pend].fase} esperando</b></p><p>Você concluiu a partida e ainda falta o objetivo: +${rg.objetivo} Sementes, pagas uma vez só.</p>`+corpo}
+  const m=modal(`${cabecaJogoF('memoria')}<p>${j.obj}</p>${corpo}<div class="btns">${bts}</div>`);m.classList.add('jf-ficha');
+  m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;m.remove();
+    if(x==='obj'){const t=carteiraF().tent[b.dataset.t];if(!t||t.obj)return;MP={tid:b.dataset.t,fase:t.fase,g:t.g,pares:PARES_F[t.g],cartas:[],achados:PARES_F[t.g].map((_,i)=>i),viradas:[],erros:0,errSeq:0,trav:false,etapa:'objetivo',pagoPartida:t.pago,fala:''};desenharJogo()}
+    else if(x==='jogar'){const r=fjMuda(e=>ECO_F.iniciar(e,'memoria'));if(r.erro){toast('Sem jogadas agora.');render();return}abrirMemoria(r.tid)}
+    else if(x==='cont'){abrirMemoria(carteiraF().partida.tid)}
+    else if(x==='dev'){fjMuda(e=>ECO_F.sair(e,e.partida.tid));toast('Partida encerrada. A jogada voltou.');render()}
+    else if(x==='trilha'){const p=proximaLicao();if(p&&ACT.rota)ACT.rota({l:p.l.id});else render()}
+    else render()});
+  m.onclick=ev=>{if(ev.target===m)m.remove()}}}
+
+/* ---------- testes da economia (porte de v5/testes.js), em cópias do estado; tools/testar-memoria.mjs roda isto e os casos reais ---------- */
+window.__testesF=function(){const E=ECO_F,R=[];const T=(nome,ok,det)=>R.push({nome,ok:!!ok,det:det||''});
+  const novo=(jog)=>E.garante({jog:jog==null?2:jog,sementes:0,semana:6,tent:{},seqT:0,ganhoSem:{}});const rec=e=>JSON.parse(JSON.stringify(e));
+  ['57','810','1113'].forEach(fx=>{const r=E.regra(fx);T(`Regra ${fx}: 3 pela partida + 2 pelo objetivo`,r.partida===3&&r.objetivo===2&&r.teto===25,JSON.stringify(r))});
+  ['1417','adulto'].forEach(fx=>{const r=E.regra(fx);T(`Regra ${fx}: 2 pela partida + 2 pelo objetivo, teto 20`,r.partida===2&&r.objetivo===2&&r.teto===20,JSON.stringify(r))});
+  {const e=novo(),t=E.iniciar(e,'memoria').tid;T('Começar reserva, não gasta',e.jog===2&&e.tent[t].st==='reservada');const a=E.concluir(e,t,'1113'),b=E.objetivo(e,t,'1113');
+    T('Partida + objetivo pagam o anunciado (3 + 2 = 5)',a.pago===3&&b.pago===2&&e.sementes===5,'pagou '+e.sementes);T('A jogada é gasta uma vez, ao concluir',e.jog===1,'jogadas '+e.jog)}
+  ['1417','adulto'].forEach(fx=>{const e=novo(),t=E.iniciar(e,'memoria').tid;E.concluir(e,t,fx);E.objetivo(e,t,fx);T(`${fx} paga 2 + 2 = 4`,e.sementes===4,'pagou '+e.sementes)});
+  {const e=novo(),t=E.iniciar(e,'memoria').tid;E.concluir(e,t,'57');const x=E.concluir(e,t,'57');E.objetivo(e,t,'57');const y=E.objetivo(e,t,'57');
+    T('Concluir duas vezes a mesma tentativa paga uma vez só',x.repetido&&y.repetido&&e.sementes===5&&e.jog===1,'sementes '+e.sementes)}
+  {const e=novo(),t=E.iniciar(e,'memoria').tid,j0=e.jog,e2=rec(e),r=E.iniciar(e2,'memoria');
+    T('Recarregar no meio retoma a mesma tentativa, sem reservar outra',r.retomada&&r.tid===t&&e2.jog===j0&&Object.keys(e2.tent).length===1,'tid '+r.tid);
+    E.concluir(e2,t,'1113');const e3=rec(e2),z=E.concluir(e3,t,'1113');T('Recarregar depois de concluir não paga de novo',z.pago===0&&e3.sementes===3&&e3.jog===j0-1,'sementes '+e3.sementes)}
+  {const e=novo(),t=E.iniciar(e,'memoria').tid;E.sair(e,t);const x=E.concluir(e,t,'1113');T('Sair devolve a jogada e não paga nada',e.jog===2&&e.sementes===0&&x.pago===0);
+    const f=novo(),u=E.iniciar(f,'memoria').tid;E.concluir(f,u,'1113');T('Abandonar nunca rende mais que concluir',e.sementes<=f.sementes,e.sementes+' ≤ '+f.sementes)}
+  {const a=novo(),ta=E.iniciar(a,'memoria').tid;E.concluir(a,ta,'1113');E.objetivo(a,ta,'1113');const b=novo(),tb=E.iniciar(b,'memoria').tid;E.concluir(b,tb,'1113');E.objetivo(b,tb,'1113');
+    T('Objetivo com dica paga o mesmo que sem dica',a.sementes===b.sementes)}
+  {const e=novo(0),r=E.iniciar(e,'memoria');T('Sem jogada, não começa (nem por relógio)',r.erro&&!Object.keys(e.tent).length)}
+  {const e=novo(),r=E.iniciar(e,'blocos');T('Jogo "em breve" não reserva jogada e não paga',r.demo&&!r.tid&&e.jog===2&&e.sementes===0)}
+  {let ok=true;['blocos','mercado','caca','potes','jardim','cofre','oficina'].forEach(id=>{if(E.jogavel(id))ok=false});T('Só a Memória é jogável nesta versão',ok&&E.jogavel('memoria'))}
+  {const e=novo(50);for(let i=0;i<10;i++){const t=E.iniciar(e,'memoria').tid;E.concluir(e,t,'1113');E.objetivo(e,t,'1113')}T('Teto por semana do jogo: até 25 (11–13)',e.sementes===25,'pagou '+e.sementes)}
+  ['1417','adulto'].forEach(fx=>{const e=novo(50);for(let i=0;i<10;i++){const t=E.iniciar(e,'memoria').tid;E.concluir(e,t,fx);E.objetivo(e,t,fx)}T(`Teto por semana do jogo: até 20 (${fx})`,e.sementes===20&&e.ganhoSem[6]===20,'pagou '+e.sementes)});
+  {const e=novo(50);for(let i=0;i<10;i++){const t=E.iniciar(e,'memoria').tid;E.concluir(e,t,'1417');E.objetivo(e,t,'1417')}e.semana=7;const t=E.iniciar(e,'memoria').tid;const x=E.concluir(e,t,'1417');T('O teto é por semana: na semana seguinte volta a pagar',x.pago===2,'pagou '+x.pago)}
+  {const a=JSON.stringify(arranjoMemoriaF('1113',3,6)),b=JSON.stringify(arranjoMemoriaF('1113',3,6)),c=JSON.stringify(arranjoMemoriaF('1113',4,6));T('Memória: mesma fase, mesmo arranjo',a===b);T('Memória: fase seguinte, arranjo diferente',a!==c);
+    const p=arranjoMemoriaF('57',2,4),k={};p.forEach(x=>k[x.t+x.i]=1);T('Memória: o arranjo tem todas as cartas, uma vez cada',Object.keys(k).length===8)}
+  T('Memória: o arranjo não usa Math.random',String(arranjoMemoriaF).indexOf('Math.random')<0&&String(geradorF).indexOf('Math.random')<0);
+  T('Partida não dá Estrelas (0)',String(ECO_F.concluir).indexOf('estrelas')<0&&String(ECO_F.objetivo).indexOf('estrelas')<0&&String(concluirF).indexOf('estrelas')<0);
+  T('Prêmio entra por receber() (o caminho do jogo), sem saldo paralelo',/receber\(/.test(String(concluirF))&&/receber\(/.test(String(ACT.jfResp)));
+  {const e=novo(4);e.jog=4;const x=Math.max(0,Math.min(3,JOG_TETO_JOGADAS-e.jog));T('Teto de 5 jogadas',x===1&&JOG_TETO_JOGADAS===5)}
+  // v5.1 (adesão): bater a meta do dia dá +1 jogada, uma vez por dia, até o teto, com a causa escrita
+  {const sv=[S.fj,S.metaLicOk,S.metaLic,S.ev];try{S.fj=null;const e0=carteiraF();e0.jog=2;S.metaLicOk=0;S.metaLic=1;S.ev=[[dayAbs(),10,'licao','x1']];const a=JOG.saldo();metaDiaBateu();const b=JOG.saldo();metaDiaBateu();const c=JOG.saldo();
+    T('Meta do dia batida: +1 jogada uma vez por dia (não repete na mesma data)',b===a+1&&c===b,[a,b,c].join(','));
+    T('Meta do dia: a causa vem escrita como as outras',TXT_CAUSA.meta==='você bateu a meta de hoje'&&carteiraF().causas.some(x=>x.c==='meta'&&x.n===1));
+    S.metaLicOk=0;carteiraF().jog=JOG_TETO_JOGADAS;metaDiaBateu();T('Meta do dia: com 5 guardadas, o máximo vale (não passa de 5)',JOG.saldo()===JOG_TETO_JOGADAS)}finally{S.fj=sv[0];S.metaLicOk=sv[1];S.metaLic=sv[2];S.ev=sv[3]}}
+  // grupos de pares: 5–7 com 4; os outros com 6; t e a com os textos aprovados; cada par tem palavra e texto
+  const nPares={p:4,m:6,g:6,t:6,a:6};Object.keys(nPares).forEach(g=>T(`Grupo ${g}: ${nPares[g]} pares completos`,PARES_F[g].length===nPares[g]&&PARES_F[g].every(x=>x[0]&&x[2])&&!!OBJ_MEM_F[g]&&OBJ_MEM_F[g].ops.length>=2&&OBJ_MEM_F[g].ok<OBJ_MEM_F[g].ops.length,''));
+  T('Grupo t (14–17): os 6 termos do parecer',PARES_F.t.map(x=>x[0]).join('|')==='Rotativo|CET|Líquido|Liquidez|Score|Juros compostos'&&OBJ_MEM_F.t.q==='Quem paga só o mínimo da fatura entra em quê?'&&OBJ_MEM_F.t.ops[OBJ_MEM_F.t.ok]==='No rotativo, com juros altos'&&OBJ_MEM_F.t.dica==='Pense no que acontece com o resto da fatura.');
+  T('Grupo a (adulto): os 6 termos do parecer',PARES_F.a.map(x=>x[0]).join('|')==='CDI|FGC|Portabilidade|IOF|Reserva de emergência|Inflação'&&OBJ_MEM_F.a.q==='Onde a reserva de emergência fica melhor?'&&OBJ_MEM_F.a.ops[OBJ_MEM_F.a.ok]==='Onde dá para sacar no mesmo dia, com risco baixo'&&OBJ_MEM_F.a.dica==='O imprevisto não espera a data da aplicação.');
+  T('Cada faixa tem o seu grupo (57 p, 810 m, 1113 g, 1417 t, adulto a)',GRUPO_MEM_F['57']==='p'&&GRUPO_MEM_F['810']==='m'&&GRUPO_MEM_F['1113']==='g'&&GRUPO_MEM_F['1417']==='t'&&GRUPO_MEM_F.adulto==='a');
+  T('Arranjo de 6 pares (t e a): 12 cartas, uma vez cada',(()=>{const p=arranjoMemoriaF('adulto',1,6),k={};p.forEach(x=>k[x.t+x.i]=1);return p.length===12&&Object.keys(k).length===12})());
+  {const e=novo(2);e.ganhoSem[6]=20;const t=E.iniciar(e,'memoria').tid,a=E.concluir(e,t,'1417'),b=E.objetivo(e,t,'1417');T('Teto cheio: a partida gasta a jogada como antes e paga 0',a.pago===0&&b.pago===0&&e.jog===1&&e.sementes===0,JSON.stringify([a,b,e.jog]))}
+  {const e=novo(),t=E.iniciar(e,'memoria').tid;E.concluir(e,t,'1113');const e2=rec(e),a=E.objetivo(e2,t,'1113'),b=E.objetivo(e2,t,'1113');T('Objetivo que ficou para trás paga 2 uma vez só',a.pago===2&&b.pago===0&&e2.sementes===5)}
+  ['57','810','1113','1417','adulto'].forEach(fx=>{const g=GRUPO_MEM_F[fx],a=objMemF(g,2,fx),b=objMemF(g,2,fx),o=OBJ_MEM_F[g];
+    T(`Objetivo ${fx}: mesma fase, mesma ordem; a opção certa e a dica seguem as mesmas`,JSON.stringify(a)===JSON.stringify(b)&&a.ops[a.ok]===o.ops[o.ok]&&a.dica===o.dica&&[...a.ops].sort().join('|')===[...o.ops].sort().join('|'));
+    T(`Objetivo ${fx}: a certa não fica sempre em 1º nas fases 1 a 4`,[1,2,3,4].some(f=>objMemF(g,f,fx).ok!==0),[1,2,3,4].map(f=>objMemF(g,f,fx).ok).join(','))});
+  T('Objetivo: a ordem não usa Math.random',String(objMemF).indexOf('Math.random')<0);
+  return R};
+
+/* ---------- telas de teste (tools/testar-layout.mjs --telas memoria-inicio,...) ---------- */
+function prepararJogoF(jog){document.querySelectorAll('#jogo-f').forEach(x=>x.remove());MP=null;const velho=fjDoAparelho();S.fj=ECO_F.garante({jog,ep:((velho&&velho.ep)||0)+1,rev:((velho&&velho.rev)||0)+5,causas:[],fases:{},bv:1,semana:S.week});save();TAB='trilha';render()}
+Object.assign(window.__telaF=window.__telaF||{},{
+  'memoria-ficha':async()=>{prepararJogoF(2);ACT.jogoF({j:'memoria'})},
+  'memoria-inicio':async()=>{prepararJogoF(2);const r=fjMuda(e=>ECO_F.iniciar(e,'memoria'));abrirMemoria(r.tid)},
+  'memoria-meio':async()=>{prepararJogoF(2);const r=fjMuda(e=>ECO_F.iniciar(e,'memoria'));abrirMemoria(r.tid);MP.achados=[0,1];MP.errSeq=2;ajudaF();const k=MP.cartas.findIndex(c=>c.i===2&&c.t==='t');MP.viradas=[k];desenharJogo()},
+  'memoria-festa':async()=>{prepararJogoF(2);const r=fjMuda(e=>ECO_F.iniciar(e,'memoria'));abrirMemoria(r.tid);MP.achados=MP.pares.map((_,i)=>i);concluirF()},
+  'memoria-objetivo':async()=>{await __telaF['memoria-festa']();MP.etapa='objetivo';MP.resp=(objMemF(MP.g,MP.fase).ok+1)%objMemF(MP.g,MP.fase).ops.length;desenharJogo()},
+  'memoria-premio':async()=>{await __telaF['memoria-festa']();ACT.jfResp({i:objMemF(MP.g,MP.fase).ok});MP.etapa='premio';desenharJogo()},
+  'sem-jogadas':async()=>{prepararJogoF(0);ACT.jogoF({j:'memoria'})},
+  'sem-jogadas-casa':async()=>{prepararJogoF(0)},
+  'retomada':async()=>{prepararJogoF(2);const r=fjMuda(e=>ECO_F.iniciar(e,'memoria'));abrirMemoria(r.tid);MP.achados=[0];progSalva();document.getElementById('jogo-f').remove();MP=null;document.body.classList.remove('em-jogo');render();ACT.jogoF({j:'memoria'})}
+});
+
+// a carteira existe desde a abertura (2 jogadas de boas-vindas para quem já tem cadastro)
+try{if(S&&S.faixa)carteiraF()}catch(e){}
+// duas abas: gravar o jogo nunca volta a carteira para trás (se a gravada é mais nova, ela vale)
+try{RAW_F=JSON.stringify(S)}catch(e){}
+{const _s=save;save=function(){try{relerDinheiroF();const d=fjDoAparelho();if(d)fjAdota(d)}catch(e){}const r=_s.apply(this,arguments);try{RAW_F=JSON.stringify(S)}catch(e){}return r}}
+/* Baralho que cresce da Memória (30/11): pares dos Lotes 2, 3 e 4 da Curadoria (curadoria/05-diagnostico/Lote{2,3,4}_pares_Memoria_2026-11-30.md),
+   aprovados pelo Head. Cada par entra no baralho quando a lição "l" é concluída. Gerado por um conversor a partir das tabelas; não edite à mão sem
+   mudar também o arquivo da Curadoria. p = 5–7 (cena + pote), m = 8–10, g = 11–13, t = 14–17, a = adulto. "i" = irmão (não cai na mesma partida). */
+const PARES_LOTES_F={"p":[{"lote":2,"pote":"agora","cena":"Um suco agora","ouvir":"A Bia comprou um suco para beber agora.","l":"p57al2","q":"bia"},
+ {"lote":2,"pote":"reserva","cena":"A mochila rasgou","ouvir":"A mochila do Vinícius rasgou.","l":"p57al2","q":"vinicius"},
+ {"lote":2,"pote":"sonho","cena":"Os patins","ouvir":"O Caio está juntando para os patins.","l":"p57al3","q":"caio"},
+ {"lote":2,"pote":"compartilhar","cena":"Doar um brinquedo","ouvir":"A Mel vai doar um brinquedo.","l":"p57cl3","q":"mel"},
+ {"lote":3,"pote":"agora","cena":"Pipoca no passeio","ouvir":"A Mel comprou pipoca para comer agora.","l":"p57al1","q":"mel"},
+ {"lote":3,"pote":"reserva","cena":"A bola furou","ouvir":"A bola do Caio furou.","l":"p57al1","q":"caio"},
+ {"lote":3,"pote":"sonho","cena":"O quebra-cabeça","ouvir":"A Bia está juntando para o quebra-cabeça.","l":"p57al3","q":"bia"},
+ {"lote":3,"pote":"compartilhar","cena":"Ajudar o cachorrinho","ouvir":"O Tiko ajuda um cachorrinho com fome.","l":"p57cl3","q":"tiko"}],"m":[{"lote":2,"p":"Orçamento","d":"Plano do que entra e do que sai","l":"u3l1","q":"mel","i":null},
+ {"lote":2,"p":"Desconto","d":"Um pedaço a menos no preço","l":"n7al2","q":"caio","i":null},
+ {"lote":2,"p":"Propaganda","d":"Quer que você compre","l":"n7al1","q":"tiko","i":null},
+ {"lote":2,"p":"Senha","d":"Não se passa para ninguém","l":"u6l1","q":"mel","i":null},
+ {"lote":2,"p":"Pix","d":"Dinheiro de verdade que sai na hora","l":"p810al1","q":"natty","i":null},
+ {"lote":2,"p":"Comparar","d":"Ver o preço em mais de um lugar","l":"n7al2","q":"leticia","i":null},
+ {"lote":3,"p":"Saldo","d":"O dinheiro que ainda está na conta","l":"p810al2","q":"vinicius","i":null},
+ {"lote":3,"p":"Débito","d":"Cartão que tira da conta na hora","l":"u6l2","q":"rodrigo","i":"Pix"},
+ {"lote":3,"p":"Gasto invisível","d":"Gasto que a gente nem percebe que fez","l":"p810al3","q":"natty","i":null},
+ {"lote":3,"p":"Imposto","d":"Parte do preço que vai para o governo","l":"n9bl1","q":"tiko","i":null},
+ {"lote":3,"p":"Nota fiscal","d":"Prova de que você comprou algo","l":"n7bl2","q":"mel","i":null},
+ {"lote":3,"p":"Receita","d":"Tudo o que entrou com as vendas","l":"n8cl1","q":"caio","i":"Lucro"},
+ {"lote":3,"p":"Lucro","d":"O que sobra das vendas depois dos custos","l":"n8cl1","q":"bia","i":"Receita"},
+ {"lote":3,"p":"Compra por impulso","d":"Comprar na hora, sem pensar","l":"c4l1","q":"vinicius","i":null},
+ {"lote":3,"p":"Necessidade","d":"Algo de que você precisa, como comida e escola","l":"u1l1","q":"mel","i":null},
+ {"lote":3,"p":"Abrir mão","d":"Ficar sem uma coisa para ter outra","l":"u1l2","q":"bia","i":null},
+ {"lote":3,"p":"Caixa surpresa","d":"Você paga sem saber o que vem dentro","l":"n7cl1","q":"leticia","i":null},
+ {"lote":3,"p":"Serviço público","d":"Serviço de todos, como escola e posto de saúde","l":"n9al1","q":"rodrigo","i":null}],"g":[{"lote":2,"p":"Fatura","d":"A conta do cartão do mês","l":"n10bl1","q":"leticia","i":null},
+ {"lote":2,"p":"Inflação","d":"Preços subindo, o dinheiro comprando menos","l":"n11al1","q":"bia","i":null},
+ {"lote":2,"p":"Custo de oportunidade","d":"O que você deixa de ter quando escolhe","l":"u1l4","q":"caio","i":null},
+ {"lote":2,"p":"Golpe","d":"Pedido falso para levar seu dinheiro ou seus dados","l":"u6l1","q":"vinicius","i":null},
+ {"lote":2,"p":"Garantia","d":"Direito de trocar ou consertar o que veio com defeito","l":"n7bl1","q":"tiko","i":null},
+ {"lote":2,"p":"Meta","d":"Quanto juntar e até quando","l":"u2l1","q":"mel","i":null},
+ {"lote":3,"p":"Cartão de crédito","d":"Compra agora e paga tudo na fatura, depois","l":"n10al1","q":"rodrigo","i":"Fatura"},
+ {"lote":3,"p":"Moeda de jogo","d":"Moeda virtual que se compra com dinheiro de verdade","l":"n7cl1","q":"tiko","i":null},
+ {"lote":3,"p":"Score","d":"Pontuação de quem costuma pagar as contas em dia","l":"n10cl1","q":"vinicius","i":null},
+ {"lote":3,"p":"À vista","d":"Pagar o valor todo de uma vez","l":"u5l1","q":"natty","i":null},
+ {"lote":3,"p":"Dívida","d":"Dinheiro que você deve e precisa pagar","l":"u5l1","q":"caio","i":"Juros"},
+ {"lote":3,"p":"Renda ativa","d":"Dinheiro que vem do seu trabalho","l":"c1l1","q":"caio","i":null},
+ {"lote":3,"p":"Patrimônio","d":"Tudo o que é seu, menos o que você deve","l":"c11l1","q":"rodrigo","i":null},
+ {"lote":3,"p":"Risco","d":"Chance de o resultado ser pior do que o esperado","l":"c11l2","q":"mel","i":null},
+ {"lote":3,"p":"Preço por unidade","d":"O preço dividido pela quantidade que vem","l":"c3l1","q":"mel","i":null},
+ {"lote":3,"p":"Arrependimento","d":"Direito de desistir de compra feita fora da loja","l":"n7bl1","q":"vinicius","i":"Garantia"},
+ {"lote":3,"p":"Prioridade","d":"O que vem primeiro quando não dá para tudo","l":"c16l1","q":"tiko","i":null},
+ {"lote":3,"p":"Empreender","d":"Criar um negócio que resolve um problema","l":"c12l1","q":"leticia","i":null}],"t":[{"lote":2,"p":"Salário bruto","d":"O valor combinado no contrato, antes dos descontos","l":"n8bl1","q":"leticia","i":null},
+ {"lote":2,"p":"FGTS","d":"Depósito mensal da empresa para quem tem carteira assinada","l":"n8bl2","q":"vinicius","i":null},
+ {"lote":2,"p":"INSS","d":"Contribuição que dá direito a aposentadoria e benefícios","l":"n13bl1","q":"tiko","i":null},
+ {"lote":2,"p":"MEI","d":"Jeito simples de formalizar um pequeno negócio, com CNPJ","l":"n8cl2","q":"vinicius","i":null},
+ {"lote":2,"p":"Diversificação","d":"Não colocar todo o dinheiro num lugar só","l":"n12bl2","q":"caio","i":null},
+ {"lote":2,"p":"Imposto de Renda","d":"Imposto sobre a renda: rendas maiores pagam porcentagem maior","l":"n9cl2","q":"leticia","i":null},
+ {"lote":4,"p":"Ação","d":"Pedacinho de uma empresa que se compra na bolsa","l":"n12al1","q":"vinicius","i":null},
+ {"lote":4,"p":"Fundo imobiliário","d":"Fundo ligado a imóveis que divide os rendimentos","l":"n12bl1","q":"caio","i":null},
+ {"lote":4,"p":"Seguro","d":"Muitos pagam pouco para cobrir o grande prejuízo de alguns","l":"n13al1","q":"vinicius","i":null},
+ {"lote":4,"p":"Lucro","d":"O que sobra da venda depois de pagar os custos","l":"n8cl1","q":"caio","i":null},
+ {"lote":4,"p":"Patrimônio","d":"O que é seu, menos o que você deve","l":"c11l1","q":"tiko","i":null},
+ {"lote":4,"p":"Extrato","d":"Lista do que entrou e saiu da conta","l":"u6l2","q":"vinicius","i":null},
+ {"lote":4,"p":"Falso desconto","d":"Preço que sobe antes da promoção, para parecer desconto","l":"n7al2","q":"leticia","i":null},
+ {"lote":4,"p":"13º salário","d":"Um salário a mais por ano, para quem tem carteira assinada","l":"n8bl2","q":"leticia","i":null},
+ {"lote":4,"p":"Título público","d":"Papel em que você empresta dinheiro ao governo","l":"n11bl1","q":"natty","i":null},
+ {"lote":4,"p":"Renegociar","d":"Combinar com quem você deve um jeito novo de pagar","l":"n10cl2","q":"tiko","i":null},
+ {"lote":4,"p":"Renda passiva","d":"Renda que vem do que você já tem, como aluguel ou juros","l":"c1l1","q":"natty","i":null},
+ {"lote":4,"p":"Renda variável","d":"Rendimento que muda e não é combinado no começo","l":"n12al2","q":"leticia","i":null}],"a":[{"lote":2,"p":"Selic","d":"A taxa básica de juros do país, definida pelo Banco Central","l":"n11al2","q":"rodrigo","i":null},
+ {"lote":2,"p":"IPCA","d":"O índice oficial da inflação no Brasil, calculado pelo IBGE","l":"n11al1","q":"natty","i":null},
+ {"lote":2,"p":"Juros reais","d":"O rendimento que sobra depois de descontar a inflação","l":"n11al1","q":"rodrigo","i":null},
+ {"lote":2,"p":"Renda fixa","d":"Investimento com a regra do rendimento combinada no começo","l":"n11bl1","q":"natty","i":null},
+ {"lote":2,"p":"Taxa de administração","d":"Custo anual cobrado sobre o valor guardado num fundo ou plano","l":"n12bl1","q":"rodrigo","i":null},
+ {"lote":2,"p":"Previdência privada","d":"Plano para juntar dinheiro para a aposentadoria","l":"n13bl2","q":"natty","i":null},
+ {"lote":4,"p":"Dividendos","d":"Parte do lucro da empresa dividida com os sócios","l":"n12al1","q":"natty","i":null},
+ {"lote":4,"p":"ETF","d":"Fundo negociado na bolsa que segue um índice","l":"n12bl1","q":"rodrigo","i":null},
+ {"lote":4,"p":"Franquia","d":"Parte do prejuízo que fica por sua conta no seguro","l":"n13al1","q":"rodrigo","i":null},
+ {"lote":4,"p":"SAC","d":"Financiamento com parcelas que começam maiores e diminuem","l":"n14al1","q":"rodrigo","i":null},
+ {"lote":4,"p":"Pirâmide financeira","d":"Esquema que paga os antigos com o dinheiro dos novos","l":"n12cl2","q":"rodrigo","i":null},
+ {"lote":4,"p":"Corretora","d":"Empresa que leva suas ordens de compra e venda à bolsa","l":"n12al1","q":"rodrigo","i":null},
+ {"lote":4,"p":"Testamento","d":"Documento em que você diz como dividir parte dos seus bens","l":"n16bl2","q":"rodrigo","i":"Inventário"},
+ {"lote":4,"p":"Tabela regressiva","d":"Imposto que cai quanto mais tempo o dinheiro fica investido","l":"n13bl2","q":"natty","i":null},
+ {"lote":4,"p":"Inventário","d":"Processo que lista e divide os bens de quem morreu","l":"n16cl2","q":"natty","i":"Testamento"},
+ {"lote":4,"p":"Renegociação","d":"Novo acordo com quem você deve, com outras condições","l":"n10cl2","q":"natty","i":null},
+ {"lote":4,"p":"CET","d":"Custo total do crédito, com juros, taxas e tarifas","l":"n10bl2","q":"natty","i":null},
+ {"lote":4,"p":"Independência financeira","d":"Quando o que você construiu rende o bastante para seus gastos","l":"n15al1","q":"natty","i":null}]};
+// irmãos do Lote 2 que não estavam nas tabelas (Head e Curadoria, 30/11): nunca na mesma partida
+const IRMAOS_EXTRA_F={a:[['IPCA','Inflação'],['Selic','CDI']]};
+const ETAPA_MAX_F=3; // no máximo 3 pares da mesma etapa da trilha por partida (Head, 30/11)
+
+/* ---------- baralho: o que está liberado para o jogador ---------- */
+// par = {k (chave única), p (palavra ou pote), pote, d (definição), cena, ouvir, l (lição que libera; null = desde o início), i (irmão), etapa}
+function paresBaseF(g){return (PARES_F[g]||[]).map(x=>{const t=g==='p'&&typeof TXT_MEM57_F!=='undefined'?TXT_MEM57_F[x[1]]||{}:{};
+  return {k:g+':'+(g==='p'?(t.cena||x[0]):x[0]),p:x[0],pote:x[1]||'',d:x[2],cena:t.cena||'',ouvir:t.ouvirCena||'',l:null,i:null,base:true}})}
+function paresExtraF(g){return (PARES_LOTES_F[g]||[]).map(x=>g==='p'
+  ?{k:'p:'+x.cena,p:({agora:'Agora',reserva:'Reserva',sonho:'Sonho',compartilhar:'Compartilhar'})[x.pote]||x.pote,pote:x.pote,d:'',cena:x.cena,ouvir:x.ouvir,l:x.l,i:null}
+  :{k:g+':'+x.p,p:x.p,pote:'',d:x.d,l:x.l,i:x.i||null})}
+const licaoFeitaF=l=>!l||!!(S.done&&S.done[l]);
+function baralhoMemF(g){return paresBaseF(g).concat(paresExtraF(g).filter(x=>licaoFeitaF(x.l)))}
+function etapaDeF(l){if(!l)return 'base';const u=l.replace(/l\d+$/,'');
+  try{const T=(typeof TRILHAS_FAIXA!=='undefined'&&TRILHAS_FAIXA[faixa().id])||[];const i=T.findIndex(e=>(e.unidades||[]).includes(u));if(i>=0)return 'e'+i}catch(e){}
+  return 'u:'+u}
+function irmaosF(g,a,b){if(a.i&&a.i===b.p||b.i&&b.i===a.p)return true;return (IRMAOS_EXTRA_F[g]||[]).some(([x,y])=>(a.p===x&&b.p===y)||(a.p===y&&b.p===x))}
+const memDeckF=()=>{S.memDeck=S.memDeck||{vistos:{},erros:{}};S.memDeck.vistos=S.memDeck.vistos||{};S.memDeck.erros=S.memDeck.erros||{};return S.memDeck};
+
+/* ---------- escolha dos pares da partida: fixa por faixa e fase (sem sorteio; regra 4) ----------
+   Prioridade: pares novos (nunca vistos) → os que o jogador mais errou → rodízio fixo pela fase.
+   Restrições: 5–7 = um par por pote (4 pares); irmãos nunca juntos; no máximo ETAPA_MAX_F pares da mesma etapa. */
+function escolherParesF(g,fase,fx){const n=g==='p'?4:6,dk=memDeckF(),todos=baralhoMemF(g);
+  const r=geradorF(sementeF((fx||idadeDaFaixa())+':baralho:'+fase)),ordem=todos.map((x,j)=>({x,j,s:r()}));
+  const novo=x=>!dk.vistos[x.k],err=x=>dk.erros[x.k]||0;
+  ordem.sort((A,B)=>(novo(B.x)-novo(A.x))||(err(B.x)-err(A.x))||(A.s-B.s));
+  const esc=[],porEtapa={};
+  const tenta=(estrito)=>{for(const {x} of ordem){if(esc.length>=n)break;if(esc.includes(x))continue;
+    if(g==='p'&&esc.some(y=>y.pote===x.pote))continue;
+    if(esc.some(y=>irmaosF(g,x,y)))continue;
+    const e=etapaDeF(x.l);if(estrito&&e!=='base'&&(porEtapa[e]||0)>=ETAPA_MAX_F)continue;
+    esc.push(x);porEtapa[e]=(porEtapa[e]||0)+1}};
+  tenta(true);if(esc.length<n)tenta(false); // se o limite de etapa deixar a partida curta, completa sem ele (nunca fica sem cartas)
+  return esc.slice(0,n)}
+
+/* ---------- ligação com a partida (64-memoria.js) ---------- */
+// pares no formato da partida: [palavra, pote, definição] com k, cena, ouvir e l como propriedades
+const comoParF=x=>Object.assign([x.p,x.pote,x.d],{k:x.k,cena:x.cena||'',ouvir:x.ouvir||'',l:x.l});
+function paresDaPartidaF(g,fase,ks){
+  // recarga no meio da partida: as mesmas cartas (pelas chaves guardadas); se alguma não existir mais, escolhe de novo
+  if(ks&&ks.length){const todos=baralhoMemF(g).concat(paresExtraF(g)),m=ks.map(k=>todos.find(x=>x.k===k));if(m.every(Boolean))return m.map(comoParF)}
+  return escolherParesF(g,fase).map(comoParF)}
+const ehNovaF=p=>!!p&&!!p.k&&!memDeckF().vistos[p.k]&&!!p.l; // os pares do começo (sem lição) não ganham o selo
+function marcarVistosF(ps){const d=memDeckF();(ps||[]).forEach(p=>{if(p&&p.k)d.vistos[p.k]=1})}
+function marcarErroF(...ps){const d=memDeckF();ps.forEach(p=>{if(p&&p.k)d.erros[p.k]=Math.min(9,(d.erros[p.k]||0)+1)})}
+
+/* ---------- testes do baralho (entram em window.__testesF, que o tools/testar-memoria.mjs exige verde) ---------- */
+{const _t=window.__testesF;window.__testesF=function(){const R=_t?_t():[];const T=(nome,ok,det)=>R.push({nome,ok:!!ok,det:det||''});
+  const S0=S;try{
+    S=Object.assign({},fresh(),{faixa:'8-10',done:{}});
+    T('Baralho: 108 pares no total (Lotes 1 a 4)',['p','m','g','t','a'].reduce((a,g)=>a+paresBaseF(g).length+paresExtraF(g).length,0)===108);
+    T('Baralho: sem lição feita, só os pares do começo (4 na 5–7, 6 nas outras)',baralhoMemF('p').length===4&&['m','g','t','a'].every(g=>baralhoMemF(g).length===6));
+    const ex=paresExtraF('m')[0];S.done[ex.l]=true;T('Baralho: concluir a lição libera o par dela',baralhoMemF('m').some(x=>x.k===ex.k),ex.k);
+    ['p','m','g','t','a'].forEach(g=>paresExtraF(g).forEach(x=>{if(x.l)S.done[x.l]=true}));
+    T('Baralho: com tudo liberado, 12 pares na 5–7 e 24 em cada outra faixa',baralhoMemF('p').length===12&&['m','g','t','a'].every(g=>baralhoMemF(g).length===24));
+    const a1=escolherParesF('a',3,'adulto').map(x=>x.k).join('|'),a2=escolherParesF('a',3,'adulto').map(x=>x.k).join('|');T('Partida: mesma faixa e fase = mesmos pares (sem sorteio)',a1===a2);
+    let ok57=true,okIrm=true,okEt=true,okN=true;
+    for(let f=1;f<=40;f++){for(const g of ['p','m','g','t','a']){const e=escolherParesF(g,f,g);if(e.length!==(g==='p'?4:6))okN=false;
+      if(g==='p'&&new Set(e.map(x=>x.pote)).size!==4)ok57=false;
+      for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++)if(irmaosF(g,e[i],e[j]))okIrm=false;
+      const c={};e.forEach(x=>{const k=etapaDeF(x.l);if(k!=='base')c[k]=(c[k]||0)+1});if(Object.values(c).some(v=>v>ETAPA_MAX_F))okEt=false}}
+    T('Partida: 4 pares na 5–7 e 6 nas outras, em 40 fases',okN);T('Partida 5–7: um par de cada pote, sempre',ok57);
+    T('Partida: irmãos nunca juntos (IPCA–Inflação, Selic–CDI e os marcados)',okIrm);T('Partida: no máximo 3 pares da mesma etapa',okEt);
+    const d=memDeckF();d.vistos={};const n1=escolherParesF('m',5,'810');T('Partida: os pares novos vêm primeiro',n1.filter(x=>x.l).length>=4,n1.map(x=>x.p).join(','));
+    marcarVistosF(n1.map(comoParF));const n2=escolherParesF('m',5,'810');T('Partida: depois de vistos, entram outros novos',n2.some(x=>!n1.find(y=>y.k===x.k)));
+    const kk=n2.map(x=>x.k);T('Recarga: as chaves guardadas devolvem as mesmas cartas',paresDaPartidaF('m',99,kk).map(p=>p.k).join('|')===kk.join('|'));
+    T('Baralho: nada aqui mexe em Sementes, Estrelas ou jogadas',!JSON.stringify(S.memDeck).match(/semente|estrela|jog/i));
+  }catch(e){T('Baralho: erro inesperado',false,String(e&&e.message||e))}finally{S=S0}
+  return R}}
+/* v5.0 (passo 2 do desenho do Head, 29/11): SEQUENCIA DE DIAS.
+   - Um dia entra so com 1 tarefa de aprender feita nele: licao ou revisao (eventos 'licao'/'treino') ou objetivo de fase da Memoria
+     (evento 'memoria' com ref 'objetivo:...'). Abrir o jogo nao conta.
+   - Ate 2 pausas gratis, que voltam a 2 toda semana. Um dia sem tarefa gasta 1 pausa sozinha (primeiro a gratis, depois a comprada).
+   - Mais de 2 semanas sem abrir: a sequencia fica guardada, nao zera. Se acabar: volta a 0, o recorde fica, nada mais muda.
+   - Marcos (ver SEQ_PREMIO_MARCO): selo de colecao em S.seq.selos + Sementes (recompensas de constancia, 30/11).
+   - So aparece junto do Ritmo da Semana (que fica). 8+: texto; 5-7: plantinha com uma folha por dia, sem numero.
+   - Sem lembrete, sem notificacao, sem contagem de horas. Avisos: toast curto, nunca janela, nunca durante licao/resultado.
+   O calculo e deterministico a partir dos dias com tarefa (S.ev) e do dia absoluto; S.seq = {n,recorde,pausas,semanaPausas,ultimoDia,visto,selos,av}.
+   Entra em ESTADO_SOBE ('seq'). */
+/* Recompensas de constancia (Rodrigo, 30/11): valores fixos, tudo aqui para recalibrar. Nada aleatorio; so tarefa de aprender paga.
+   - Premio do dia: SEQ_PREMIO_DIA Sementes, 1 vez por dia, na hora em que a sequencia avanca (nunca retroativo, nunca em dia coberto por pausa).
+   - Marcos: Sementes + selo, 1 vez na vida (S.seq.pagos). Marcos que ja estavam em S.seq.selos antes desta versao nao pagam.
+   - Pausa comprada: SEQ_PAUSA_PRECO Sementes do pote Agora (como a Loja), guarda ate SEQ_PAUSA_MAX (S.seq.extras), so 8+. Gasta depois da pausa gratis. */
+const SEQ_PREMIO_DIA=2, SEQ_PREMIO_MARCO={7:10,14:15,30:30,50:40,100:75,365:150}, SEQ_PAUSA_PRECO=10, SEQ_PAUSA_MAX=2;
+const SEQ_MARCOS=Object.keys(SEQ_PREMIO_MARCO).map(Number), SEQ_PAUSAS=2, SEQ_AUSENCIA_DIAS=14;
+// textos finais da Curadoria (30/11)
+const TXT_SEQ_PREMIO_F={
+  dia:{a:n=>`Lição feita! Sequência de ${n} ${n===1?'dia':'dias'}: +${SEQ_PREMIO_DIA} Sementes.`,c:()=>`Você aprendeu hoje, e sua plantinha ganhou uma folha: +${SEQ_PREMIO_DIA} Sementes!`},
+  marco:{a:(n,v)=>`${n} dias aprendendo! +${v} Sementes e selo novo na coleção.`,c:(n,v)=>`Sua plantinha cresceu muito! +${v} Sementes e figurinha nova.`},
+  botao:`Guardar uma pausa · ${SEQ_PAUSA_PRECO} Sementes`,
+  confirma:`Guardar 1 pausa por ${SEQ_PAUSA_PRECO} Sementes do pote Agora? Ela cobre um dia sem lição.`,
+  sim:'Guardar',nao:'Agora não',
+  guardada:k=>`Pausa guardada. Agora você tem ${k}.`,
+  falta:'Por enquanto, o Agora não tem Sementes para esta pausa.',
+  limite:'Você já guardou 2 pausas. Dá para guardar outra depois de usar uma.'
+};
+const TXT_SEQ={
+  cartao:(n,m)=>`Sequência: ${n} ${n===1?'dia':'dias'} · Ritmo: ${m} ${m===1?'semana':'semanas'}`,
+  pausa:{a:'Ontem foi dia de pausa. Sua sequência continua.',c:'Sua plantinha descansou ontem e continua bem.'},
+  recomeco:{a:r=>'Começa uma sequência nova hoje.'+(r>=2?` Seu recorde é ${r} dias.`:''),c:r=>'Hoje começa uma plantinha nova!'},
+  ausencia:{a:'Sua sequência ficou guardada do jeito que estava enquanto você esteve fora.',c:'Sua plantinha ficou do mesmo jeito enquanto você esteve fora.'},
+  marco:{a:n=>`${n} dias aprendendo! Selo novo na coleção.`,c:n=>'Sua plantinha cresceu muito! Figurinha nova na coleção.'},
+  folha:'Você aprendeu hoje, e sua plantinha ganhou uma folha!'
+};
+const seqCriancinha=()=>S.faixa==='5-7';
+function seqEhTarefa(e){return e[2]==='licao'||e[2]==='treino'||(e[2]==='memoria'&&/^objetivo/.test(String(e[3]||'')))}
+function seqEstado(){
+  if(!S.seq||typeof S.seq!=='object'){
+    const dias=(S.ev||[]).filter(seqEhTarefa).map(e=>e[0]);
+    S.seq={n:0,recorde:0,pausas:SEQ_PAUSAS,semanaPausas:S.week,ultimoDia:dias.length?Math.min(...dias)-1:dayAbs()-1,visto:dayAbs(),selos:[],av:[],extras:0};
+  }
+  const q=S.seq;if(!Array.isArray(q.selos))q.selos=[];if(!Array.isArray(q.av))q.av=[];
+  if(!Array.isArray(q.pagos)){ // 1a vez com recompensas: nada retroativo (marcos ja com selo contam como pagos; hoje ja contado ou com tarefa feita nao paga)
+    q.pagos=q.selos.slice();const hj=dayAbs();if(q.ultimoDia>=hj||(S.ev||[]).some(e=>seqEhTarefa(e)&&e[0]===hj))q.premioDia=hj}
+  if(typeof q.extras!=='number'||q.extras<0)q.extras=0;if(q.extras>SEQ_PAUSA_MAX)q.extras=SEQ_PAUSA_MAX;if(typeof q.premioDia!=='number')q.premioDia=0;
+  ['n','recorde','ultimoDia','visto'].forEach(k=>{if(typeof q[k]!=='number')q[k]=0});if(typeof q.pausas!=='number')q.pausas=SEQ_PAUSAS;if(typeof q.semanaPausas!=='number')q.semanaPausas=S.week;
+  return q}
+// Atualiza a sequência até hoje. Idempotente: só mexe no que ainda não foi contado. Devolve true se mudou algo.
+function seqAtualiza(){
+  if(!S.faixa)return false;
+  const q=seqEstado(),antes=JSON.stringify(q),hojeD=dayAbs(),tarefas=new Set((S.ev||[]).filter(seqEhTarefa).map(e=>e[0])),av=[];
+  // ausência longa: guarda do jeito que estava; o tempo parado não gasta pausa nem zera
+  if(hojeD-q.visto>SEQ_AUSENCIA_DIAS){
+    if(q.n>0)av.push('ausencia');
+    q.ultimoDia=Math.max(q.ultimoDia,hojeD-1);q.pausas=SEQ_PAUSAS;q.semanaPausas=S.week}
+  let usouPausa=false,zerou=false,folha=false,premio=false;
+  for(let d=q.ultimoDia+1;d<=hojeD;d++){
+    const fechado=d<hojeD,fez=tarefas.has(d);
+    if(!fechado&&!fez)break; // hoje ainda aberto, sem tarefa: nada a contar por enquanto
+    const sem=Math.floor((d-1)/7)+1;if(sem!==q.semanaPausas){q.pausas=SEQ_PAUSAS;q.semanaPausas=sem}
+    if(fez){q.n++;if(q.n>q.recorde)q.recorde=q.n;if(d===hojeD)folha=true;
+      const hoje=d===hojeD;
+      if(SEQ_MARCOS.includes(q.n)){
+        if(!q.selos.includes(q.n)){q.selos.push(q.n);try{evento('selo','sequencia:'+q.n)}catch(e){}}
+        if(!q.pagos.includes(q.n)){q.pagos.push(q.n);if(hoje){receber(SEQ_PREMIO_MARCO[q.n],'Sequência: marco '+q.n+' dias');av.push('marco:'+q.n)}}}
+      if(hoje&&q.premioDia!==hojeD){q.premioDia=hojeD;receber(SEQ_PREMIO_DIA,'Sequência: dia '+q.n);premio=true}}
+    else if(q.n>0){if(q.pausas>0){q.pausas--;usouPausa=true}else if(q.extras>0){q.extras--;usouPausa=true}else{q.n=0;zerou=true;usouPausa=false}}
+    q.ultimoDia=d}
+  q.visto=hojeD;
+  if(zerou){av.push('recomeco');q.av=q.av.filter(a=>a!=='pausa')}else if(usouPausa)av.push('pausa');
+  if(premio)av.push('premio');else if(folha&&seqCriancinha())av.push('folha');
+  av.forEach(a=>{if(!q.av.includes(a))q.av.push(a)});if(q.av.length>6)q.av.splice(0,q.av.length-6);
+  const mudou=JSON.stringify(q)!==antes;if(mudou)save();return mudou}
+function seqTexto(a){
+  const c=seqCriancinha(),q=S.seq,t=a.split(':');
+  if(t[0]==='pausa')return c?TXT_SEQ.pausa.c:TXT_SEQ.pausa.a;
+  if(t[0]==='recomeco')return c?TXT_SEQ.recomeco.c(q.recorde):TXT_SEQ.recomeco.a(q.recorde);
+  if(t[0]==='ausencia')return c?TXT_SEQ.ausencia.c:TXT_SEQ.ausencia.a;
+  if(t[0]==='marco')return c?TXT_SEQ_PREMIO_F.marco.c(+t[1],SEQ_PREMIO_MARCO[+t[1]]):TXT_SEQ_PREMIO_F.marco.a(+t[1],SEQ_PREMIO_MARCO[+t[1]]);
+  if(t[0]==='premio')return c?TXT_SEQ_PREMIO_F.dia.c():TXT_SEQ_PREMIO_F.dia.a(q.n);
+  if(t[0]==='folha')return TXT_SEQ.folha;
+  return ''}
+const seqOcupado=()=>!!(document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res')||document.getElementById('jogo-f'));
+// mostra 1 aviso por vez (o mais importante primeiro), só quando nada importante está na tela; o resto espera
+/* v5.1 (adesão): celebração da sequência. No 1º, 3º e 7º dia e nos marcos, em vez do toast, um quadro de ~2,5 s com a semana (7 bolinhas: os últimos 7 dias,
+   feitos marcados) e "N dias de sequência!" (5–7: a plantinha crescendo, sem número). Só quando nada está na tela (nunca na lição); não captura toque; calmo/sem-anim sem movimento. */
+const TXT_SEQ_FESTA={a:n=>n===1?'Primeiro dia da sequência!':`${n} dias de sequência!`,c:()=>'Sua plantinha ganhou uma folha!',sem:'Os últimos 7 dias',semc:'Sua semana'}; // Curadoria 01/12
+function seqFesta(n,v){try{if(document.querySelector('.seq-festa-f'))return false;
+  const hj=dayAbs(),tar=new Set((S.ev||[]).filter(seqEhTarefa).map(e=>e[0])),c=seqCriancinha(),quieto=calmo()||!animOn()||document.body.classList.contains('sem-anim');
+  const dots=[6,5,4,3,2,1,0].map(k=>{const d=hj-k;return `<i class="${tar.has(d)?'on':''}${k===0?' hoje':''}"></i>`}).join('');
+  const o=document.createElement('div');o.className='seq-festa-f'+(quieto?' quieto':'');o.setAttribute('role','status');const tx=c?TXT_SEQ_FESTA.c():TXT_SEQ_FESTA.a(n);o.setAttribute('aria-label',tx+(v?` +${v} Sementes`:''));
+  o.innerHTML=`<div class="seq-festa-caixa">${c?seqPlantinha(n):''}<b>${tx}</b><div class="semana-dots" aria-hidden="true">${dots}</div><small>${c?TXT_SEQ_FESTA.semc:TXT_SEQ_FESTA.sem}</small>${v?`<span class="seq-festa-v">+${v} Sementes</span>`:''}</div>`;
+  document.body.appendChild(o);try{SOM.conquista()}catch(e){}setTimeout(()=>o.remove(),2500);return true}catch(e){return false}}
+function seqMostraAviso(){
+  const q=S.seq;if(!q||!q.av||!q.av.length||seqOcupado())return;
+  const ordem=['marco','recomeco','ausencia','pausa','premio','folha'];
+  q.av.sort((x,y)=>ordem.indexOf(x.split(':')[0])-ordem.indexOf(y.split(':')[0]));
+  const a=q.av.shift(),t=a.split(':');let festa=false;
+  try{if(t[0]==='marco')festa=seqFesta(+t[1],SEQ_PREMIO_MARCO[+t[1]]);else if(t[0]==='premio'&&[1,3].includes(q.n))festa=seqFesta(q.n,SEQ_PREMIO_DIA)}catch(e){}
+  const tx=seqTexto(a);if(tx&&!festa)toast(tx);
+  try{if(!festa){if(t[0]==='premio')bauAnim(SEQ_PREMIO_DIA);else if(t[0]==='marco')bauAnim(SEQ_PREMIO_MARCO[+t[1]])}}catch(e){} // v5.1: baú com o valor fixo, ~1,2 s
+  save()}
+// v5.1 (adesão): o objetivo da fase da Memória dá +1 pausa da Sequência (a mesma que se guarda com Sementes), sem passar do máximo; se estiver cheia, nada (a Memória diz isso)
+function seqGanhaPausa(){try{const q=seqEstado();if(q.extras>=SEQ_PAUSA_MAX)return 'cheio';q.extras++;try{evento('seq_pausa_premio',String(q.extras))}catch(e){}save();return 'sim'}catch(e){return 'nao'}}
+window.seqGanhaPausa=seqGanhaPausa;
+function seqPlantinha(n){
+  const f=Math.min(n,14),passo=70/Math.max(f,6),fol=[];
+  for(let i=0;i<f;i++){const y=(96-i*passo).toFixed(1),lado=i%2?1:-1;fol.push(`<ellipse cx="${40+lado*11}" cy="${y}" rx="9" ry="5" transform="rotate(${lado*-28} ${40+lado*11} ${y})" fill="#12B8BB"/>`)}
+  const topo=f?Math.max(14,96-f*passo):96;
+  return `<svg class="seq-planta" viewBox="0 0 80 110" width="44" height="60" role="img" aria-label="Sua plantinha"><path d="M40 106V${topo.toFixed(1)}" stroke="#09274D" stroke-width="3" stroke-linecap="round" fill="none"/>${fol.join('')}<circle cx="40" cy="${(topo-4).toFixed(1)}" r="5" fill="#FFC12E"/></svg>`}
+// pausa comprada: so 8+; confirmacao simples dentro do proprio cartao (sem janela)
+let seqConfirma=false;
+function seqPausaHTML(){
+  if(seqCriancinha())return '';const q=seqEstado(),T=TXT_SEQ_PREMIO_F;
+  if(q.extras>=SEQ_PAUSA_MAX)return `<p class="seq-lim">${T.limite}</p>`;
+  if(seqConfirma)return `<div class="seq-prot seq-conf"><p>${T.confirma}</p><div class="row"><button class="sbtn pri" data-act="seqSim">${T.sim}</button><button class="sbtn" data-act="seqNao">${T.nao}</button></div></div>`;
+  return `<div class="seq-prot"><button class="sbtn" data-act="seqProteger">${T.botao}</button></div>`}
+ACT.seqProteger=()=>{seqConfirma=true;render()};
+ACT.seqNao=()=>{seqConfirma=false;render()};
+ACT.seqSim=()=>{seqConfirma=false;const q=seqEstado(),T=TXT_SEQ_PREMIO_F;
+  if(seqCriancinha()||q.extras>=SEQ_PAUSA_MAX){render();return}
+  if(S.pots.agora+1e-9<SEQ_PAUSA_PRECO){toast(T.falta);render();return}
+  S.pots.agora-=SEQ_PAUSA_PRECO;q.extras++;try{evento('seq_pausa_comprada',String(q.extras))}catch(e){}save();render();try{tone(true)}catch(e){}toast(T.guardada(q.extras))};
+function seqCartaoHTML(){
+  const q=seqEstado();
+  return seqCriancinha()?`<div class="seq-f seq-c" data-seq="c">${seqPlantinha(q.n)}</div>`:`<p class="seq-f" data-seq="a">${TXT_SEQ.cartao(q.n,S.ritmo||0)}</p>`+seqPausaHTML()}
+{const _r=render;render=function(){seqAtualiza();const out=_r.apply(this,arguments);
+  try{const linha=document.querySelector('.semana-linha');
+    if(S.faixa&&linha&&!linha.nextElementSibling?.classList.contains('seq-f'))linha.insertAdjacentHTML('afterend',seqCartaoHTML())}catch(e){}
+  setTimeout(()=>{try{seqAtualiza();seqMostraAviso()}catch(e){}},400);return out}}
+{const _v=viewSide;viewSide=function(){const h=_v.apply(this,arguments);try{return h.replace('<h3>Ritmo da Semana:',seqCartaoHTML()+'<h3>Ritmo da Semana:')}catch(e){return h}}}
+window.__seq={festa:seqFesta,cfg:{SEQ_PREMIO_DIA,SEQ_PREMIO_MARCO,SEQ_PAUSA_PRECO,SEQ_PAUSA_MAX},TXTP:TXT_SEQ_PREMIO_F,atualiza:seqAtualiza,mostra:seqMostraAviso,texto:seqTexto,TXT:TXT_SEQ};
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
    - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
@@ -17803,6 +18827,77 @@ try{new MutationObserver(ms=>{for(const mu of ms){
    a barra nova, a pista) se registrarem. Para quem já joga, a janela de volta abre por cima e nada redesenha: ficava o layout antigo
    com a pista do layout novo. Agora, no fim da carga (este é o último módulo), a tela é redesenhada uma vez com tudo registrado. */
 try{if(S.faixa&&!document.getElementById('lesson')&&!document.getElementById('res'))render()}catch(e){try{console.error('render final',e)}catch(x){}}
+/* PLATAFORMA-INICIO · app nas lojas (v1): só descobre onde o jogo está rodando. Nunca muda regra, economia nem texto (Head, 30/11).
+   'twa' = casca Android (Trusted Web Activity), 'ios' = casca Capacitor, 'web' = navegador ou PWA instalado. */
+const PLATAFORMA=(()=>{try{
+  if(window.Capacitor&&typeof window.Capacitor.getPlatform==='function'){const p=window.Capacitor.getPlatform();if(p==='ios')return 'ios';if(p==='android')return 'twa'}
+  if(/^android-app:\/\//.test(document.referrer||''))return 'twa';
+}catch(e){}return 'web'})();
+/* PLATAFORMA-FIM */
+/* APAGAR-DADOS-INICIO · app nas lojas (v1): "Apagar os dados deste aparelho", na Área dos responsáveis (atrás do PIN), com duas confirmações.
+   Parecer do Head (30/11): na v1 apaga só o que está no aparelho; a parte da nuvem fica pronta e só será chamada quando a trava de envio abrir.
+   Textos: Copy (TEXTOS_botao_apagar_dados_Copy_2026-11-30). O botão que vem destacado é sempre o que NÃO apaga. */
+const TXT_APAGAR={
+  botao:'Apagar os dados deste aparelho',
+  apoio:'Apaga o progresso e as configurações da Trilha Dinheiro neste aparelho.',
+  t1:'Apagar tudo deste aparelho?',
+  p1:'Isto apaga tudo o que a Trilha Dinheiro guardou aqui: o progresso de todos os perfis (lições, Sementes, itens e medalhas), o PIN, os apelidos, os recados, os prêmios e o cofrinho de verdade. Esses dados existem só neste aparelho, então não há como recuperar depois. O jogo volta ao começo, como se tivesse acabado de ser instalado.',
+  continuar:'Continuar',cancelar:'Cancelar',
+  t2:'Última confirmação',p2:'Depois de apagar, não dá para desfazer.',
+  apagar:'Apagar tudo',voltar:'Voltar',
+  pronto:'Pronto. Os dados deste aparelho foram apagados. A Trilha Dinheiro vai recomeçar do início.',
+  erro:'Não foi possível apagar tudo agora. Tente de novo. Se continuar, apague os dados do app nas configurações do aparelho.'
+};
+const APAGAR_AVISO='mdc-apagado-aviso';
+function apagarDadosLocais(){
+  let ok=true;
+  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^mdc-/.test(k))ks.push(k)}
+    [KEY,KEY+'.bak',COFRE_KEY,FECH.chaveTema].forEach(k=>{if(ks.indexOf(k)<0)ks.push(k)});
+    ks.forEach(k=>{try{localStorage.removeItem(k)}catch(e){ok=false}});
+    try{localStorage.setItem(APAGADO_EM_K,String(Date.now()))}catch(e){} // marca: abas abertas antes disto não gravam mais
+    if(KEY&&localStorage.getItem(KEY)!==null)ok=false;
+  }catch(e){ok=false}
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager&&r.pushManager.getSubscription()).then(s=>s&&s.unsubscribe()).catch(()=>{})}catch(e){}
+  // nuvem: só quando a trava de envio estiver aberta e houver ID de jogador; hoje não faz nada
+  try{const j=S&&S.jog;if(envioLiberado()&&j&&j.id){rpc('jogador_apagar',{p_id:j.id,p_segredo:j.seg}).catch(()=>{});rpc('jogador_push_apagar',{p_id:j.id,p_segredo:j.seg}).catch(()=>{})}}catch(e){}
+  return ok;
+}
+function apagarDadosCard(){
+  return `<div class="card"><div class="eyebrow">Privacidade</div><h4>${TXT_APAGAR.botao}</h4><p style="font-size:14px;color:var(--muted)">${TXT_APAGAR.apoio}</p>
+    <div class="btns"><button class="sbtn" data-act="apagarDados1">${TXT_APAGAR.botao}</button></div></div>`;
+}
+ACT.apagarDados1=()=>{
+  const m=modal(`<h3>${TXT_APAGAR.t1}</h3><p>${TXT_APAGAR.p1}</p>
+    <div class="row"><button class="btn" id="ap-cancel">${TXT_APAGAR.cancelar}</button><button class="sbtn" id="ap-cont">${TXT_APAGAR.continuar}</button></div>`);
+  m.querySelector('#ap-cancel').onclick=()=>m.remove();
+  m.querySelector('#ap-cont').onclick=()=>{m.remove();apagarDados2()};
+};
+function apagarDados2(){
+  const m=modal(`<h3>${TXT_APAGAR.t2}</h3><p>${TXT_APAGAR.p2}</p>
+    <div class="row"><button class="btn" id="ap-volta">${TXT_APAGAR.voltar}</button><button class="sbtn" id="ap-fim" style="border-color:#B3261E;color:#B3261E;background:transparent">${TXT_APAGAR.apagar}</button></div>`);
+  m.querySelector('#ap-volta').onclick=()=>m.remove();
+  m.querySelector('#ap-fim').onclick=()=>{
+    m.remove();
+    const ok=apagarDadosLocais();
+    if(!ok){toast(TXT_APAGAR.erro);return}
+    try{sessionStorage.setItem(APAGAR_AVISO,'1')}catch(e){}
+    location.reload(); // recarrega: zera o estado em memória (junção da E2, caches e timers), nada volta a ser gravado
+  };
+}
+// depois do reload: mostra o "Pronto" uma vez e apaga a marca
+try{if(sessionStorage.getItem(APAGAR_AVISO)){sessionStorage.removeItem(APAGAR_AVISO);setTimeout(()=>toast(TXT_APAGAR.pronto),400)}}catch(e){}
+// outra aba aberta: se o save for removido em outra aba, esta recarrega (para a E2 não regravar o save antigo)
+function apagarAoOuvirStorage(e){if(e&&e.key===KEY&&e.newValue===null)location.reload()}
+try{window.addEventListener('storage',apagarAoOuvirStorage)}catch(e){}
+{const _vp=viewPais;viewPais=function(){const h=_vp.apply(this,arguments);return paisOk?h+apagarDadosCard():h}}
+/* Head (30/11), teste com duas abas reais: o listener de storage da E2 regravava o save antes do reload desta aba, e o progresso voltava.
+   Agora o apagar deixa a marca "apagado em" (mdc-apagado-em); uma aba carregada ANTES dela não grava mais nada do jogo e recarrega. */
+const APAGADO_EM_K='mdc-apagado-em',CARREGOU_EM_F=Date.now();
+const apagadoDepoisF=()=>{try{return +(localStorage.getItem(APAGADO_EM_K)||0)>CARREGOU_EM_F}catch(e){return false}};
+if(typeof Storage!=='undefined'&&typeof window!=='undefined'){const _set=Storage.prototype.setItem;let recarregando=false;Storage.prototype.setItem=function(k,v){
+  if(this===window.localStorage&&k!==APAGADO_EM_K&&/^mdc-/.test(String(k))&&apagadoDepoisF()){if(!recarregando){recarregando=true;try{location.reload()}catch(e){}}return}
+  return _set.call(this,k,v)}}
+/* APAGAR-DADOS-FIM */
 </script>
 
 
