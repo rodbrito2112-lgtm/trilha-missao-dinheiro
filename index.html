@@ -1699,13 +1699,35 @@ body.sem-anim .seq-festa-caixa,body.calmo .seq-festa-caixa{animation:none}
 @keyframes seloPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 @media (prefers-reduced-motion:reduce){.jogo-selo-n{animation:none}}
+/* 01/12 (Rodrigo: "as cartas ficaram muito grandes"): mesa menor e cartas de tamanho fixo; a carta aberta não cresce */
+.jf-grade{max-width:300px;margin-inline:auto;gap:8px}
+.jf-grade.c2{max-width:270px}
+.jf-carta-w{aspect-ratio:5/6}
+.jf-grade.c2 .jf-carta-w{aspect-ratio:1/1}
+.jf-carta,.jf-grade.c2 .jf-carta{min-height:0;height:100%;overflow:hidden;padding:6px 5px;border-radius:14px}
+.jf-carta-w.aberta .jf-carta{padding-bottom:32px}
+.jf-carta-w:has(.jf-cena).aberta .jf-carta{padding-bottom:6px}
+.jf-face{max-height:100%;min-height:0;font-size:12.5px}
+.jf-face b{font-size:14px}
+.jf-carta.tipo-p:has(.jf-cena) .jf-face{height:100%;width:100%}
+.jf-cena,.jf-grade.c2 .jf-cena{aspect-ratio:auto;flex:1 1 0;min-height:0}
+.jf-carta.tipo-p:has(.jf-cena) .jf-face b{font-size:13px;padding:0 2px}
+.jf-retrato,.jf-grade.c2 .jf-retrato{height:48px}
+.jf-verso svg{width:40px;height:40px}
+.jf-ouvir{width:44px;height:44px;right:-2px;bottom:-2px}.jf-ouvir::before{inset:9px}
+.jf-grade.c2{max-width:240px}
+.jf-grade.txt-longo{max-width:330px}.jf-grade.txt-longo .jf-carta-w{aspect-ratio:4/5}.jf-grade.txt-longo .jf-face{font-size:11.5px;line-height:1.2}
+.jf-pote57{width:44px;height:52px;margin:2px auto 0}.jf-grade.c2 .jf-carta.tipo-d:has(.jf-pote57) .jf-face b{font-size:15px}
+.jf-grade.c3 .jf-carta.tipo-p .jf-face b{font-size:12.5px;padding:2px 2px;letter-spacing:-.1px}
+.jf-grade.c3 .jf-carta{padding-inline:3px}.jf-grade.c3 .jf-face b{font-size:12.5px;letter-spacing:-.15px}.jf-grade.txt-longo{max-width:340px}.jf-grade.txt-longo .jf-face{font-size:11px}
+.jf-grade.c3 .jf-carta.tipo-p .jf-face b{font-size:11.5px;padding:2px 1px}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.1"} /* Trilha v5.1 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.1.1"} /* Trilha v5.1.1 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -18327,7 +18349,7 @@ const ICO_BALAO_F='<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M4 3h24a
 const ICO_POTINHO_F='<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="5" y="2" width="14" height="5" rx="2" fill="var(--j-contorno,#09274D)"/><path d="M4 9h16v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="var(--pc)" stroke="var(--j-contorno,#09274D)" stroke-width="2"/></svg>';
 const ICO_OK_F='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFC12E" stroke="#09274D" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#09274D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function desenharJogo(){let j=document.getElementById('jogo-f');if(!j){j=document.createElement('div');j.id='jogo-f';j.className='jogo-tela-f';j.setAttribute('role','dialog');j.setAttribute('aria-modal','true');j.setAttribute('aria-label','Memória');document.body.appendChild(j);document.body.classList.add('em-jogo')}
-  const pares=MP.pares||PARES_F[MP.g],cols=['m','g'].includes(MP.g)?3:2,rg=JOG.regra(),ouve=ouvirJogoF();let h='';
+  const pares=MP.pares||PARES_F[MP.g],cols=MP.g==='p'?2:3 /* 01/12: 12 cartas sempre em 3 colunas (14+ cabia só rolando a tela) */,rg=JOG.regra(),ouve=ouvirJogoF();let h='';
   if(MP.etapa==='jogo'){
     /* v5.0 (29/11, pedido do Rodrigo: "mais visual e atrativo, com os personagens"). Só aparência; a regra não muda.
        A carta da PALAVRA traz um personagem da Turminha; a da DEFINIÇÃO é um balão, sem personagem, para o par ser achado pelo
@@ -18340,7 +18362,7 @@ function desenharJogo(){let j=document.getElementById('jogo-f');if(!j){j=documen
         :`<span class="jf-balao-ic" aria-hidden="true">${ach?`<img src="${ART}${cena?'memoria/'+cena:quem+'-oi.webp'}" alt="" onerror="this.remove()">`:ICO_BALAO_F}</span><span class="jf-def">${escF(par[2])}</span>`;
       return `<div class="jf-carta-w${aberta?' aberta':''}${gira?' gira':''}" style="--cc:${cor}"><button type="button" class="jf-carta ${c.t==='t'?'tipo-p':'tipo-d'}${ach?' par':vir?' vira':''}${dica?' dica':''}" data-act="jfCarta" data-k="${k}" aria-label="${aberta?escF(txt)+(ach?', par encontrado':''):`Carta virada para baixo, ${k+1} de ${MP.cartas.length}`}"${ach?' aria-disabled="true"':''}>${aberta?`<span class="jf-face">${face}</span>${nova&&aberta&&!ach?'<span class="jf-nova">Nova!</span>':''}${ach?`<span class="jf-ok" aria-hidden="true">${ICO_OK_F}</span>`:''}`:`<span class="jf-verso" aria-hidden="true">${ICO_VERSO_F}</span>`}</button>${aberta&&ouve?`<button type="button" class="jf-ouvir" data-act="jfOuvir" data-k="${k}" aria-label="Ouvir: ${escF(txt)}">${ICO_OUVIR}</button>`:''}</div>`}).join('');
     MP.gira=null;MP.giraPar=null;
-    h=topoJogo('Memória',`Fase ${MP.fase}`)+`<div class="jf-mesa"><div class="jf-grade c${cols}">${cartas}</div></div><div class="jf-pe"><div class="jf-guia">${sprite(guiaJogoF(),120,'oi')}</div><p class="jf-fala" role="status">${MP.fala}</p></div>`;
+    h=topoJogo('Memória',`Fase ${MP.fase}`)+`<div class="jf-mesa"><div class="jf-grade c${cols}${['g','t','a'].includes(MP.g)?' txt-longo':''}">${cartas}</div></div><div class="jf-pe"><div class="jf-guia">${sprite(guiaJogoF(),120,'oi')}</div><p class="jf-fala" role="status">${MP.fala}</p></div>`;
   }else if(MP.etapa==='festa'){
     h=topoJogo('Memória',`Fase ${MP.fase}`)+`<div class="jf-festa">${calmo()||!animOn()?'':'<div class="jf-confete" aria-hidden="true">'+Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;--d:${(i%7)*.08}s;background:var(--${['acao','pote-reserva','m-rosa','m-roxo','pote-sonho'][i%5]})"></i>`).join('')+'</div>'}
       <div class="jf-guia-g">${sprite(guiaJogoF(),150,'fim')}</div><h2 tabindex="-1">${calmo()?'Fase completa.':'Fase completa!'}</h2><p>Você achou os ${pares.length} pares.</p>
