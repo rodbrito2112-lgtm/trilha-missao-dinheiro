@@ -1727,7 +1727,7 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.1.1"} /* Trilha v5.1.1 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.2"} /* Trilha v5.2 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -6374,15 +6374,18 @@ const TXT_DADOS_EXTRA=`<ul>
   <li><b>Famílias do teste aberto</b> (com código da família): o resumo da semana vai também para a equipe do teste aberto, junto com uma cópia de segurança do progresso. A cópia não leva o PIN, os apelidos, os recados nem os nomes dos prêmios.</li>
   <li><b>Lembretes:</b> se ligados, o aparelho fica inscrito no serviço de avisos do próprio navegador, ligado ao número do jogo. Desligar apaga a inscrição.</li>
   <li><b>Serviços usados pelo jogo:</b> o site fica no GitHub Pages, as letras vêm do Google Fonts e os dados ficam no Supabase, em São Paulo.</li></ul>
-  <p><b>Para apagar os dados do servidor,</b> peça pelo WhatsApp; apagamos em até 3 dias. Se ninguém pedir, os dados são apagados 12 meses depois da última vez que o jogo foi usado.</p>`;
+  <p><b>Para apagar os dados do servidor, ou para tirar dúvidas sobre eles,</b> fale com a gente pelo WhatsApp; apagamos em até 3 dias. Se ninguém pedir, os dados são apagados 12 meses depois da última vez que o jogo foi usado.</p>`;
 function privacidadeModal(){
   const j=jogador(),m=modal(`<h2>Como usamos os dados</h2>
-    <p>Para melhorar o jogo, ele envia para a equipe do Missão Dinheiro Club, sem nome:</p>
-    <ul><li>um número de identificação criado pelo próprio jogo, sem ligação com nome, e-mail ou telefone;</li>
+    <p>Para melhorar o jogo, ele envia para a equipe do Missão Dinheiro Club, sem pedir nome:</p>
+    <p><b>Sempre que o envio está ligado</b></p>
+    <ul><li>um número de identificação criado pelo próprio jogo. Ele não traz nome, e-mail nem telefone, mas, junto com outros dados, pode identificar este jogo. Por isso cuidamos dele como dado pessoal, e você pode pedir para apagar;</li>
     <li>o tipo de aparelho (celular, tablet ou computador), o sistema, o navegador e se o jogo foi instalado;</li>
-    <li>a faixa de idade escolhida e, se um adulto informar na Área dos responsáveis, gênero, estado e como conheceram o jogo (tudo opcional);</li>
-    <li>o resumo de cada semana: dias de prática, lições, tempo de uso, missões, eventos e, para cada pergunta, quantas vezes foi respondida, se acertou de primeira, se usou dica, calculadora ou leitura em voz alta, e o tempo. Não vão nomes nem o texto das perguntas e das respostas.</li></ul>
-    <p>Não coletamos nome, e-mail, telefone, foto, localização exata nem dados financeiros reais. Os dados não são vendidos nem usados para anúncios.</p>
+    <li>a faixa de idade escolhida;</li>
+    <li>o resumo de cada semana: dias de prática, lições feitas, tempo de uso, missões, eventos, parcelas do Banco, a meta e o ritmo escolhidos, a regra dos potes, a nota de diversão e, para cada pergunta, quantas vezes foi respondida, se acertou de primeira, se usou dica, calculadora ou leitura em voz alta, e o tempo. Não vão nomes nem o texto das perguntas e das respostas.</li></ul>
+    <p><b>Opcional, só se um adulto informar na Área dos responsáveis</b></p>
+    <ul><li>idade de quem joga, gênero, estado e como conheceram o jogo.</li></ul>
+    <p>Não coletamos nome, e-mail, telefone, foto, localização exata nem dados financeiros reais. Para o jogo funcionar, o servidor recebe o endereço de internet (IP) do aparelho. O provedor pode guardá-lo por pouco tempo, por segurança. Não usamos o IP para identificar ninguém. Os dados não são vendidos nem usados para anúncios. <a href="https://missaodinheiroclub.com.br/privacidade/#trilha-dinheiro" target="_blank" rel="noopener">Leia a política completa</a>.</p>
     ${TXT_DADOS_EXTRA}
     ${envioLiberado()?'':`<p><b>${TXT_ENVIO_TRAVADO}</b></p>`}<p>Envio: <b>${envioOn(j)?'ligado':'desligado'}</b>. Ao desligar, o jogo para de enviar e pede para apagar do servidor tudo o que veio deste aparelho.</p>
     <div class="row"><button class="btn" id="pv-ok">Fechar</button>${envioOn(j)?'<button class="sbtn" id="pv-off">Desligar envio</button>':'<button class="sbtn pri" id="pv-on">Ligar envio</button>'}<button class="sbtn" id="pv-perfil">Ajude a melhorar o jogo (na Área)</button></div>`);
@@ -6410,12 +6413,14 @@ function perfilModal(forcar){
     save();m.remove();render();jogador().ultimo=0;sincronizarJogador({force:true});toast('Obrigado!')};
 }
 function rodapeDados(){const j=jogador();
-  return `<footer class="rodape-dados"><span>${envioOn(j)?'Este jogo envia dados de uso sem nome para melhorar a experiência.':'O envio de dados de uso está desligado neste aparelho.'}</span>
+  return `<footer class="rodape-dados"><span>${envioOn(j)?'Este jogo envia dados de uso, sem pedir nome, para melhorar a experiência.':'O envio de dados de uso está desligado neste aparelho.'}</span>
     <button class="linkbtn" data-dados="ver">Como usamos os dados</button>${envioOn(j)?'<button class="linkbtn" data-dados="off">Desligar envio</button>':'<button class="linkbtn" data-dados="on">Ligar envio</button>'}</footer>`}
 {const _r=render;render=function(){const out=_r.apply(this,arguments);
   if(S.faixa&&app&&!app.querySelector('.rodape-dados')){app.insertAdjacentHTML('beforeend',rodapeDados());
     app.querySelectorAll('[data-dados]').forEach(b=>b.onclick=()=>({ver:privacidadeModal,off:desligarEnvio,on:ligarEnvio})[b.dataset.dados]())}
-  if(S.faixa&&!S.perfilJogPerg)setTimeout(()=>perfilModal(false),800);
+  // v5.2 (revisor jurídico, 02/12): o perfil opcional (idade, gênero, UF, origem) é pesquisa (tipo 5 do parecer). Abre sozinho só na faixa
+  // 14-17 (adolescentes e adultos); para menores de 14 fica só na Área dos responsáveis, atrás do PIN.
+  if(S.faixa==='14-17'&&!S.perfilJogPerg)setTimeout(()=>perfilModal(false),800);
   return out}}
 setTimeout(apagarPendente,4000);
 /* DADOS-USO-FIM */
@@ -6604,7 +6609,7 @@ function cadastroModal(editar){
     ${S.codigo?`<p class="cd-cod">Código do teste aberto: <b>${S.codigo}</b>, recebido pelo link.</p>`:''}
     <p class="cd-erro" aria-live="polite"></p>
     <div class="row"><button class="btn" id="cd-ok">${editar?'Salvar':'Continuar'}</button>${editar?'<button class="sbtn" id="cd-x">Voltar sem salvar</button>':''}</div>
-    <p class="pf-nota">Dados de uso sem nome ajudam a melhorar o jogo. <button class="linkbtn" id="cd-priv">Como usamos os dados</button></p>`);
+    <p class="pf-nota">O jogo envia dados de uso, sem pedir nome, para ficar melhor. Dá para desligar quando quiser. <button class="linkbtn" id="cd-priv">Como usamos os dados</button></p>`);
   m.classList.add('cadastro');
   const x=m.querySelector('#cd-x');if(x)x.onclick=()=>m.remove();
   m.querySelector('#cd-priv').onclick=()=>privacidadeModal();
@@ -7339,9 +7344,12 @@ const MODO_PROPOSTA=!!BUILD.proposta;
 /* v4.7 (M5) · TRAVA DE ENVIO (Plano, portão P4; Parecer 011 §6): nada sai do aparelho (Supabase, telemetria, cópia de progresso, inscrição de push)
    antes de o responsável aceitar o termo. O termo ainda não existe (P4 sem decisão), então o envio fica DESLIGADO no build: TERMO_RESPONSAVEL_NO_JOGO=false.
    Quando o termo existir, ele grava S.termo={aceitoEm:...} e a constante vira true. A trava vale em todo build (não só no de teste) e tem
-   dois pontos: o rpc() (único caminho de rede do jogo) e o fetch embrulhado abaixo. Valores em reais do cofrinho de verdade nunca saem (COFRE_KEY). */
-const TERMO_RESPONSAVEL_NO_JOGO=false;
-function envioLiberado(){return TERMO_RESPONSAVEL_NO_JOGO===true&&!!(S&&S.termo&&S.termo.aceitoEm)}
+   dois pontos: o rpc() (único caminho de rede do jogo) e o fetch embrulhado abaixo. Valores em reais do cofrinho de verdade nunca saem (COFRE_KEY).
+   v5.2 (02/12, Rodrigo: "ligar o envio agora"): o advogado (29/11, itens 1 a 3) dispensou o termo formal para jogar e aceitou os dados de uso
+   ligados por padrão. ENVIO_LIGADO_NO_BUILD=true libera o envio sem S.termo; quem desliga em "Como usamos os dados" continua desligado (j.envio),
+   lembretes seguem opt-in e o social segue no SOCIAL_LIGADO. Para travar de novo, basta voltar a constante para false. */
+const ENVIO_LIGADO_NO_BUILD=true;
+function envioLiberado(){return ENVIO_LIGADO_NO_BUILD===true&&!MODO_PROPOSTA}
 // o envio só está ligado de verdade se a pessoa não o desligou E o termo foi aceito
 const envioOn=j=>!!(j&&j.envio)&&envioLiberado();
 const TXT_ENVIO_TRAVADO='O envio de dados ainda não está disponível nesta versão: tudo o que você faz fica só neste aparelho.'; // provisório (Copy: texto legal)
@@ -15545,7 +15553,7 @@ const TXT_CC={
   turma:'Sua turma',trocar:'Trocar turma',cuida:'Você cuida de crianças?',cuidaSim:'Sim: quero o nível "Ensinar em casa"',cuidaNao:'Não',
   erroIdade:'Toque na idade de quem joga.',erroCuida:'Responda se você cuida de crianças.',ok:'Continuar',
   codigo:c=>`Código do teste aberto: <b>${c}</b>, recebido pelo link.`,
-  dados:'Dados de uso sem nome ajudam a melhorar o jogo.',dadosLink:'Como usamos os dados',
+  dados:'O jogo envia dados de uso, sem pedir nome, para ficar melhor. Dá para desligar quando quiser.',dadosLink:'Como usamos os dados',
   assTit:'Antes de começar',assAdulto:'Um adulto lê junto',assOla:'Oi! Nós somos a Turminha. Aqui a família inteira aprende a cuidar do dinheiro junto.',
   assQuer:'Quer jogar? Você pode dizer não. Ninguém fica bravo.',assSim:'Quero jogar',assNao:'Agora não',
   licao:(t,n,min)=>({a:`Nesta lição: ${t}`,b:`${n} perguntas · cerca de ${min} min · até +10 Sementes`}),
