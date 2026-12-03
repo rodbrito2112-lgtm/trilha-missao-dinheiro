@@ -1741,13 +1741,22 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 .conta-nota-amigos{font-size:14px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--soft,#eef6f7)}
 .conta-cartao-res{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--soft,#eef6f7);text-align:left}
 .conta-cartao-res p{margin:4px 0 8px;font-size:15px}
+.des-card .des-dupla{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.des-barra{height:14px;border-radius:999px;background:var(--soft,#eef6f7);overflow:hidden}
+.des-barra>span{display:block;height:100%;border-radius:999px;background:#12B8BB;transition:width .4s ease}
+.des-prog{font-weight:800;margin:8px 0 2px}
+.des-feito{font-weight:700;color:#09274D}
+.des-card .soc-lista>li{flex-wrap:nowrap}
+.des-bolas{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.des-bolas>span{width:20px;height:20px;border-radius:50%;border:2px solid #12B8BB;background:transparent}
+.des-bolas>span.on{background:#12B8BB}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.3"} /* Trilha v5.3 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.4"} /* Trilha v5.4 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -18475,6 +18484,115 @@ socialPaisCard=function(){if(!socialModo())return '';const s=soc(),am=socCache.a
     <p class="soc-nota">${TXT_SOC_PAIS_NOTA_PUSH}</p><div class="btns">${socBtn('socPaisDesligar',TXT_SOC_PAIS_DESLIGAR,'','perigo')}</div><p class="soc-nota">${TXT_SOC_PAIS_APAGA}</p>`
     :`<p>${TXT_SOC_PAIS_DESLIGADO}</p><div class="btns">${socBtn('socPaisLigar',TXT_SOC_PAIS_LIGAR,'','pri')}</div>`;
   return `<div class="card soc-pais" id="soc-pais"><div class="eyebrow">Responsáveis</div><h3>${TXT_SOC_PAIS_TIT}</h3><p>${TXT_SOC_PAIS_INTRO}</p>${lig}</div>`};
+/* ================= Desafio da dupla (v5.4, Head, 03/12/2026; Rodrigo escolheu "Desafio entre amigos") =================
+   Dois amigos somam lições numa meta da semana (10). Cooperação, sem ranking (regra 8). Vale lição nova e revisão,
+   até 5 por pessoa por dia (regra 3). A meta só fecha quando os dois fizeram pelo menos 1 lição; aí cada um ganha 5 Sementes,
+   uma vez por semana, para dividir nos potes (regras 1 e 3). Não fechar não tira nada (regra 6). Servidor: servidor/desafio_v1.sql.
+   TEXTOS PROVISÓRIOS: Curadoria. */
+const DESAFIO={meta:10,tetoDia:5,premio:5,convitesSemana:3};
+const TXT_DES_TIT='Desafio da dupla';
+const TXT_DES_INTRO='Chame alguém da sua lista de amigos. Em dupla, vocês fazem 10 lições nesta semana. Quando a dupla chegar lá, cada um ganha 5 Sementes.';
+const TXT_DES_INTRO_57='Chame alguém da sua lista de amigos. Em dupla, vocês fazem 10 lições nesta semana. Se a dupla chegar lá, cada um ganha 5 Sementes.';
+const TXT_DES_ESCOLHA='Quem você quer chamar?';
+const TXT_DES_CHAMAR='Chamar';
+const TXT_DES_SEM_AMIGOS='Quando alguém estiver na sua lista de amigos, você pode chamar para o desafio.';
+const TXT_DES_ENVIADO='Chamado';
+const TXT_DES_ESPERA='Esperando a resposta. Você pode chamar outro amigo também.';
+const TXT_DES_CONVITE=a=>`${a} chamou você para o Desafio da dupla.`;
+const TXT_DES_TOPAR='Topar';
+const TXT_DES_AGORA_NAO='Agora não';
+const TXT_DES_PROG=(t,m)=>`${Math.min(t,m)} de ${m} lições da dupla`;
+const TXT_DES_PARTES=(eu,a,ele)=>`Você: ${eu} · ${a}: ${ele}`;
+const TXT_DES_NOTA='Vale lição nova e revisão, até 5 por dia para cada um. Os dois precisam fazer pelo menos uma. Se não der nesta semana, tudo bem: nada se perde.';
+const TXT_DES_FALTA_VOCE='Falta só você fazer a sua primeira lição do desafio.';
+const TXT_DES_FALTA_ELE=a=>`Falta ${a} fazer a primeira lição do desafio.`;
+const TXT_DES_FECHOU=a=>`Você e ${a} chegaram lá! Você ganhou 5 Sementes para dividir nos potes.`;
+const TXT_DES_FEITO='Desafio desta semana feito! Na semana que vem, dá para chamar de novo.';
+const TXT_DES_SAIR='Sair do desafio';
+const TXT_DES_FICAR='Continuar no desafio';
+const TXT_DES_SAIR_CONF='Sair do desafio desta semana? Ele acaba para vocês dois, e nada do que já fizeram se perde.';
+const TXT_DES_ERROS={nao_amigo:'Só dá para chamar quem é seu amigo.',amigo_ocupado:'Esse amigo já está num desafio nesta semana.',ja_tem:'Você já está num desafio nesta semana.',
+  ja_fechou:'Você já fez o desafio desta semana.',limite:'Você já chamou 3 amigos nesta semana.',ja_convidou:'Você já chamou esse amigo.',ocupado:'Um de vocês já entrou em outro desafio.',nao_achei:'Esse convite não vale mais.'};
+
+/* ---- estado local (só no aparelho): o que ainda falta mandar e o prêmio já entregue ---- */
+function desS(){const d=S.desafio&&typeof S.desafio==='object'?S.desafio:(S.desafio={});d.pend=Math.max(0,+d.pend||0);d.premio=d.premio||'';d.feitas=d.feitas||{w:0,ids:{}};return d}
+const desCache={estado:null};
+// a lição conta se o último estado visto (guardado no aparelho) era um desafio ativo desta semana; o servidor confere de novo
+const desOn=()=>{if(!socialOn())return false;const l=desS();return l.ativoW===S.week}; 
+
+/* ---- servidor e simulado ---- */
+const DES_METODOS=['desafioConvidar','desafioResponder','desafioPontos','desafioEstado','desafioSair'];
+DES_METODOS.forEach(m=>{if(!SOCIAL_METODOS.includes(m))SOCIAL_METODOS.push(m);
+  socialServidor[m]=async(...a)=>{if(socialModo()!=='servidor'||!envioLiberado())throw new Error('social_desligado');const j=jogador();
+    return rpc('social_'+m.replace(/[A-Z]/g,c=>'_'+c.toLowerCase()),{p_id:j.id,p_segredo:j.seg,p_args:{a:a}})}});
+(function(){const sim=socialSimulada;const ok=o=>Object.assign({ok:true},o||{}),no=e=>({ok:false,erro:e});
+  // no teste, o amigo chamado topa na hora e já fez 2 lições (para dar para ver a barra andar)
+  const x=()=>{const st=sim._estado();if(!st)return null;if(!st.des||st.des.w!==S.week)st.des={w:S.week,d:null,conv:[],env:[],fechou:false,n:0,hoje:{}};return st};
+  const pub=a=>({apelido:a.apelido,avatar:a.avatar});
+  Object.assign(sim,{
+    async desafioConvidar(id){const st=x();if(!st)return no('desligado');const a=st.amigos[id];if(!a||a.aceito===false||st.bloq[id])return no('nao_amigo');
+      if(st.des.fechou)return no('ja_fechou');if(st.des.d)return no('ja_tem');if(st.des.n>=DESAFIO.convitesSemana)return no('limite');
+      st.des.n++;st.des.d={id:'sim-d-'+id,amigoId:id,amigo:pub(a),eu:0,ele:2,meta:DESAFIO.meta};st.des.conv=[];return ok({ativo:true})},
+    async desafioResponder(id,sim_){const st=x();if(!st)return no('desligado');const c=st.des.conv.find(v=>v.id===id);if(!c)return no('nao_achei');
+      st.des.conv=st.des.conv.filter(v=>v.id!==id);if(!sim_)return ok({ativo:false});if(st.des.d)return no('ocupado');
+      st.des.d={id,amigoId:c.amigoId,amigo:c.amigo,eu:0,ele:1,meta:DESAFIO.meta};st.des.conv=[];return ok({ativo:true})},
+    async desafioPontos(n,dia){const st=x();if(!st||!st.des.d)return no('fora');if(st.des.fechou)return ok({fechou:true});n=Math.max(0,Math.floor(+n||0));
+      const ja=st.des.hoje[dia]||0,add=Math.min(n,Math.max(0,DESAFIO.tetoDia-ja));st.des.hoje[dia]=ja+add;const d=st.des.d;d.eu+=add;
+      if(d.eu+d.ele>=d.meta&&d.eu>=1&&d.ele>=1)st.des.fechou=true;return ok({somou:add,fechou:st.des.fechou})},
+    async desafioEstado(){const st=x();if(!st)return ok({desafio:null,convites:[],enviados:[]});const d=st.des.d;
+      if(d&&(st.bloq[d.amigoId]||!st.amigos[d.amigoId])&&!st.des.fechou){st.des.d=null}
+      const dd=st.des.d;return ok({semana:String(S.week),convites:st.des.conv.map(c=>({id:c.id,apelido:c.amigo.apelido,avatar:c.amigo.avatar})),enviados:[],
+        desafio:dd?{id:dd.id,meta:dd.meta,eu:dd.eu,ele:dd.ele,fechou:st.des.fechou,ativo:true,amigo:dd.amigo}:null})},
+    async desafioSair(){const st=x();if(st&&!st.des.fechou)st.des.d=null;return ok()},
+    // só para o teste: um amigo chama você
+    _desafioRecebe(id){const st=x();const a=st&&st.amigos[id];if(a)st.des.conv.push({id:'sim-c-'+id,amigoId:id,amigo:pub(a)})}});
+})();
+
+/* ---- lições que contam: lição nova ou revisão, uma vez por lição por semana ---- */
+{const _ev=evento;evento=function(tipo,ref){const out=_ev.apply(this,arguments);
+  try{if((tipo==='licao'||tipo==='treino')&&desOn()){const d=desS();if(d.feitas.w!==S.week)d.feitas={w:S.week,ids:{}};
+    if(!d.feitas.ids[ref]){d.feitas.ids[ref]=1;d.pend+=1;save();desEnviar()}}}catch(e){}
+  return out}}
+let desEnviando=null;
+function desEnviar(){if(desEnviando)return desEnviando;const pr=(async()=>{const d=desS();while(d.pend>0){const n=d.pend;d.pend=0;let r=null;
+    try{r=await socialApi.desafioPontos(n,dayAbs())}catch(e){}
+    if(!r||(!r.ok&&r.erro!=='fora')){d.pend+=n;break}save();if(r.fechou)await desSync()}})();
+  desEnviando=pr;pr.finally(()=>{if(desEnviando===pr)desEnviando=null});return pr}
+
+/* ---- sincronização e prêmio (uma vez por semana, igual para os dois) ---- */
+async function desSync(){if(!socialOn())return;let e=null;try{e=await socialApi.desafioEstado()}catch(x){}
+  if(!e||!e.ok)return;desCache.estado=e;const d=e.desafio,l=desS();l.ativoW=d&&d.ativo&&!d.fechou?S.week:0;save();
+  if(d&&d.fechou&&l.premio!==String(e.semana||S.week)){l.premio=String(e.semana||S.week);receber(DESAFIO.premio,TXT_DES_TIT);save();
+    try{evento('desafio_fechou',String(d.meta))}catch(x){}toast(TXT_DES_FECHOU(d.amigo&&d.amigo.apelido||''))}}
+{const _s=socialSync;socialSync=async function(){const r=await _s.apply(this,arguments);if(r){try{await desEnviar();await desSync()}catch(e){}}return r}}
+
+/* ---- tela: cartão no alto da aba Amigos ---- */
+function desafioBloco(){if(!socialOn()||!soc().apelidoOk)return '';const e=desCache.estado||{desafio:null,convites:[],enviados:[]};const d=e.desafio,p57=S.faixa==='5-7';
+  const ouvirK=k=>p57&&typeof botaoOuvir==='function'?botaoOuvir().replace('<button class="ouvir"',`<button class="ouvir" data-act="desOuvir" data-k="${escF(k)}"`):'';const ouvir=ouvirK('intro');
+  const cab=`<h3 id="des-t">${TXT_DES_TIT}</h3>`;let corpo='';
+  if(d){const nome=escF(d.amigo&&d.amigo.apelido||''),tot=d.eu+d.ele,pct=Math.min(100,Math.round(100*tot/d.meta));
+    const falta=!d.fechou&&tot>=d.meta?(d.eu<1?TXT_DES_FALTA_VOCE:d.ele<1?TXT_DES_FALTA_ELE(nome):''):'';
+    corpo=`<div class="des-dupla">${avatarSoc(d.amigo&&d.amigo.avatar,36)}<b class="grow">${nome}</b></div>
+      <div class="des-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${d.meta}" aria-valuenow="${Math.min(tot,d.meta)}"><span style="width:${pct}%"></span></div>
+      ${p57?`<p class="des-bolas" aria-hidden="true">${Array.from({length:d.meta},(_,i)=>`<span class="${i<tot?'on':''}"></span>`).join('')}</p>`:''}<p class="des-prog">${TXT_DES_PROG(tot,d.meta)}</p><p class="soc-nota">${TXT_DES_PARTES(d.eu,nome,d.ele)}</p>
+      ${d.fechou?`<p class="des-feito">${TXT_DES_FEITO}${ouvirK('feito')}</p>`:`${falta?`<p>${falta}</p>`:''}<p class="soc-nota">${TXT_DES_NOTA}${ouvirK('nota')}</p><div class="btns">${socBtn('desSair',TXT_DES_SAIR)}</div>`}`}
+  else{const conv=(e.convites||[]).map(c=>`<li class="soc-linha">${avatarSoc(c.avatar,36)}<span class="grow">${escF(TXT_DES_CONVITE(c.apelido))}${ouvirK('conv:'+c.id)}</span>
+      <span class="btns">${socBtn('desResponder',TXT_DES_TOPAR,`data-id="${escF(c.id)}" data-sim="1"`,'pri')}${socBtn('desResponder',TXT_DES_AGORA_NAO,`data-id="${escF(c.id)}" data-sim="0"`)}</span></li>`).join('');
+    const env=new Set((e.enviados||[]).map(String)),am=(socCache.amigos||[]).filter(a=>a.aceito!==false);
+    const lista=am.length?`<p>${TXT_DES_ESCOLHA}</p><ul class="soc-lista">${am.map(a=>`<li class="soc-linha">${avatarSoc(a.avatar,32)}<b class="grow soc-apelido">${escF(a.apelido)}</b>${env.has(String(a.id))?`<small>${TXT_DES_ENVIADO}</small>`:socBtn('desChamar',TXT_DES_CHAMAR,`data-id="${escF(a.id)}"`,'pri')}</li>`).join('')}</ul>${env.size?`<p class="soc-nota">${TXT_DES_ESPERA}</p>`:''}`
+      :`<p class="soc-nota">${TXT_DES_SEM_AMIGOS}</p>`;
+    corpo=`<p>${p57?TXT_DES_INTRO_57:TXT_DES_INTRO}${ouvir}</p>${conv?`<ul class="soc-lista des-convites">${conv}</ul>`:''}${lista}`}
+  return `<section class="card des-card" aria-labelledby="des-t">${cab}${corpo}</section>`}
+{const _aa=abaAmigos;abaAmigos=function(){return desafioBloco()+_aa.apply(this,arguments)}}
+
+const desErro=r=>toast(TXT_DES_ERROS[r&&r.erro]||'Não deu agora. Tente de novo mais tarde.');
+ACT.desChamar=async d=>{let r=null;try{r=await socialApi.desafioConvidar(d.id)}catch(e){}if(!r||!r.ok)desErro(r);try{evento('desafio_chamou',r&&r.ok?(r.ativo?'ativo':'convite'):'erro')}catch(e){}await desSync();render()};
+ACT.desResponder=async d=>{const sim=String(d.sim)==='1';let r=null;try{r=await socialApi.desafioResponder(d.id,sim)}catch(e){}if(sim&&(!r||!r.ok))desErro(r);try{evento('desafio_resposta',sim?'topou':'agora_nao')}catch(e){}await desSync();render()};
+ACT.desSair=()=>{const m=modal(`<p>${TXT_DES_SAIR_CONF}</p><div class="btns"><button type="button" class="btn" id="des-fica">${TXT_DES_FICAR}</button><button type="button" class="sbtn" id="des-sai">${TXT_DES_SAIR}</button></div>`);
+  m.querySelector('#des-fica').onclick=()=>m.remove();m.querySelector('#des-sai').onclick=async()=>{m.remove();try{await socialApi.desafioSair()}catch(e){}try{evento('desafio_saiu','')}catch(e){}await desSync();render()}};
+ACT.desOuvir=d=>{const k=String(d&&d.k||'intro'),e=desCache.estado||{},dd=e.desafio;let t=TXT_DES_TIT+'. '+TXT_DES_INTRO_57;
+  if(k==='nota')t=TXT_DES_NOTA;else if(k==='feito')t=TXT_DES_FEITO;else if(k.startsWith('conv:')){const c=(e.convites||[]).find(v=>String(v.id)===k.slice(5));if(c)t=TXT_DES_CONVITE(c.apelido)}
+  try{falar(t,document.querySelector(`.des-card .ouvir[data-k="${k}"]`))}catch(x){}};
 /* 62 · v5.3 CONTA (Head, 02/12; desenho em Desenho_cadastro_e_social_v5.3.md). Modelo Duolingo: joga primeiro, salva depois.
    - Conta = e-mail + código de 6 dígitos (Supabase Auth, OTP). Sem senha, sem nome, sem login de terceiros (igual no TWA, no iOS e no site).
    - O aparelho prova o e-mail UMA vez: o token serve só para ligar a conta ao ID do jogo (conta_vincular) ou para trazer o jogo da conta
