@@ -1750,13 +1750,18 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 .des-bolas{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
 .des-bolas>span{width:20px;height:20px;border-radius:50%;border:2px solid #12B8BB;background:transparent}
 .des-bolas>span.on{background:#12B8BB}
+/* v5.6 · Trilha Viva, fatia 1 (69-trilha-viva.js) */
+.linha-div-f .previa-res-f{flex-basis:100%;font-size:13px;line-height:1.4;color:var(--muted)}
+.como-decidiu-f{margin:10px 0;padding:10px 12px;border-radius:14px;border:2px solid var(--border);background:var(--card,transparent)}
+.como-decidiu-f ul{margin:4px 0;padding-left:20px}
+.como-decidiu-f p{margin:4px 0}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.5.1"} /* Trilha v5.5.1 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.6"} /* Trilha v5.6 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -16415,7 +16420,7 @@ const TXT_LINHA_DIV=(total,v)=>`+${total} Sementes → Agora ${v.agora} · Reser
 const TXT_LINHA_REGRA='(sua regra)', TXT_MUDAR='Mudar', TXT_DIVIDIDO_SEU_JEITO='Dividido do seu jeito.';
 const TXT_DIVIDIR_AGORA=n=>`Dividir as ${n} Sementes agora`;
 const TXT_PREVIA_RES_COBRE=(m,s)=>`Se vier um imprevisto de ${m}, a Reserva cobre e ainda sobram ${s}.`;
-const TXT_PREVIA_RES_FALTA=(m,f)=>`Se vier um imprevisto de ${m}, a Reserva não cobre sozinha: faltam ${f}.`;
+const TXT_PREVIA_RES_FALTA=(m,f)=>`Se vier um imprevisto de ${m}, a Reserva não cobre sozinha: ${String(f)==='1'?'falta':'faltam'} ${f}.`; // singular: Curadoria, 03/12
 const TXT_PREVIA_SONHO_FECHA='Com esta divisão, o seu Sonho já fecha.';
 const TXT_PREVIA_SONHO_SEMANAS=n=>`Se você dividir assim em todo Dia dos Potes, o Sonho chega em cerca de ${n} ${n===1?'semana':'semanas'}, sem contar o rendimento.`;
 const TXT_ESPERAR_PREVIA=v=>`Esperar deixa o conserto mais caro: ${v+5} Sementes na próxima semana.`;
@@ -16606,7 +16611,7 @@ const dpLinhasCompromisso=t=>{const L=[];const p=S.viradaPend||{};
   if(p.imprev)L.push(dpTxt(t.imprevisto,{nome:p.imprev[0],n:p.imprev[1]}));
   if(S.conserto)L.push(dpTxt(t.conserto_esperando,{nome:S.conserto.nome,v:S.conserto.valor,n:S.conserto.valor}));
   return L};
-const dpSonhoFalta=t=>{const meta=S.sonhoMeta?SHOP.find(x=>x.id===S.sonhoMeta):null;if(!meta||S.owned[meta.id])return '';const f=Math.max(0,vistaDoSonho(meta)-S.bank.arvore);return f>0?dpTxt(t.sonho_falta,{n:f0(f)}):''};
+const dpSonhoFalta=t=>{const meta=S.sonhoMeta?SHOP.find(x=>x.id===S.sonhoMeta):null;if(!meta||S.owned[meta.id])return '';const f=Math.max(0,vistaDoSonho(meta)-S.bank.arvore);if(!(f>0))return '';const n=f0(f);return dpTxt(n==='1'?String(t.sonho_falta).replace(/([Ff])altam {n} Sementes/,'$1alta {n} Semente'):t.sonho_falta,{n})}; // singular: Curadoria, 03/12
 function cartaDiaPotes(ctx){
   const {ev,fora,due,congelada,imprev,mesada,rend,semanaQueAcabou}=ctx,f=faixa().id,t=dpFaixa(),unica=f==='5-7';
   evento('dia_potes','carta');
@@ -19569,6 +19574,60 @@ function lembMomento(){const L=Array.isArray(S.lembD)?S.lembD:[];const o={v:1,d:
   return o}
 if(typeof ESTADO_SOBE!=='undefined'&&!ESTADO_SOBE.includes('lembD'))ESTADO_SOBE.push('lembD');
 {const _ec=estadoCopia;estadoCopia=function(){const c=_ec.apply(this,arguments);try{if(S.faixa)c.lemb=lembMomento()}catch(e){}return c}}
+/* 69 · Trilha Viva v1, fatia 1 (v5.6, Head, 03/12/2026; arquitetura N v1.1, E2 e K E2.4).
+   1. Prévia na tela do resultado: quando as Sementes entram pela regra, a linha do resultado mostra o efeito
+      (a Reserva cobre o maior imprevisto? quanto falta para o Sonho?). Some no "Mudar" e no "Desfazer", que trocam a linha.
+   2. "Como decidiu": o jogo guarda as últimas 12 Decisões da semana (só o tipo de escolha, sem a frase escrita)
+      e a Carta do Dia dos Potes (8+) mostra o caminho das escolhas, sem nota, sem certo e errado, sem ranking.
+   Textos provisórios: Curadoria. */
+const TXT_COMO_DECIDIU_TIT='Como você decidiu';
+const TXT_COMO_DECIDIU_LINHA=n=>`Nas suas últimas ${n} Decisões da semana:`;
+const TV_GRUPOS={proteger:'guardar na Reserva',sonho:'cuidar do Sonho',compartilhar:'compartilhar',agora:'usar ou deixar no Agora',esperar:'esperar antes de comprar'};
+const TXT_COMO_DECIDIU_LEITURA={ // uma frase sobre o jeito de decidir; nenhuma é melhor que a outra
+  proteger:'Você costuma guardar na Reserva. Quando um imprevisto chega, ela ajuda.',
+  sonho:'Você costuma pensar no seu Sonho. Guardar para ele é o que faz o Sonho chegar.',
+  compartilhar:'Você costuma lembrar dos outros. Isso faz o Mutirão andar.',
+  agora:'Você costuma deixar as Sementes no Agora. Dá para usar já, e os outros potes crescem mais devagar.',
+  esperar:'Você costuma esperar antes de comprar. Esperar ajuda a ver se o desejo continua.',
+  misto:'Você muda de escolha conforme a situação. Pensar em cada caso também é um jeito de decidir.'};
+const TV_ORDEM=['agora','proteger','sonho','compartilhar','esperar'];
+const TV_HIST_MAX=12,TV_HIST_MIN=2;
+function tvGrupo(ef){ef=String(ef||'');
+  if(/^reserva/.test(ef))return 'proteger';
+  if(/^sonho|trocar-sonho/.test(ef))return 'sonho';
+  if(/^compartilhar/.test(ef))return 'compartilhar';
+  if(/^agora|comprar-agora/.test(ef))return 'agora';
+  if(/adiar-compra/.test(ef))return 'esperar';
+  return null}
+/* ---------- 1. prévia na linha do resultado ---------- */
+function previaResF(){const out=[];
+  try{const m=maiorImprevisto(),r=S.pots.reserva;out.push(r>=m?TXT_PREVIA_RES_COBRE(m,fr(r-m)):TXT_PREVIA_RES_FALTA(m,fr(m-r)))}catch(e){}
+  try{const s=dpSonhoFalta(dpFaixa());if(s)out.push(s)}catch(e){}
+  return out}
+{const _l=linhaResultadoF;linhaResultadoF=function(res){const antes=res&&res.querySelector('.linha-div-f');const out=_l.apply(this,arguments);
+  try{const l=res&&res.querySelector('.linha-div-f');if(l&&!antes&&!l.querySelector('.previa-res-f')){const p=previaResF();
+    if(p.length)l.insertAdjacentHTML('beforeend',`<small class="previa-res-f">${p.join(' ')}</small>`)}}catch(e){}
+  return out}}
+/* ---------- 2. "Como decidiu" ---------- */
+function tvHist(){if(!Array.isArray(S.decHist)){S.decHist=[];if(S.decSem&&S.decSem.ef)S.decHist.push({w:S.decSem.w,ef:S.decSem.ef})}return S.decHist}
+function tvRegistra(){const d=S.decSem;if(!d||!d.ef)return;const h=tvHist();if(h.length&&h[0].w===d.w)return;
+  h.unshift({w:d.w,ef:d.ef});if(h.length>TV_HIST_MAX)h.length=TV_HIST_MAX}
+function comoDecidiu(){const h=tvHist().map(x=>tvGrupo(x.ef)).filter(Boolean);if(h.length<TV_HIST_MIN)return null;
+  const n={};h.forEach(g=>n[g]=(n[g]||0)+1);
+  // ordem fixa dos potes, sem placar (Curadoria, 03/12): Agora, Reserva, Sonho, Compartilhar e, por último, Esperar
+  const ord=TV_ORDEM.filter(g=>n[g]>0),top=Object.keys(n).sort((a,b)=>n[b]-n[a])[0],leitura=(n[top]/h.length>0.5)?top:'misto';
+  return {total:h.length,cont:ord.map(g=>({g,n:n[g]})),leitura}}
+function comoDecidiuHtml(){const c=comoDecidiu();if(!c)return '';
+  return `<div class="como-decidiu-f"><h4 class="dp-h">${TXT_COMO_DECIDIU_TIT}</h4><p>${TXT_COMO_DECIDIU_LINHA(c.total)}</p>
+    <ul>${c.cont.map(x=>`<li>${TV_GRUPOS[x.g]}: ${x.n} ${x.n===1?'vez':'vezes'}</li>`).join('')}</ul><p>${TXT_COMO_DECIDIU_LEITURA[c.leitura]}</p></div>`}
+// guarda a decisão logo depois de confirmada (o evento 'decisao_semana' sai na mesma hora)
+{const _e=evento;evento=function(tipo){const r=_e.apply(this,arguments);try{if(tipo==='decisao_semana'){tvRegistra();save()}}catch(e){}return r}}
+// a Carta (8+) ganha a seção antes do botão de seguir; a 5–7 (tela única) fica como está
+{const _c=cartaDiaPotes;cartaDiaPotes=function(ctx){const r=_c.apply(this,arguments);
+  try{if(faixa().id!=='5-7'){const b=document.getElementById('wk-ok'),box=b&&b.closest('.row');const h=comoDecidiuHtml();
+    if(box&&h&&!document.querySelector('.como-decidiu-f')){box.insertAdjacentHTML('beforebegin',h);evento('como_decidiu','carta:'+comoDecidiu().leitura)}}}catch(e){}
+  return r}}
+try{if(!ESTADO_SOBE.includes('decHist'))ESTADO_SOBE.push('decHist')}catch(e){}
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
    - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
