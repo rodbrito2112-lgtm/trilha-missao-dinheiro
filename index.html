@@ -1758,13 +1758,17 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 /* v5.7 · imprevisto grande anunciado (70-imprevisto-grande.js) */
 .grande-f{margin:10px 0;padding:10px 12px;border-radius:14px;border:2px solid var(--border);background:var(--card,transparent)}
 .grande-f p,.grande-nota-f{margin:4px 0}
+.qc-card{margin:12px 0}
+.qc-obj{list-style:none;padding:0;margin:8px 0}.qc-obj li{margin:4px 0}.qc-obj li.ok{font-weight:700}
+.qc-sem{margin:10px 0;padding:10px 12px;border-radius:14px;border:2px solid var(--border)}.qc-sem small{display:block;margin:4px 0}
+.qc-erro{color:var(--danger,#c0392b);font-weight:700}.qc-msg{font-weight:700}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.8"} /* Trilha v5.8 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.9"} /* Trilha v5.9 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -19724,6 +19728,187 @@ function cobrarContaF(v){const nome=TXT_CONTA_NOME,P=S.pots,p=Math.max(0,Math.fl
     if(h){const nx=h.nextElementSibling;if(nx&&nx.tagName==='UL')nx.insertAdjacentHTML('afterbegin',li);else if(nx)nx.outerHTML=`<ul>${li}</ul>`;else h.insertAdjacentHTML('afterend',`<ul>${li}</ul>`)}}}catch(e){}
   return r}}
 try{['rendaHistF','contaSemF','contaVistaF'].forEach(k=>{if(!ESTADO_SOBE.includes(k))ESTADO_SOBE.push(k)})}catch(e){}
+/* 72 · Trilha Viva v1, fatia 4 (v5.9, Head, 03/12/2026): o quebra-cabeça da semana (arquitetura N v1.1, A7; matriz J15).
+   - A partir dos 8 anos. Um plano de 2 semanas (8–10) ou 3 a 4 semanas (11+), com renda e gastos CONHECIDOS e objetivos declarados.
+     A criança decide quanto vai para o Sonho e para a Reserva em cada semana; o Agora fica com o resto e paga os gastos.
+     Há várias soluções certas. Nada é sorteado (regra 4). Usa moedas do plano, nunca as Sementes da criança.
+   - Dá para refazer quantas vezes quiser. Errar não tira nada; o botão "Conferir" diz qual objetivo ainda falta.
+   - Prêmio: QC_SEMENTES fixas na 1ª vez que resolve cada quebra-cabeça, no máximo 1 por semana do jogo (regra 3: domínio,
+     valor fixo, teto próprio). Conta como dia de prática. O próximo quebra-cabeça abre na semana seguinte.
+   - Conteúdo (QC_DADOS): Curadoria, em lotes. Os de agora são provisórios, 1 por faixa. O teste confere que todo
+     quebra-cabeça tem solução e mais de uma. */
+const QC_SEMENTES=10, QC_MIN_LICOES=3;
+const QC_DADOS={ // Curadoria, 03/12: 9 por faixa (o 1º revisado + 8 novos); adultos usam os de 14-17
+ '8-10':[
+  {id:'q810-1',titulo:'A bola nova',intro:'Você ganha 10 moedas por semana e paga um lanche de 3. Quer uma bola de 8 e também quer guardar para quando algo der errado.',
+   semanas:[{renda:10,gastos:[['Lanche',3]]},{renda:10,gastos:[['Lanche',3]]}],
+   objetivos:[{tipo:'sonho',n:8,t:'Juntar 8 no Sonho para a bola'},{tipo:'reserva',n:4,t:'Ter pelo menos 4 na Reserva no fim'}],
+   porque:'Você pagou os lanches com o Agora e ainda guardou para a bola e para a Reserva. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q810-2',titulo:'O livro e o cinema',intro:'Você ganha 8 moedas por semana. Na semana 2 tem um cinema de 4. Quer um livro de 6.',
+   semanas:[{renda:8,gastos:[['Lanche',2]]},{renda:8,gastos:[['Ingresso do cinema',4]]}],
+   objetivos:[{tipo:'sonho',n:6,t:'Juntar 6 no Sonho para o livro'},{tipo:'reserva',n:3,t:'Ter pelo menos 3 na Reserva no fim'}],
+   porque:'O cinema já era conhecido, então uma parte ficou no Agora para ele. Sobrou pouco, e cada moeda ganhou um destino. Há outros jeitos de dividir que também fecham.'},
+  {id:'q810-3',titulo:'Figurinhas',intro:'Você ganha 6 moedas por semana e compra 2 de figurinhas em cada uma. Quer guardar e também quer sobrar um pouco para usar.',
+   semanas:[{renda:6,gastos:[['Figurinhas',2]]},{renda:6,gastos:[['Figurinhas',2]]}],
+   objetivos:[{tipo:'reserva',n:4,t:'Ter pelo menos 4 na Reserva no fim'},{tipo:'agora',n:3,t:'Sobrar pelo menos 3 no Agora para usar'}],
+   porque:'Guardar e usar dividem o mesmo dinheiro: cada moeda a mais na Reserva é uma a menos no Agora. Você achou um ponto que serve para os dois, e há outros pontos que também servem.'},
+  {id:'q810-4',titulo:'O conserto da bicicleta',intro:'Você ganha 10 moedas por semana e paga um lanche de 3. Na semana 2, a bicicleta vai para o conserto (4), pago com a Reserva. Quer um jogo de 5.',
+   semanas:[{renda:10,gastos:[['Lanche',3]]},{renda:10,gastos:[['Lanche',3],['Conserto da bicicleta',4,'reserva']]}],
+   objetivos:[{tipo:'sonho',n:5,t:'Juntar 5 no Sonho para o jogo'},{tipo:'reserva',n:2,t:'Terminar com pelo menos 2 na Reserva, depois do conserto'}],
+   porque:'A bicicleta quebrou, e é para isso que a Reserva existe. Como você guardou antes, ela pagou o conserto e ainda sobrou. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q810-5',titulo:'O presente do amigo',intro:'Você ganha 7 moedas por semana. Na semana 2 tem o presente de aniversário de um amigo, de 5. Quer um quebra-cabeça de 4.',
+   semanas:[{renda:7,gastos:[['Lanche',2]]},{renda:7,gastos:[['Presente do amigo',5]]}],
+   objetivos:[{tipo:'sonho',n:4,t:'Juntar 4 no Sonho para o quebra-cabeça'},{tipo:'agora',n:2,t:'Sobrar pelo menos 2 no Agora para usar'}],
+   porque:'O presente era conhecido, então o Agora precisou ter espaço para ele na semana 2. Quem pensa antes não fica sem dinheiro na hora. Há outros jeitos de dividir que também fecham.'},
+  {id:'q810-6',titulo:'O jogo de tabuleiro',intro:'Você ganha 9 moedas por semana. Na semana 1 tem um passeio de 3, e na semana 2 um lanche de 2. Quer um jogo de tabuleiro de 7.',
+   semanas:[{renda:9,gastos:[['Passeio no parque',3]]},{renda:9,gastos:[['Lanche',2]]}],
+   objetivos:[{tipo:'sonho',n:7,t:'Juntar 7 no Sonho para o jogo'},{tipo:'reserva',n:4,t:'Ter pelo menos 4 na Reserva no fim'}],
+   porque:'Você fez o passeio e ainda chegou ao jogo, porque guardou um pouco em cada semana. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q810-7',titulo:'Uma semana apertada',intro:'Na semana 1 você ganha 5 moedas, e na semana 2 ganha 9. Na semana 2 tem um cinema de 3. Quer guardar na Reserva e no Sonho.',
+   semanas:[{renda:5,gastos:[['Lanche',2]]},{renda:9,gastos:[['Lanche',2],['Ingresso do cinema',3]]}],
+   objetivos:[{tipo:'reserva',n:3,t:'Ter pelo menos 3 na Reserva no fim'},{tipo:'sonho',n:3,t:'Juntar 3 no Sonho'}],
+   porque:'Quando a semana é apertada, dá para guardar menos nela e mais na outra. O plano olha as duas juntas. Há outros jeitos de dividir que também fecham.'},
+  {id:'q810-8',titulo:'Guardar para usar depois',intro:'Você ganha 8 moedas por semana e paga um lanche de 2. No fim, quer ter 5 no Agora para um passeio e também quer guardar na Reserva.',
+   semanas:[{renda:8,gastos:[['Lanche',2]]},{renda:8,gastos:[['Lanche',2]]}],
+   objetivos:[{tipo:'agora',n:5,t:'Sobrar pelo menos 5 no Agora para o passeio'},{tipo:'reserva',n:4,t:'Ter pelo menos 4 na Reserva no fim'}],
+   porque:'Usar também faz parte do plano. Deixar dinheiro no Agora para o passeio é uma escolha, e a Reserva continua guardada para quando algo der errado. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q810-9',titulo:'A mochila rasgou',intro:'Você ganha 6 moedas por semana. Na semana 2, o conserto da mochila (3) sai da Reserva. Quer um livro de 4.',
+   semanas:[{renda:6,gastos:[['Material de desenho',2]]},{renda:6,gastos:[['Conserto da mochila',3,'reserva']]}],
+   objetivos:[{tipo:'sonho',n:4,t:'Juntar 4 no Sonho para o livro'},{tipo:'reserva',n:1,t:'Terminar com pelo menos 1 na Reserva, depois do conserto'}],
+   porque:'A mochila rasgou, e a Reserva pagou o conserto, porque ela existe para isso. Sem ela, o livro ia ficar para depois. Há outros jeitos de dividir que também dão certo.'}],
+ '11-13':[
+  {id:'q1113-1',titulo:'O fone e o aniversário',intro:'Você ganha 12 moedas por semana e paga 4 de transporte. Na semana 2 tem o presente do aniversário de um amigo. Quer um fone de 10.',
+   semanas:[{renda:12,gastos:[['Transporte',4]]},{renda:12,gastos:[['Transporte',4],['Presente do amigo',6]]},{renda:12,gastos:[['Transporte',4]]}],
+   objetivos:[{tipo:'sonho',n:10,t:'Juntar 10 no Sonho para o fone'},{tipo:'reserva',n:4,t:'Ter pelo menos 4 na Reserva no fim'},{tipo:'agora',n:2,t:'Sobrar pelo menos 2 no Agora para usar'}],
+   porque:'O presente da semana 2 já era conhecido, então o plano deixou espaço para ele no Agora. Planejar o que se sabe libera a Reserva para o que ninguém sabe. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1113-2',titulo:'A assinatura que se repete',intro:'Você ganha 12 moedas por semana e paga 3 de assinatura de música em todas. Na semana 2 tem um lanche com amigos. Quer uma camiseta de 14.',
+   semanas:[{renda:12,gastos:[['Assinatura de música',3]]},{renda:12,gastos:[['Assinatura de música',3],['Lanche com amigos',4]]},{renda:12,gastos:[['Assinatura de música',3]]}],
+   objetivos:[{tipo:'sonho',n:14,t:'Juntar 14 no Sonho para a camiseta'},{tipo:'reserva',n:6,t:'Ter pelo menos 6 na Reserva no fim'},{tipo:'agora',n:2,t:'Sobrar pelo menos 2 no Agora'}],
+   porque:'A assinatura é um gasto fixo: sai toda semana, ganhe você muito ou pouco. Quando o fixo está no plano, o resto cabe, mesmo com pouca folga. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1113-3',titulo:'O fone quebrou',intro:'Você ganha 10 moedas por semana e paga um lanche de 3. Na semana 3, o conserto do fone (6) sai da Reserva. Quer um livro de 8.',
+   semanas:[{renda:10,gastos:[['Lanche',3]]},{renda:10,gastos:[['Lanche',3]]},{renda:10,gastos:[['Lanche',3],['Conserto do fone',6,'reserva']]}],
+   objetivos:[{tipo:'sonho',n:8,t:'Juntar 8 no Sonho para o livro'},{tipo:'reserva',n:2,t:'Terminar com pelo menos 2 na Reserva, depois do conserto'},{tipo:'agora',n:2,t:'Sobrar pelo menos 2 no Agora'}],
+   porque:'O fone quebrou, e é para isso que a Reserva existe. Como você guardou nas semanas antes, ela pagou o conserto sem tirar do Sonho. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1113-4',titulo:'Renda que muda',intro:'Você ganha 6 moedas numa semana e 14 na outra, alternando, e paga 4 de transporte em todas. Quer um tênis de 12.',
+   semanas:[{renda:6,gastos:[['Transporte',4]]},{renda:14,gastos:[['Transporte',4]]},{renda:6,gastos:[['Transporte',4]]},{renda:14,gastos:[['Transporte',4]]}],
+   objetivos:[{tipo:'sonho',n:12,t:'Juntar 12 no Sonho para o tênis'},{tipo:'reserva',n:6,t:'Ter pelo menos 6 na Reserva no fim'},{tipo:'agora',n:3,t:'Sobrar pelo menos 3 no Agora'}],
+   porque:'Quando a renda muda, guardar mais nas semanas boas segura as semanas fracas. O plano de 4 semanas mostra isso melhor que uma semana sozinha. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1113-5',titulo:'O show no fim do mês',intro:'Você ganha 10 moedas por semana e paga um lanche de 2. Na semana 4 tem um show de 12, pago com o Agora. Quer um fone de 12.',
+   semanas:[{renda:10,gastos:[['Lanche',2]]},{renda:10,gastos:[['Lanche',2]]},{renda:10,gastos:[['Lanche',2]]},{renda:10,gastos:[['Lanche',2],['Ingresso do show',12]]}],
+   objetivos:[{tipo:'sonho',n:12,t:'Juntar 12 no Sonho para o fone'},{tipo:'reserva',n:5,t:'Ter pelo menos 5 na Reserva no fim'},{tipo:'agora',n:1,t:'Sobrar pelo menos 1 no Agora'}],
+   porque:'O show estava marcado, então o Agora foi juntando aos poucos para ele. Um gasto grande e conhecido pede espaço nas semanas antes. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1113-6',titulo:'A inscrição no campeonato',intro:'Você ganha 12 moedas por semana. Na semana 1 tem a inscrição no campeonato, de 8, e depois um lanche de 3 por semana. Quer uma bola de 14.',
+   semanas:[{renda:12,gastos:[['Inscrição no campeonato',8]]},{renda:12,gastos:[['Lanche',3]]},{renda:12,gastos:[['Lanche',3]]}],
+   objetivos:[{tipo:'sonho',n:14,t:'Juntar 14 no Sonho para a bola'},{tipo:'reserva',n:4,t:'Ter pelo menos 4 na Reserva no fim'},{tipo:'agora',n:2,t:'Sobrar pelo menos 2 no Agora'}],
+   porque:'A semana 1 começou pesada e sobrou pouco para guardar. As semanas seguintes compensaram. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1113-7',titulo:'Presente e Reserva',intro:'Você ganha 9 moedas por semana e paga um lanche de 2. Na semana 2 tem um presente de 5. Quer um jogo de 8.',
+   semanas:[{renda:9,gastos:[['Lanche',2]]},{renda:9,gastos:[['Lanche',2],['Presente do amigo',5]]},{renda:9,gastos:[['Lanche',2]]}],
+   objetivos:[{tipo:'sonho',n:8,t:'Juntar 8 no Sonho para o jogo'},{tipo:'reserva',n:4,t:'Ter pelo menos 4 na Reserva no fim'},{tipo:'agora',n:3,t:'Sobrar pelo menos 3 no Agora'}],
+   porque:'Com pouca folga, cada moeda precisou de um destino. Você pagou o presente, guardou e ainda sobrou para usar. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1113-8',titulo:'A tela do celular',intro:'Você ganha 8 moedas por semana e paga um lanche de 2. Na semana 4, o conserto da tela (9) sai da Reserva. Quer um fone de 8.',
+   semanas:[{renda:8,gastos:[['Lanche',2]]},{renda:8,gastos:[['Lanche',2]]},{renda:8,gastos:[['Lanche',2]]},{renda:8,gastos:[['Lanche',2],['Conserto da tela',9,'reserva']]}],
+   objetivos:[{tipo:'sonho',n:8,t:'Juntar 8 no Sonho para o fone'},{tipo:'reserva',n:3,t:'Terminar com pelo menos 3 na Reserva, depois do conserto'},{tipo:'agora',n:2,t:'Sobrar pelo menos 2 no Agora'}],
+   porque:'A tela quebrou, e a Reserva pagou, porque é para isso que ela existe. Como foi guardando um pouco por semana, deu para pagar o conserto e chegar ao fone. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1113-9',titulo:'O mês da festa',intro:'Você ganha 11 moedas por semana e paga 3 de transporte. Na semana 3 tem a festa da praça, de 6. Quer uma mochila de 15.',
+   semanas:[{renda:11,gastos:[['Transporte',3]]},{renda:11,gastos:[['Transporte',3]]},{renda:11,gastos:[['Transporte',3],['Festa da praça',6]]},{renda:11,gastos:[['Transporte',3]]}],
+   objetivos:[{tipo:'sonho',n:15,t:'Juntar 15 no Sonho para a mochila'},{tipo:'reserva',n:5,t:'Ter pelo menos 5 na Reserva no fim'},{tipo:'agora',n:4,t:'Sobrar pelo menos 4 no Agora'}],
+   porque:'A festa entrou no plano desde o começo, e por isso não precisou sair da Reserva nem do Sonho. Há outros jeitos de dividir que também fecham.'}],
+ '14-17':[
+  {id:'q1417-1',titulo:'O curso e o conserto anunciado',intro:'Você ganha 20 moedas por semana e paga 6 de transporte. Na semana 3, o conserto do celular (10) sai da Reserva. Quer um curso de 25.',
+   semanas:[{renda:20,gastos:[['Transporte',6]]},{renda:20,gastos:[['Transporte',6]]},{renda:20,gastos:[['Transporte',6],['Conserto do celular',10,'reserva']]},{renda:20,gastos:[['Transporte',6]]}],
+   objetivos:[{tipo:'sonho',n:25,t:'Juntar 25 no Sonho para o curso'},{tipo:'reserva',n:6,t:'Terminar com pelo menos 6 na Reserva, depois do conserto'},{tipo:'agora',n:4,t:'Sobrar pelo menos 4 no Agora'}],
+   porque:'O celular quebrou, e a Reserva existe para isso. Como o conserto foi avisado, deu para guardar antes: a Reserva não zerou, e o curso coube no mesmo mês. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1417-2',titulo:'O primeiro freela',intro:'Seus freelas pagam 30 numa semana e 10 na outra, alternando. Você paga 5 de transporte por semana, e na semana 2 vem o plano do celular, de 8. Quer um fone de 30.',
+   semanas:[{renda:30,gastos:[['Transporte',5]]},{renda:10,gastos:[['Transporte',5],['Plano do celular',8]]},{renda:30,gastos:[['Transporte',5]]},{renda:10,gastos:[['Transporte',5]]}],
+   objetivos:[{tipo:'sonho',n:30,t:'Juntar 30 no Sonho para o fone'},{tipo:'reserva',n:12,t:'Ter pelo menos 12 na Reserva no fim'},{tipo:'agora',n:6,t:'Sobrar pelo menos 6 no Agora'}],
+   porque:'Com a renda irregular, a semana boa precisa deixar dinheiro no Agora para a semana fraca. O plano olha o mês inteiro, não a semana. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1417-3',titulo:'Assinaturas e show',intro:'Você ganha 25 moedas por semana e paga 7 de assinaturas em todas. Na semana 3 tem um show de 15. Quer um tênis de 40.',
+   semanas:[{renda:25,gastos:[['Assinaturas',7]]},{renda:25,gastos:[['Assinaturas',7]]},{renda:25,gastos:[['Assinaturas',7],['Ingresso do show',15]]},{renda:25,gastos:[['Assinaturas',7]]}],
+   objetivos:[{tipo:'sonho',n:40,t:'Juntar 40 no Sonho para o tênis'},{tipo:'reserva',n:10,t:'Ter pelo menos 10 na Reserva no fim'},{tipo:'agora',n:5,t:'Sobrar pelo menos 5 no Agora'}],
+   porque:'As assinaturas somam 28 no plano sem chamar atenção. Quando elas entram na conta, dá para ver o quanto pesam e ainda caber o show e o tênis. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1417-4',titulo:'O notebook usado',intro:'Você ganha 20 moedas por semana e paga 5 de transporte. Na semana 4, o conserto do notebook (15) sai da Reserva. Quer um curso de 34.',
+   semanas:[{renda:20,gastos:[['Transporte',5]]},{renda:20,gastos:[['Transporte',5]]},{renda:20,gastos:[['Transporte',5]]},{renda:20,gastos:[['Transporte',5],['Conserto do notebook',15,'reserva']]}],
+   objetivos:[{tipo:'sonho',n:34,t:'Juntar 34 no Sonho para o curso'},{tipo:'reserva',n:5,t:'Terminar com pelo menos 5 na Reserva, depois do conserto'},{tipo:'agora',n:4,t:'Sobrar pelo menos 4 no Agora'}],
+   porque:'O notebook quebrou, e a Reserva pagou o conserto sem mexer no curso. Separar os potes impede que um problema apague um plano. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1417-5',titulo:'O mês justo',intro:'Você ganha 18 moedas por semana e paga 4 de lanche e 4 de transporte em todas. Quer um fone de 28.',
+   semanas:[{renda:18,gastos:[['Lanche',4],['Transporte',4]]},{renda:18,gastos:[['Lanche',4],['Transporte',4]]},{renda:18,gastos:[['Lanche',4],['Transporte',4]]},{renda:18,gastos:[['Lanche',4],['Transporte',4]]}],
+   objetivos:[{tipo:'sonho',n:28,t:'Juntar 28 no Sonho para o fone'},{tipo:'reserva',n:8,t:'Ter pelo menos 8 na Reserva no fim'},{tipo:'agora',n:3,t:'Sobrar pelo menos 3 no Agora'}],
+   porque:'Os gastos de todo dia levam quase metade da renda. Com só 1 moeda de folga, o plano precisou de precisão. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1417-6',titulo:'Presente e viagem',intro:'Você ganha 22 moedas por semana e paga 6 de transporte. Na semana 2 tem um presente de 10, e na semana 4 uma viagem com amigos de 12. Quer um curso de 30.',
+   semanas:[{renda:22,gastos:[['Transporte',6]]},{renda:22,gastos:[['Transporte',6],['Presente de aniversário',10]]},{renda:22,gastos:[['Transporte',6]]},{renda:22,gastos:[['Transporte',6],['Viagem com amigos',12]]}],
+   objetivos:[{tipo:'sonho',n:30,t:'Juntar 30 no Sonho para o curso'},{tipo:'reserva',n:8,t:'Ter pelo menos 8 na Reserva no fim'},{tipo:'agora',n:2,t:'Sobrar pelo menos 2 no Agora'}],
+   porque:'Dois gastos grandes e conhecidos no mesmo mês pedem que o Agora guarde para eles antes. Assim, nem a Reserva nem o curso pagam a viagem. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1417-7',titulo:'O pneu furado',intro:'Você ganha 16 moedas por semana e paga um lanche de 3. Na semana 2, o conserto do pneu da bicicleta (6) sai da Reserva. Quer um tênis de 34.',
+   semanas:[{renda:16,gastos:[['Lanche',3]]},{renda:16,gastos:[['Lanche',3],['Conserto do pneu',6,'reserva']]},{renda:16,gastos:[['Lanche',3]]},{renda:16,gastos:[['Lanche',3]]}],
+   objetivos:[{tipo:'sonho',n:34,t:'Juntar 34 no Sonho para o tênis'},{tipo:'reserva',n:6,t:'Terminar com pelo menos 6 na Reserva, depois do conserto'},{tipo:'agora',n:4,t:'Sobrar pelo menos 4 no Agora'}],
+   porque:'O pneu furou cedo, na semana 2, então a Reserva precisou ser montada logo no começo e depois refeita. Há outros jeitos de dividir que também fecham.'},
+  {id:'q1417-8',titulo:'Renda variável',intro:'Seus trabalhos pagam 10, 30, 15 e 25 nas 4 semanas, e o transporte custa 5 por semana. Quer uma câmera usada de 35.',
+   semanas:[{renda:10,gastos:[['Transporte',5]]},{renda:30,gastos:[['Transporte',5]]},{renda:15,gastos:[['Transporte',5]]},{renda:25,gastos:[['Transporte',5]]}],
+   objetivos:[{tipo:'sonho',n:35,t:'Juntar 35 no Sonho para a câmera'},{tipo:'reserva',n:15,t:'Ter pelo menos 15 na Reserva no fim'},{tipo:'agora',n:6,t:'Sobrar pelo menos 6 no Agora'}],
+   porque:'Com a renda variando, o plano não pode depender da média: na semana 1 quase não sobra. Guardar mais nas semanas boas fecha o mês. Há outros jeitos de dividir que também dão certo.'},
+  {id:'q1417-9',titulo:'O curso online',intro:'Você ganha 24 moedas por semana e paga 5 de transporte. Na semana 1 tem o material do curso, de 10. Quer um notebook usado de 48.',
+   semanas:[{renda:24,gastos:[['Transporte',5],['Material do curso',10]]},{renda:24,gastos:[['Transporte',5]]},{renda:24,gastos:[['Transporte',5]]},{renda:24,gastos:[['Transporte',5]]}],
+   objetivos:[{tipo:'sonho',n:48,t:'Juntar 48 no Sonho para o notebook'},{tipo:'reserva',n:12,t:'Ter pelo menos 12 na Reserva no fim'},{tipo:'agora',n:4,t:'Sobrar pelo menos 4 no Agora'}],
+   porque:'O material do curso pesou na semana 1, e o Sonho cresceu mais nas semanas seguintes. Um começo mais lento não impede de chegar. Há outros jeitos de dividir que também fecham.'}]
+};
+const TXT_QC_TIT='🧩 Quebra-cabeça da semana';
+const TXT_QC_CARD=(n,p)=>p?'Resolvido nesta semana. Jogar de novo é treino; o próximo abre na semana que vem.':`Monte um plano de ${n} semanas. Há mais de uma resposta certa. Vale ${QC_SEMENTES} Sementes na primeira vez que você resolver.`;
+const TXT_QC_BOTAO='Montar o plano', TXT_QC_CONFERIR='Conferir o plano', TXT_QC_SAIR='Sair', TXT_QC_MOEDAS='moedas do plano';
+const TXT_QC_SEMANA=(i,r)=>`Semana ${i}: ganha ${r}`;
+const TXT_QC_AGORA=a=>a<0?(a===-1?'Falta 1 no Agora para os gastos':`Faltam ${-a} no Agora para os gastos`):`O Agora fica com ${a}`;
+const TXT_QC_RESERVA_FALTA=(n,v)=>`A Reserva ainda não tem ${v} para pagar: ${n}`;
+const TXT_QC_FALTA=t=>`Ainda falta: ${t}. Mude a divisão e confira de novo.`;
+const TXT_QC_FALTA_GASTO='Ainda falta: pagar todos os gastos. Em alguma semana o pote não tem o bastante.';
+const TXT_QC_OK='Plano fechado!', TXT_QC_GANHOU=n=>`+${n} Sementes por resolver.`, TXT_QC_TREINO='Treino: as Sementes já vieram na primeira vez.';
+const qcFaixaOk=()=>{try{return faixa().id!=='5-7'}catch(e){return false}};
+const qcLista=()=>QC_DADOS[faixa().id]||QC_DADOS['14-17'];
+const qcFeitos=()=>(S.qcRes=S.qcRes||{});
+const qcPagouSemana=()=>S.qcPagoW===S.week;
+function qcAtual(){const L=qcLista(),R=qcFeitos();
+  if(qcPagouSemana()&&S.qcUltimo){const u=L.find(p=>p.id===S.qcUltimo);if(u)return u}
+  return L.find(p=>!R[p.id])||L[(S.week||0)%L.length]}
+// avaliação pura: plano = [{s,r}] por semana → saldos e objetivos
+function qcAvalia(p,plano){let ag=0,res=0,so=0,gOk=true;const linhas=[];
+  p.semanas.forEach((w,i)=>{const x=plano[i]||{s:0,r:0};let gA=0,gR=0;w.gastos.forEach(g=>{if(g[2]==='reserva')gR+=g[1];else gA+=g[1]});
+    ag+=w.renda-x.s-x.r-gA;res+=x.r;so+=x.s;const resAntes=res;res-=gR;
+    const okA=ag>=0,okR=res>=0;if(!okA||!okR)gOk=false;linhas.push({ag,res,so,okA,okR,gR,resAntes})});
+  const fim={agora:ag,reserva:res,sonho:so};
+  const obj=p.objetivos.map(o=>({t:o.t,ok:gOk&&fim[o.tipo]>=o.n}));
+  return {linhas,fim,obj,gastosOk:gOk,ok:gOk&&obj.every(o=>o.ok)}}
+function qcCard(){if(!qcFaixaOk()||(typeof licoesFeitasV41==='function'?licoesFeitasV41():0)<QC_MIN_LICOES)return '';const p=qcAtual();if(!p)return '';
+  return `<div class="card qc-card"><div class="eyebrow">${TXT_QC_TIT}</div><b>${escF(p.titulo)}</b><p class="md-nota">${TXT_QC_CARD(p.semanas.length,qcPagouSemana())}</p>
+    <div class="btns"><button class="sbtn pri" data-act="qcAbrir">${TXT_QC_BOTAO}</button></div></div>`}
+ACT.qcAbrir=()=>{const p=qcAtual();if(!p)return;const plano=p.semanas.map(()=>({s:0,r:0}));let msg='';try{evento('quebra','abriu:'+p.id)}catch(e){}
+  const m=modal('');
+  const draw=()=>{const a=qcAvalia(p,plano);
+    m.firstChild.innerHTML=`<div class="eyebrow">${TXT_QC_TIT}</div><h2>${escF(p.titulo)}</h2><p>${escF(p.intro)}</p><p class="md-nota">Tudo aqui é em ${TXT_QC_MOEDAS}, não nas suas Sementes.</p>
+      <ul class="qc-obj">${a.obj.map(o=>`<li class="${o.ok?'ok':''}">${o.ok?'✔':'○'} ${escF(o.t)}</li>`).join('')}</ul>
+      ${p.semanas.map((w,i)=>{const l=a.linhas[i];return `<div class="qc-sem"><b>${TXT_QC_SEMANA(i+1,w.renda)}</b>
+        <small>Gastos: ${w.gastos.map(g=>`${escF(g[0])} ${g[1]}${g[2]==='reserva'?' (da Reserva)':''}`).join(', ')}</small>
+        ${['s','r'].map(k=>`<div class="rule-row"><span>${k==='s'?'Para o Sonho':'Para a Reserva'}</span><span class="stepper"><button data-q="${i}" data-k="${k}" data-d="-1" aria-label="Menos">−</button><b>${plano[i][k]}</b><button data-q="${i}" data-k="${k}" data-d="1" aria-label="Mais">+</button></span></div>`).join('')}
+        <small class="${l.okA&&l.okR?'':'qc-erro'}">${TXT_QC_AGORA(l.ag)}${l.gR?` · ${l.okR?`Reserva paga ${l.gR}, fica com ${l.res}`:TXT_QC_RESERVA_FALTA(w.gastos.find(g=>g[2]==='reserva')[0],l.gR)}`:''}</small></div>`}).join('')}
+      ${msg?`<p class="qc-msg">${msg}</p>`:''}
+      <div class="row"><button class="sbtn" id="qc-sair">${TXT_QC_SAIR}</button><button class="btn" id="qc-ok">${TXT_QC_CONFERIR}</button></div>`;
+    m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,k=b.dataset.k,nv=plano[i][k]+(+b.dataset.d);if(nv<0||nv>p.semanas[i].renda*p.semanas.length)return;plano[i][k]=nv;msg='';draw()});
+    m.querySelector('#qc-sair').onclick=()=>{m.remove();render()};
+    m.querySelector('#qc-ok').onclick=()=>{const r=qcAvalia(p,plano);
+      if(!r.ok){const f=r.gastosOk?r.obj.find(o=>!o.ok):null;msg=f?TXT_QC_FALTA(f.t):TXT_QC_FALTA_GASTO;try{evento('quebra','conferiu_falta:'+p.id)}catch(e){}draw();try{m.querySelector('.qc-msg').scrollIntoView({block:'center'})}catch(e){}return}
+      qcResolveu(p,m)}};
+  draw()};
+function qcResolveu(p,m){const R=qcFeitos(),nova=!R[p.id],paga=nova&&!qcPagouSemana();
+  if(nova)R[p.id]={w:S.week};
+  if(paga){S.qcPagoW=S.week;S.qcUltimo=p.id;try{receber(QC_SEMENTES,'Quebra-cabeça da semana')}catch(e){}}
+  try{markPractice()}catch(e){}
+  try{evento('quebra','resolveu:'+p.id+(paga?':pago':':treino'))}catch(e){}save();
+  m.firstChild.innerHTML=`<div class="eyebrow">${TXT_QC_TIT}</div><h2>${TXT_QC_OK}</h2><p>${escF(p.porque)}</p>
+    <p class="okf">${paga?TXT_QC_GANHOU(QC_SEMENTES):TXT_QC_TREINO}</p><div class="row"><button class="btn" id="qc-fim">Continuar</button></div>`;
+  m.querySelector('#qc-fim').onclick=()=>{m.remove();render()}}
+// na trilha (8+), logo depois do topo, como o Desafio relâmpago
+{const _r=render;render=function(){const out=_r.apply(this,arguments);
+  try{if(S.faixa&&TAB==='trilha'&&app){const main=app.querySelector('main.main'),h=qcCard();
+    if(main&&h&&!main.querySelector('.qc-card')){const ref=main.querySelector('.relampago')||main.querySelector('.hero');if(ref)ref.insertAdjacentHTML('afterend',h)}}}catch(e){}
+  return out}}
+try{['qcRes','qcPagoW','qcUltimo'].forEach(k=>{if(!ESTADO_SOBE.includes(k))ESTADO_SOBE.push(k)})}catch(e){}
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
    - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
