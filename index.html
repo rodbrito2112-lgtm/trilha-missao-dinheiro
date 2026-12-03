@@ -1756,7 +1756,7 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.5"} /* Trilha v5.5 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.5.1"} /* Trilha v5.5.1 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -18847,7 +18847,8 @@ function navFecharTopo(){
   const ms=[...document.querySelectorAll('.modal')];
   if(ms.length)return navFecharJanela(ms[ms.length-1]);
   const res=document.getElementById('res');
-  if(res){const b=res.querySelector('#res-go')||res.querySelector('.btn');if(b){b.click();return true}return false}
+  // v5.5.1: no resultado, "voltar" e Esc fecham e vão para a trilha; não abrem a próxima lição (teste do Rodrigo no celular, 03/12)
+  if(res){const b=res.querySelector('#res-go')||res.querySelector('.btn');if(b){if(b.dataset&&b.dataset.prox)delete b.dataset.prox;b.click();return true}return false}
   if(document.getElementById('lesson')){const x=document.getElementById('l-x');if(x){x.click();return true}return false}
   if(NAV_PILHA.length){ACT.navVoltar();return true}
   return false}
