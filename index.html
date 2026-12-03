@@ -1762,13 +1762,29 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 .qc-obj{list-style:none;padding:0;margin:8px 0}.qc-obj li{margin:4px 0}.qc-obj li.ok{font-weight:700}
 .qc-sem{margin:10px 0;padding:10px 12px;border-radius:14px;border:2px solid var(--border)}.qc-sem small{display:block;margin:4px 0}
 .qc-erro{color:var(--danger,#c0392b);font-weight:700}.qc-msg{font-weight:700}
+.tatil-monte{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;min-height:56px;padding:8px;margin:8px 0;border-radius:16px;border:2px dashed var(--border);touch-action:none}
+.tatil-sem{width:44px;height:44px;cursor:grab;touch-action:none}.tatil-sem img{width:100%;height:100%;pointer-events:none}
+.tatil-mais,.tatil-vazio{font-size:18px;margin-left:6px}
+.tatil-vidros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.tatil-vidro{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tatil-jar{position:relative;width:100%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;min-height:72px}
+.tatil-jar-img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tatil-dentro{position:absolute;left:22%;right:22%;bottom:16%;height:42%;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:1px;pointer-events:none}
+.tatil-mini{width:26%;height:auto}
+.tatil-nome{font-size:13px;margin-top:2px}.tatil-n{font-size:20px;font-weight:800}
+.tatil-volta{min-width:44px;min-height:36px;border-radius:12px;border:2px solid var(--border);background:transparent;font-size:16px;cursor:pointer}.tatil-volta:disabled{opacity:.35}
+.tatil-pulo{animation:tatilPulo .25s ease}@keyframes tatilPulo{50%{transform:scale(1.08)}}
+.tatil-fant{position:fixed;width:52px;height:52px;margin:-26px 0 0 -26px;pointer-events:none;z-index:9999}.tatil-fant img{width:100%}
+.potef-ic .tatil-ic{width:44px;height:44px;object-fit:contain}
+.arvore-f{text-align:center;margin:6px 0 10px}.arvore-f-img{width:min(220px,60vw);height:auto}.arvore-f p{font-weight:700;margin:4px 0}
+@media (prefers-reduced-motion:reduce){.tatil-pulo{animation:none}}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.9"} /* Trilha v5.9 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.10"} /* Trilha v5.10 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -19909,6 +19925,65 @@ function qcResolveu(p,m){const R=qcFeitos(),nova=!R[p.id],paga=nova&&!qcPagouSem
     if(main&&h&&!main.querySelector('.qc-card')){const ref=main.querySelector('.relampago')||main.querySelector('.hero');if(ref)ref.insertAdjacentHTML('afterend',h)}}}catch(e){}
   return out}}
 try{['qcRes','qcPagoW','qcUltimo'].forEach(k=>{if(!ESTADO_SOBE.includes(k))ESTADO_SOBE.push(k)})}catch(e){}
+/* 73 · Trilha Viva v1, fatia 5 (v5.10, Head, 03/12/2026): a 5–7 tátil (arquitetura N v1.1, M1; doc H §4 e §6.3).
+   - Só na 5–7. A janela de dividir vira 4 vidros (arte nova do Flow, aprovada pelo Rodrigo em 03/12): a criança toca num vidro
+     ou arrasta uma Semente até ele, uma de cada vez, e vê o vidro encher. "↩" devolve uma Semente do vidro para o monte.
+   - Na 1ª vez, os vidros começam vazios (doc H, D 2.6 opção A). Depois, começam com a regra dos potes, como nas outras faixas.
+   - O guia fala o nome do pote no 1º toque em cada vidro (se o aparelho tiver voz).
+   - Quando o monte acaba, "Pronto!" guarda a divisão: os mesmos efeitos da janela de sempre (aplicarDivisao, evento 'divisao').
+   - No Banco da 5–7, os potes viram os vidros, e o Sonho mostra a Árvore em 5 estágios (imagem, sem número de rendimento).
+   Textos provisórios: Curadoria. */
+const TATIL_ART='arte/tatil-', TATIL_MAX_MONTE=20, TATIL_MAX_VIDRO=12;
+const TXT_TATIL_TIT=n=>`Você tem ${n} ${n===1?'Semente':'Sementes'} para dividir`; // Curadoria: o Agora é para usar, então "guardar" não serve para os 4
+const TXT_TATIL_DICA='Toque num pote ou arraste uma Semente até ele.';
+const TXT_TATIL_PRONTO='Pronto!', TXT_TATIL_FALTA=n=>n===1?'Falta 1 no monte':`Faltam ${n} no monte`, TXT_TATIL_DEVOLVE='Tirar uma Semente';
+const TXT_TATIL_NO={agora:'no Agora',reserva:'na Reserva',sonho:'no Sonho',compartilhar:'no Compartilhar'}, TXT_TATIL_DO={agora:'do Agora',reserva:'da Reserva',sonho:'do Sonho',compartilhar:'do Compartilhar'};
+const TXT_TATIL_NOME={agora:'Agora: o que eu uso agora',reserva:'Reserva: para quando algo der errado',sonho:'Sonho: para o que eu quero muito',compartilhar:'Compartilhar: para ajudar alguém'};
+const TXT_ARVORE=['A sua Árvore acabou de brotar.','A sua Árvore está crescendo.','A sua Árvore já tem galhos.','A sua Árvore está florindo.','A sua Árvore deu frutinhos!'];
+const tatilOk=()=>{try{return faixa().id==='5-7'}catch(e){return false}};
+const tatilImg=(k,cls)=>`<img class="${cls||''}" src="${TATIL_ART}${k}.webp" alt="" draggable="false">`;
+function arvoreEstagioF(){const b=S.bank||{},a=b.arvore||0;const meta=S.sonhoMeta&&typeof SHOP!=='undefined'?SHOP.find(x=>x.id===S.sonhoMeta):null;
+  if(meta&&!S.owned[meta.id]){const v=typeof vistaDoSonho==='function'?vistaDoSonho(meta):0;if(v>0){const p=a/v;return p>=1?5:p>=0.7?4:p>=0.45?3:p>=0.2?2:1}}
+  return a>=60?5:a>=30?4:a>=15?3:a>=5?2:1}
+// a janela tátil de dividir
+function askSplitTatil(total,reason,then,origem){total=Math.round(total);if(total<=0){then&&then();return}
+  const primeira=!S.tatilVisto;const v=primeira?{agora:0,reserva:0,sonho:0,compartilhar:0}:divisaoPelaRegra(total);const v0=divisaoPelaRegra(total);const falou={};
+  const monte=()=>total-POTS.reduce((a,p)=>a+v[p.k],0);
+  const m=modal('');m.classList.add('tatil-modal');
+  const draw=()=>{const r=monte();
+    m.firstChild.innerHTML=`<div class="eyebrow">${escF(reason||'')}</div><h2>${TXT_TATIL_TIT(total)}</h2><p>${TXT_TATIL_DICA}</p>
+      <div class="tatil-monte" aria-label="Monte: ${r} Sementes">${Array.from({length:Math.min(r,TATIL_MAX_MONTE)},()=>`<span class="tatil-sem" data-sem="1">${tatilImg('semente')}</span>`).join('')}${r>TATIL_MAX_MONTE?`<b class="tatil-mais">+${r-TATIL_MAX_MONTE}</b>`:''}${r===0?`<b class="tatil-vazio">✔</b>`:''}</div>
+      <div class="tatil-vidros">${POTS.map(p=>`<div class="tatil-vidro" data-pote="${p.k}"><button type="button" class="tatil-jar" data-pote="${p.k}" aria-label="Pôr uma Semente ${TXT_TATIL_NO[p.k]||('no '+p.name)}">${tatilImg('vidro-'+p.k,'tatil-jar-img')}
+          <span class="tatil-dentro">${Array.from({length:Math.min(v[p.k],TATIL_MAX_VIDRO)},()=>tatilImg('semente','tatil-mini')).join('')}</span></button>
+        <b class="tatil-nome">${p.name}</b><span class="tatil-n">${v[p.k]}</span>
+        <button type="button" class="tatil-volta" data-volta="${p.k}" ${v[p.k]?'':'disabled'} aria-label="${TXT_TATIL_DEVOLVE} ${TXT_TATIL_DO[p.k]||('do '+p.name)}">↩</button></div>`).join('')}</div>
+      <div class="row"><button class="btn" id="tt-ok" ${r?'disabled':''}>${r?TXT_TATIL_FALTA(r):TXT_TATIL_PRONTO}</button></div>`;
+    m.querySelectorAll('.tatil-jar').forEach(b=>b.onclick=()=>poe(b.dataset.pote));
+    m.querySelectorAll('[data-volta]').forEach(b=>b.onclick=()=>{const k=b.dataset.volta;if(v[k]>0){v[k]--;draw()}});
+    m.querySelectorAll('[data-sem]').forEach(s=>s.onpointerdown=arrasta);
+    m.querySelector('#tt-ok').onclick=()=>{if(monte())return;fecha()}};
+  const poe=k=>{if(monte()<=0)return;v[k]++;if(!falou[k]){falou[k]=1;try{if(typeof falar==='function'&&S.somOuvirTatil!==false)falar(TXT_TATIL_NOME[k])}catch(e){}}draw();
+    const j=m.querySelector(`.tatil-vidro[data-pote="${k}"]`);if(j){j.classList.remove('tatil-pulo');void j.offsetWidth;j.classList.add('tatil-pulo')}};
+  // arrastar: um fantasma segue o dedo; ao soltar sobre um vidro, a Semente entra nele
+  function arrasta(e){e.preventDefault();const g=document.createElement('div');g.className='tatil-fant';g.innerHTML=tatilImg('semente');document.body.appendChild(g);
+    const mv=ev=>{g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'};mv(e);
+    const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);g.remove();
+      const el=document.elementFromPoint(ev.clientX,ev.clientY),vd=el&&el.closest&&el.closest('.tatil-vidro');if(vd)poe(vd.dataset.pote)};
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up)}
+  const fecha=()=>{if(origem==='mesada'&&S.viradaPend)S.viradaPend.mesada=0;aplicarDivisao(v);S.tatilVisto=1;
+    try{const L={agora:'A',reserva:'R',sonho:'S',compartilhar:'C'};const dir=POTS.map(p=>v[p.k]>v0[p.k]?L[p.k]+'+':(v[p.k]<v0[p.k]?L[p.k]+'-':'')).join('');evento('divisao',(dir?'mudou':'confirmou')+':'+(origem||'mesada')+':tatil'+(dir?':'+dir:''))}catch(e){}
+    try{S.ultimaDivF={w:S.week,txt:TXT_LINHA_DIV(total,v),t:Date.now()}}catch(e){}
+    save();m.remove();render();then&&then()};
+  draw()}
+{const _as=askSplit;askSplit=function(total,reason,then,origem){if(tatilOk())return askSplitTatil(total,reason,then,origem);return _as.apply(this,arguments)}}
+// o Banco da 5–7: vidros no lugar dos ícones e a Árvore no Sonho
+{const _r=render;render=function(){const out=_r.apply(this,arguments);
+  try{if(tatilOk()&&app){app.querySelectorAll('.potef').forEach(a=>{const k=(a.getAttribute('style')||'').match(/--pote-(\w+)/);const ic=a.querySelector('.potef-ic');
+      if(k&&ic&&!ic.querySelector('.tatil-ic'))ic.innerHTML=tatilImg('vidro-'+k[1],'tatil-ic')});
+    const ss=app.querySelector('#sec-sonho');if(ss&&!ss.querySelector('.arvore-f')){const n=arvoreEstagioF(),cab=ss.querySelector('.secf-cab2');
+      const h=`<div class="arvore-f" data-estagio="${n}">${tatilImg('arvore-'+n,'arvore-f-img')}<p>${TXT_ARVORE[n-1]}</p></div>`;if(cab)cab.insertAdjacentHTML('afterend',h);else ss.insertAdjacentHTML('afterbegin',h)}}}catch(e){}
+  return out}}
+try{if(!ESTADO_SOBE.includes('tatilVisto'))ESTADO_SOBE.push('tatilVisto')}catch(e){}
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
    - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
