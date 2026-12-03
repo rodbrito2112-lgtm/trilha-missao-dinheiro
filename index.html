@@ -1755,13 +1755,16 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 .como-decidiu-f{margin:10px 0;padding:10px 12px;border-radius:14px;border:2px solid var(--border);background:var(--card,transparent)}
 .como-decidiu-f ul{margin:4px 0;padding-left:20px}
 .como-decidiu-f p{margin:4px 0}
+/* v5.7 · imprevisto grande anunciado (70-imprevisto-grande.js) */
+.grande-f{margin:10px 0;padding:10px 12px;border-radius:14px;border:2px solid var(--border);background:var(--card,transparent)}
+.grande-f p,.grande-nota-f{margin:4px 0}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.6"} /* Trilha v5.6 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.7"} /* Trilha v5.7 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -7570,7 +7573,7 @@ function voltaResumoHtml(fora,due,congelada){
   if(!congelada)S.parcelas.forEach(p=>{if(S.pots.agora>=p.valor){S.pots.agora-=p.valor;saidaAus('agora',p.valor,'parcela');p.restantes--;ev.push(`Parcela de ${p.valor} paga (${p.name}).`)}else{if(p.orig==null)p.orig=p.valor;p.valor=Math.min(Math.ceil(p.orig*TETO_ATRASO),Math.ceil(p.valor*1.1));try{evento('parcela','atrasou')}catch(e){}ev.push(`Parcela de ${p.name} atrasou: faltou Semente no Agora, e ela ficou 10% mais cara (agora ${p.valor}).`)}});
   S.parcelas=S.parcelas.filter(p=>p.restantes>0);
   // Mutirão simulado
-  let imprev=(!congelada&&(CICLO_CURTO?S.week%2===0:S.week%4===3))?IMPREVISTOS[Math.floor(S.week/(CICLO_CURTO?2:4))%IMPREVISTOS.length]:null;
+  let imprev=!congelada?imprevDaSemanaF(S.week):null; // v5.7: função (70-imprevisto-grande.js estende)
   if(imprev&&ausenciaCtx){if(ausenciaCtx.imprevLeft>0)ausenciaCtx.imprevLeft--;else imprev=null}
   S.week++;try{mutiraoCasaSemanaF()}catch(e){}S.day=(o.dia&&!o.silencio)?o.dia:1;S.dias={};S.licoesIni=LESSONS.filter(n=>S.done[n.id]).length;
   if((S.week-1)%8===0){S.descanso=1;ev.push(`Começou a ${SEASONS[seasonIdx()].nome}.`)}
@@ -7765,6 +7768,7 @@ function openMission(n){
 /* ---------- Lição ---------- */
 let L=null;
 const KIND={choice:'Escolha uma resposta',sort:'Classifique',match:'Forme os pares',order:'Coloque em ordem',split:'Divida o dinheiro'};
+function imprevDaSemanaF(w){return (CICLO_CURTO?w%2===0:w%4===3)?IMPREVISTOS[Math.floor(w/(CICLO_CURTO?2:4))%IMPREVISTOS.length]:null}
 function startLesson(lesson,unit,practice){
   if(limiteHoje()&&tempoHoje()>=limiteHoje()){
     const m=modal(`<div class="say">${av(guideId(),64)}<div class="bubble"><span class="who">${CHARS[guideId()].name}</span>Hora de uma pausa! Por hoje já deu. Amanhã a trilha continua daqui.</div></div>
@@ -13545,6 +13549,7 @@ const CALC_PEDE_CONTA=/sobr[ao]|troco|total|ao\s+todo|juntos?\b|junta\b|a\s+mais
 const CALC_UM_NUM=/por\s+(?:mês|semana|dia|ano|hora)|ao\s+(?:mês|ano)|%/i;
 // 5-7: só soma ou subtração (sem multiplicar, dividir nem porcentagem)
 const CALC_SO_SOMA=/×|÷|%|\bvezes\b|\bcada\b|\bpor\s+(?:semana|dia|mês|hora|vez|rodada)|\bdurante\b|\ba\s+cada\b|\bdobro\b|\bmetade\b|\bdivid/i;
+const CALC_DINHEIRO=/R\$|%|\breais\b|\bSementes?\b|\bmoedas?\b/i;
 function precisaCalculadora(ex,f){
   if(!ex||typeof ex!=='object')return false;
   if(ex.calc===true)return true;if(ex.calc===false)return false;
@@ -13555,6 +13560,9 @@ function precisaCalculadora(ex,f){
   if(ex.type!=='choice'||!Array.isArray(ex.opts)||ex.opts.length<2)return false;
   const q=calcTxt(ex.q);
   if(CALC_QUAL_CONTA.test(q)||ex.opts.some(calcOpcaoOperacao))return false;
+  // v5.7 (Rodrigo, 03/12: "a calculadora nas perguntas que têm necessidade de conta"): a partir dos 8 anos, enunciado com 2 números ou mais
+  // e pelo menos um valor em R$, % ou Sementes também ganha o botão, mesmo com respostas em frase (custo por mês, franquia, frete, parte do preço)
+  if(f!=='5-7'&&!ex.opts.every(calcOpcaoValor)&&calcNumsDe(q).length>=2&&CALC_DINHEIRO.test(q))return true;
   if(!ex.opts.every(calcOpcaoValor))return false;
   const nq=calcNumsDe(q);if(nq.length<2&&!(f!=='5-7'&&nq.length===1&&CALC_UM_NUM.test(q)))return false;
   // a resposta certa já está escrita no enunciado e nada pede conta: é ler, comparar ou escolher, não calcular
@@ -13686,6 +13694,13 @@ if(typeof MutationObserver!=='undefined'&&typeof document!=='undefined'&&documen
     q:'A barraca da Mel lucrou R$ 50: R$ 20 no Agora, R$ 15 na Reserva e R$ 13 no Sonho. Quanto ficou para o Compartilhar?',
     opts:['R$ 2','R$ 15','R$ 0'],ans:0,
     exp:'50 − 20 − 15 − 13 = R$ 2. Cada família decide quanto vai em cada pote. O Compartilhar pode ser pequeno, e às vezes até zero.'}));
+
+  /* ---------- 4. Regra ampliada de 03/12 (v5.6.1): sem botão onde a pergunta é de conceito (Curadoria, Parecer_v5.6.1_calculadora_regra_ampliada_2026-12-03.md) ---------- */
+  const desliga={"8-10":["u4-G2#1","c3-G2#1","u4l1~mochila-rasgou-pote","n8a-G3#2","u5-G2#0","p810a-G2#0","c12-G3#2"],"11-13":["c5-G2#3","c2l1#1","u1l2#0","u1-G2#1","c3l2#0","c3l2#1","u3l2#2","u4-G2#3","n7cl1#1","n7cl1#2","n8b-G3#0","u5l2#1","u2l3#3","c1-G2#0","c11l1#3","c12-G3#2","c14-G2#1","n10al1#1","n10bl1~fatura-200-venceu","n10cl2#0","n10cl2~geladeira-familia-quebrou","n11a-G3#1","n11bl2#3","n11c-G2#2","niv-11-13-e3#1"],"14-17":["c2-G2#4","c12-G2#2","u1l1#2","p14u3#0","u4l1~500-reserva-conta","u6-G2#0","u6-G3#0","c4-G2#0","p1417al1#1","p1417al1#4","p1417al2#3","p1417al3#2","u5l2#0","u5l2#1","p14u5#0","c1l1#4","p14c1#1","c12-G3#2","c14-G2#1","c16-G2#2","n10al1#1","n10bl2#1","n10b-G2#3","n11a-G3#1","n11bl2#3","n11c-G2#2","n12b-G3#2","n13a-G3#1","r7-G2#0","r7-G3#0","n14a-G3#0","p1417b-G3#3","n15bl2#0","n15c-G3#0","niv-14-17-e4#0","niv-14-17-e4#2"],"resp":["niv-resp-e2#2"]};
+  const desligaPorId=(f,id)=>{try{if(/^niv-/.test(id)){const it=((window.NIV_BANCO||NIV_BANCO)[f]||[]).find(x=>x.id===id);if(!it)throw 'sem';it.calc=false;return}
+    const ex=(f==='14-17'?(()=>{const p=S.perfil,fx=S.faixa;S.perfil='resp';S.faixa='14-17';try{return EXTRA['14-17']}finally{S.perfil=p;S.faixa=fx}})():EXTRA[f])||{};
+    let achou=false;Object.values(ex).forEach(lista=>(lista||[]).forEach(e=>{if(e&&e.id===id){e.calc=false;achou=true}}));if(!achou)throw 'sem'}catch(x){falhas.push(f+' '+id+': '+x)}};
+  Object.entries(desliga).forEach(([f,ks])=>ks.forEach(k=>{if(/^niv-|~/.test(k))desligaPorId(f,k);else ovm(f,k,()=>true,()=>({calc:false}),true)}));
 
   if(falhas.length)console.warn('34b · calculadora: itens não aplicados',falhas);
   window.__p34bFalhas=falhas;
@@ -16423,6 +16438,10 @@ const TXT_PREVIA_RES_COBRE=(m,s)=>`Se vier um imprevisto de ${m}, a Reserva cobr
 const TXT_PREVIA_RES_FALTA=(m,f)=>`Se vier um imprevisto de ${m}, a Reserva não cobre sozinha: ${String(f)==='1'?'falta':'faltam'} ${f}.`; // singular: Curadoria, 03/12
 const TXT_PREVIA_SONHO_FECHA='Com esta divisão, o seu Sonho já fecha.';
 const TXT_PREVIA_SONHO_SEMANAS=n=>`Se você dividir assim em todo Dia dos Potes, o Sonho chega em cerca de ${n} ${n===1?'semana':'semanas'}, sem contar o rendimento.`;
+const TXT_JUNTOS='Pagar com a Reserva e o Agora juntos', TXT_JUNTOS_OK='Pago com a Reserva e o Agora juntos.';
+const TXT_JUNTOS_PREVIA=(r,a)=>`A Reserva fica com ${r} e o Agora com ${a}.`;
+const juntosPodeF=v=>S.pots.reserva<v&&S.pots.agora<v&&S.pots.reserva+S.pots.agora>=v;
+function pagarJuntosF(v){const r=Math.min(S.pots.reserva,v);S.pots.reserva-=r;S.bank.depositado=Math.max(0,S.bank.depositado-r);S.pots.agora-=v-r}
 const TXT_ESPERAR_PREVIA=v=>`Esperar deixa o conserto mais caro: ${v+5} Sementes na próxima semana.`;
 const TXT_DIA_DIVERSAO='Uma pergunta rápida';
 const TXT_DECISAO_TIT='Decisão da semana', TXT_DECISAO_CONFIRMAR='Confirmar', TXT_DECISAO_JUST_COMO='Escreva uma frase (fica só neste aparelho).';
@@ -16451,7 +16470,7 @@ function divisaoPelaRegra(total){const v={};let used=0;POTS.forEach(p=>{v[p.k]=M
 function aplicarDivisao(v){S.pots.agora+=v.agora;S.pots.reserva+=v.reserva;S.bank.arvore+=v.sonho;S.bank.depositado+=v.reserva+v.sonho;
   compEntra(v.compartilhar,turminhaAcompanha(v.compartilhar));
   if(ac>0)setTimeout(()=>toast(`A Turminha acompanhou: +${ac} no Mutirão.`),400)}
-const maiorImprevisto=()=>Math.max(...IMPREVISTOS.map(x=>x[1]));
+const maiorImprevisto=()=>Math.max(...IMPREVISTOS.map(x=>x[1]),((typeof imprevGrandeVemF==='function'&&imprevGrandeVemF())||{}).v||0); // v5.7: o grande, quando anunciado
 function previaDivisao(v,origem){const out=[];const m=maiorImprevisto(),res=S.pots.reserva+v.reserva;
   out.push(res>=m?TXT_PREVIA_RES_COBRE(m,fr(res-m)):TXT_PREVIA_RES_FALTA(m,fr(m-res)));
   const meta=S.sonhoMeta?SHOP.find(x=>x.id===S.sonhoMeta):null;
@@ -16525,10 +16544,12 @@ imprevisto=function(im,then){
     <div class="mission"><div class="eyebrow">Imprevisto</div>${nome}. O conserto custa ${v} Sementes.</div>
     <button class="choice" data-i="res" ${S.pots.reserva<v?'disabled':''}><b>Pagar com a Reserva</b><span>${S.pots.reserva<v?`A Reserva tem só ${f1(S.pots.reserva)}.`:prev('Reserva')}</span></button>
     <button class="choice" data-i="agora" ${S.pots.agora<v?'disabled':''}><b>Pagar com o pote Agora</b><span>${S.pots.agora<v?`O Agora tem só ${f0(S.pots.agora)}.`:prev('Agora')}</span></button>
+    ${juntosPodeF(v)?`<button class="choice" data-i="juntos"><b>${TXT_JUNTOS}</b><span>${TXT_JUNTOS_PREVIA(fr(0),f0(S.pots.agora-(v-S.pots.reserva)))}</span></button>`:''}
     <button class="choice" data-i="esperar"><b>Esperar e pagar depois</b><span>${TXT_ESPERAR_PREVIA(v)}</span></button>`);
   m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=b.dataset.i;
     if(c==='res'){S.pots.reserva-=v;S.bank.depositado=Math.max(0,S.bank.depositado-v);toast('Pago com a Reserva. O plano continua de pé.')}
     else if(c==='agora'){S.pots.agora-=v;toast('Pago com o Agora.')}
+    else if(c==='juntos'){pagarJuntosF(v);toast(TXT_JUNTOS_OK)}
     else{const r=marcarConserto(nome,v);toast(r.somou?TXT_CONSERTO_SOMADO(r.c):`Conserto marcado para a próxima semana: ${v+5} Sementes.`)}
     if(S.viradaPend)S.viradaPend.imprev=null;
     save();m.remove();render();then&&then()});
@@ -16537,6 +16558,7 @@ imprevisto=function(im,then){
 function pagarImprevAuto(nome,v,ev){
   if(S.pots.reserva>=v){S.pots.reserva-=v;saidaAus('reserva',v,'imprevisto');S.autoPagoF={pote:'Reserva',w:S.week};ev.push(`Imprevisto (${nome}) pago com a Reserva.`)}
   else if(S.pots.agora>=v){S.pots.agora-=v;saidaAus('agora',v,'imprevisto');S.autoPagoF={pote:'Agora',w:S.week};ev.push(`Imprevisto (${nome}) pago com o Agora.`)}
+  else if(juntosPodeF(v)){const r=S.pots.reserva;pagarJuntosF(v);saidaAus('reserva',r,'imprevisto');saidaAus('agora',v-r,'imprevisto');S.autoPagoF={pote:'Agora',w:S.week};ev.push(`Imprevisto (${nome}) pago com a Reserva e o Agora juntos.`)} // v5.7
   else{const r=marcarConserto(nome,v);ev.push(r.somou?TXT_CONSERTO_SOMADO(r.c):`Imprevisto (${nome}) ficou para depois: ${v+5} Sementes.`)}}
 
 /* ---------- Decisão da semana (DECISOES_SEMANA, 53-dia-potes-textos.js) ---------- */
@@ -19628,6 +19650,40 @@ function comoDecidiuHtml(){const c=comoDecidiu();if(!c)return '';
     if(box&&h&&!document.querySelector('.como-decidiu-f')){box.insertAdjacentHTML('beforebegin',h);evento('como_decidiu','carta:'+comoDecidiu().leitura)}}}catch(e){}
   return r}}
 try{if(!ESTADO_SOBE.includes('decHist'))ESTADO_SOBE.push('decHist')}catch(e){}
+/* 70 · Trilha Viva v1, fatia 2 (v5.7, Head, 03/12/2026): o imprevisto grande anunciado (arquitetura N v1.1, E4).
+   - A partir dos 8 anos. Nas semanas do Banco 6, 14, 22... (semana % 8 = 6) o imprevisto da semana é o grande, de 40 Sementes
+     (os comuns são de 12 a 20). Igual para todos, sem sorteio (regra 4); só anda quando a criança abre o Dia dos Potes (F2).
+   - Anúncio: a Carta das 3 semanas antes diz o que vem, quanto custa, daqui a quantas semanas e quanto a Reserva tem hoje.
+   - Enquanto está anunciado, a prévia (resultado da lição e divisão) usa o valor dele: "Se vier um imprevisto de 40, a Reserva cobre?".
+   - Na hora, as escolhas de sempre (Reserva, Agora, esperar) e, quando nenhum dos dois cobre sozinho, "Reserva e Agora juntos" (55).
+   Textos provisórios: Curadoria. */
+const IMPREV_GRANDE_V=40, IMPREV_GRANDE_CICLO=8, IMPREV_GRANDE_SEM=6, IMPREV_GRANDE_AVISO=3;
+const IMPREVISTOS_GRANDES=['O telhado da Casa do Club começou a pingar','A bicicleta do Caio ficou sem freio','A geladeira do quiosque da praça parou'];
+const IMPREV_GRANDE_SINAL={'O telhado da Casa do Club começou a pingar':'o telhado da Casa do Club está com uma goteira','A bicicleta do Caio ficou sem freio':'o freio da bicicleta do Caio está gasto','A geladeira do quiosque da praça parou':'a geladeira do quiosque da praça está fazendo um barulho estranho'}; // Curadoria: no aviso, o sinal de hoje; na hora, o que aconteceu
+const TXT_GRANDE_VEM=(nome,v,n,r)=>`Vem aí um conserto grande: ${IMPREV_GRANDE_SINAL[nome]||nome}. Daqui a ${n} ${n===1?'semana':'semanas'}, o conserto vai custar ${v} Sementes. Hoje a sua Reserva tem ${r}.`;
+const TXT_GRANDE_TIT='Vem aí';
+const TXT_GRANDE_NOTA='Este é o conserto grande que a Carta avisou.';
+const grandeFaixaOk=()=>{try{return faixa().id!=='5-7'}catch(e){return false}};
+const grandeNome=w=>IMPREVISTOS_GRANDES[Math.floor(w/IMPREV_GRANDE_CICLO)%IMPREVISTOS_GRANDES.length];
+// o imprevisto da semana w (calculado na virada, antes de a semana andar): na semana do grande, ele entra no lugar do comum
+{const _i=imprevDaSemanaF;imprevDaSemanaF=function(w){if(grandeFaixaOk()&&w>=IMPREV_GRANDE_SEM&&w%IMPREV_GRANDE_CICLO===IMPREV_GRANDE_SEM)return [grandeNome(w),IMPREV_GRANDE_V,'grande'];return _i.apply(this,arguments)}}
+// o que está anunciado agora: o grande é calculado na virada da semana w (w % 8 = 6) e aparece na Carta seguinte
+function imprevGrandeVemF(){if(!grandeFaixaOk()||!S||typeof S.week!=='number')return null;
+  const w=S.week-(S.week%IMPREV_GRANDE_CICLO)+IMPREV_GRANDE_SEM;if(w<IMPREV_GRANDE_SEM)return null;
+  const n=w-S.week+1;if(n<1||n>IMPREV_GRANDE_AVISO)return null;
+  return {nome:grandeNome(w),v:IMPREV_GRANDE_V,n,w}}
+function grandeAvisoHtml(){const g=imprevGrandeVemF();if(!g)return '';
+  return `<div class="grande-f"><h4 class="dp-h">${TXT_GRANDE_TIT}</h4><p>${TXT_GRANDE_VEM(g.nome,g.v,g.n,fr(S.pots.reserva))}</p></div>`}
+// a Carta (8+) mostra o aviso antes de "Como você decidiu" e do botão de seguir
+{const _c=cartaDiaPotes;cartaDiaPotes=function(ctx){const r=_c.apply(this,arguments);
+  try{if(grandeFaixaOk()&&!document.querySelector('.grande-f')){const h=grandeAvisoHtml();const b=document.getElementById('wk-ok'),row=b&&b.closest('.row'),cd=document.querySelector('.como-decidiu-f');
+    const alvo=cd||row;if(h&&alvo){alvo.insertAdjacentHTML('beforebegin',h);evento('imprev_grande','aviso:'+imprevGrandeVemF().n)}}}catch(e){}
+  return r}}
+// na hora: a janela do imprevisto lembra que ele foi avisado
+{const _im=imprevisto;imprevisto=function(im,then){const r=_im.apply(this,arguments);
+  try{if(im&&im[2]==='grande'){const ms=document.querySelectorAll('.modal'),m=ms[ms.length-1],mi=m&&m.querySelector('.mission');
+    if(mi&&!m.querySelector('.grande-nota-f'))mi.insertAdjacentHTML('beforeend',`<p class="grande-nota-f">${TXT_GRANDE_NOTA}</p>`);evento('imprev_grande','chegou')}}catch(e){}
+  return r}}
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
    - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
