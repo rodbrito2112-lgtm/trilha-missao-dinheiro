@@ -1764,7 +1764,7 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.7"} /* Trilha v5.7 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.8"} /* Trilha v5.8 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -19684,6 +19684,46 @@ function grandeAvisoHtml(){const g=imprevGrandeVemF();if(!g)return '';
   try{if(im&&im[2]==='grande'){const ms=document.querySelectorAll('.modal'),m=ms[ms.length-1],mi=m&&m.querySelector('.mission');
     if(mi&&!m.querySelector('.grande-nota-f'))mi.insertAdjacentHTML('beforeend',`<p class="grande-nota-f">${TXT_GRANDE_NOTA}</p>`);evento('imprev_grande','chegou')}}catch(e){}
   return r}}
+/* 71 · Trilha Viva v1, fatia 3 (v5.8, Head, 03/12/2026): a conta da semana (arquitetura N v1.1, E4).
+   - A partir dos 8 anos. Um gasto fixo, de nome neutro: 1 de cada 10 Sementes que a criança costuma ganhar por semana
+     (média das semanas com ganho entre as 4 últimas), no mínimo 3. Começa depois de 2 semanas com ganho.
+   - Só é cobrada na virada em que a criança abre o jogo e só se a semana que acabou teve ganho.
+     Semana sem jogar não tem conta (ausência = pausa; nada se perde por não jogar).
+   - Sai sozinha, só do Agora: gasto fixo e previsto sai do que é para gastar; a Reserva fica para o imprevisto e o Sonho não é tocado
+     (Padrão dos potes; Estratégia, 03/12). Se o Agora não tiver o bastante, ele paga o que tem e o Club cobre o resto, sem dívida;
+     a Carta mostra quanto faltou e quanto deixar no Agora da próxima vez (consequência visível, regra 2).
+   - A Carta mostra quanto foi e de que pote saiu. Textos provisórios: Curadoria. */
+const CONTA_MIN=3, CONTA_PCT=0.10, CONTA_JANELA=4, CONTA_SEMANAS_MIN=2;
+const TXT_CONTA_NOME='luz da Casa do Club'; // Curadoria: gasto fixo clássico, de um lugar do jogo; não supõe escola nem renda da família
+const TXT_CONTA_PAGA=(nome,v,pote)=>`Conta da semana (${nome}): ${v} Sementes saíram ${pote}.`;
+const TXT_CONTA_FALTOU=(nome,v,p,f)=>`Conta da semana (${nome}): ${v} Sementes. O Agora tinha ${p}, e o Club cobriu ${f===1?`o 1 que faltou`:`os ${f} que faltaram`}. Na próxima semana, deixe ${v} no Agora para a conta.`;
+const TXT_CONTA_SEM=(nome,v)=>`Conta da semana (${nome}): ${v} Sementes. O Agora estava vazio, e desta vez o Club pagou a sua parte. Na próxima semana, deixe ${v} no Agora para a conta.`;
+const TXT_CONTA_1A=f=>f==='8-10'?'Toda semana em que você ganha Sementes, uma parte já tem destino: a sua parte na luz da Casa do Club. É a conta da semana, de cerca de 1 a cada 10 Sementes que você costuma ganhar, e ela sai do Agora.'
+  :'Toda semana com ganho, uma parte já tem destino: a sua parte na luz da Casa do Club. É a conta da semana, um valor que se repete, perto de 10% do que você costuma ganhar. Ela sai do Agora. É o que se chama de gasto fixo.';
+const contaFaixaOk=()=>{try{return faixa().id!=='5-7'}catch(e){return false}};
+function contaHist(){return Array.isArray(S.rendaHistF)?S.rendaHistF:[]}
+function contaValorF(){const h=contaHist().slice(-CONTA_JANELA).filter(x=>x&&x.g>0);if(h.length<CONTA_SEMANAS_MIN)return 0;
+  const media=h.reduce((a,x)=>a+x.g,0)/h.length;return Math.max(CONTA_MIN,Math.round(media*CONTA_PCT))}
+// cobra agora (a semana que acabou teve ganho e a criança está abrindo o jogo)
+function cobrarContaF(v){const nome=TXT_CONTA_NOME,P=S.pots,p=Math.max(0,Math.floor(P.agora||0)),pago=Math.min(p,v),falta=v-pago;
+  P.agora-=pago;const de=falta===0?'agora':(pago>0?'parte':'sem_saldo');
+  const txt=de==='agora'?TXT_CONTA_PAGA(nome,v,'do Agora'):de==='parte'?TXT_CONTA_FALTOU(nome,v,pago,falta):TXT_CONTA_SEM(nome,v);
+  try{evento('conta_semana',de+':'+v+(falta?':faltou'+falta:''))}catch(e){}
+  return {de,v,pago,falta,txt}}
+{const _a=advanceWeek;advanceWeek=function(o={}){const op=(o&&o.type)?{}:(o||{});
+  let reg=null;try{if(!op.congelada){const g=Math.round(typeof ganhoSemanaF==='function'?ganhoSemanaF():0);
+    if(contaFaixaOk()&&!op.silencio&&g>0){const v=contaValorF();if(v>0){const r=cobrarContaF(v);reg={w:S.week+1,txt:r.txt,de:r.de,v,primeira:!S.contaVistaF}}}
+    S.rendaHistF=contaHist().concat([{w:S.week,g}]).slice(-8)}}catch(e){}
+  if(reg){S.contaSemF=reg;S.contaVistaF=1}
+  return _a.apply(this,arguments)}}
+// a Carta (8+) mostra a conta entre os compromissos
+{const _c=cartaDiaPotes;cartaDiaPotes=function(ctx){const r=_c.apply(this,arguments);
+  try{const c=S.contaSemF;if(contaFaixaOk()&&c&&c.w===S.week&&!document.querySelector('.conta-f')){
+    const t=dpFaixa(),tit=dpTxt(t.compromissos_titulo),hs=[...document.querySelectorAll('.modal h4.dp-h')],h=hs.find(x=>x.textContent===tit);
+    const li=`<li class="conta-f">${c.txt}${c.primeira?`<br><small>${TXT_CONTA_1A(faixa().id)}</small>`:''}</li>`;
+    if(h){const nx=h.nextElementSibling;if(nx&&nx.tagName==='UL')nx.insertAdjacentHTML('afterbegin',li);else if(nx)nx.outerHTML=`<ul>${li}</ul>`;else h.insertAdjacentHTML('afterend',`<ul>${li}</ul>`)}}}catch(e){}
+  return r}}
+try{['rendaHistF','contaSemF','contaVistaF'].forEach(k=>{if(!ESTADO_SOBE.includes(k))ESTADO_SOBE.push(k)})}catch(e){}
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
    - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
