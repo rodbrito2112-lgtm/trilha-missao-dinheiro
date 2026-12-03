@@ -1721,13 +1721,33 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 .jf-grade.c3 .jf-carta.tipo-p .jf-face b{font-size:12.5px;padding:2px 2px;letter-spacing:-.1px}
 .jf-grade.c3 .jf-carta{padding-inline:3px}.jf-grade.c3 .jf-face b{font-size:12.5px;letter-spacing:-.15px}.jf-grade.txt-longo{max-width:340px}.jf-grade.txt-longo .jf-face{font-size:11px}
 .jf-grade.c3 .jf-carta.tipo-p .jf-face b{font-size:11.5px;padding:2px 1px}
+/* v5.3 · Social v2: 4 abas, Liga e busca */
+.soc-abas .soc-aba{font-size:12px;letter-spacing:-.1px;padding:6px 1px;overflow-wrap:anywhere}
+.soc-liga .soc-lista>li,.soc-busca-res>li,.soc-recebidos .soc-lista>li{flex-wrap:nowrap}
+.soc-liga .soc-lista>li .grow,.soc-busca-res>li .grow{flex:1 1 auto}
+.soc-recebidos .soc-lista>li{flex-wrap:wrap}
+.liga-pos{min-width:1.6em;text-align:center;font-weight:800;color:var(--texto-2)}
+.liga-pts{margin-left:auto;white-space:nowrap;font-weight:800;font-size:14px}
+.soc-liga .soc-lista>li.eu{border-color:var(--acao-borda);background:var(--bilhete);color:var(--bilhete-texto)}
+.liga-faixa{margin-top:8px}.liga-faixa h4{margin:6px 0}
+.liga-faixa.liga-ouro .soc-lista>li{border-color:var(--acao-borda)}
+.soc-monta{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.soc-monta .pf:last-child{grid-column:1/-1}
+.soc-erro{color:var(--faixa-aviso-texto,var(--texto));font-weight:700}
+/* v5.3 conta (62-conta.js) */
+.conta-campo{display:flex;flex-direction:column;gap:6px;font-weight:600;margin-top:8px}
+.conta-campo input{font:inherit;font-size:18px;border:2px solid var(--line,#d5dbe5);border-radius:12px;padding:10px 12px;min-height:44px}
+#ct-cod{letter-spacing:.3em;text-align:center;font-weight:800}
+.cc-conta{text-align:center;margin:6px 0 0}
+.conta-nota-amigos{font-size:14px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--soft,#eef6f7)}
+.conta-cartao-res{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--soft,#eef6f7);text-align:left}
+.conta-cartao-res p{margin:4px 0 8px;font-size:15px}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.2"} /* Trilha v5.2 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.3"} /* Trilha v5.3 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -6382,10 +6402,13 @@ function privacidadeModal(){
     <ul><li>um número de identificação criado pelo próprio jogo. Ele não traz nome, e-mail nem telefone, mas, junto com outros dados, pode identificar este jogo. Por isso cuidamos dele como dado pessoal, e você pode pedir para apagar;</li>
     <li>o tipo de aparelho (celular, tablet ou computador), o sistema, o navegador e se o jogo foi instalado;</li>
     <li>a faixa de idade escolhida;</li>
+    <li>uma cópia do progresso, ligada ao número do jogo, sem texto digitado por quem joga;</li>
     <li>o resumo de cada semana: dias de prática, lições feitas, tempo de uso, missões, eventos, parcelas do Banco, a meta e o ritmo escolhidos, a regra dos potes, a nota de diversão e, para cada pergunta, quantas vezes foi respondida, se acertou de primeira, se usou dica, calculadora ou leitura em voz alta, e o tempo. Não vão nomes nem o texto das perguntas e das respostas.</li></ul>
     <p><b>Opcional, só se um adulto informar na Área dos responsáveis</b></p>
     <ul><li>idade de quem joga, gênero, estado e como conheceram o jogo.</li></ul>
-    <p>Não coletamos nome, e-mail, telefone, foto, localização exata nem dados financeiros reais. Para o jogo funcionar, o servidor recebe o endereço de internet (IP) do aparelho. O provedor pode guardá-lo por pouco tempo, por segurança. Não usamos o IP para identificar ninguém. Os dados não são vendidos nem usados para anúncios. <a href="https://missaodinheiroclub.com.br/privacidade/#trilha-dinheiro" target="_blank" rel="noopener">Leia a política completa</a>.</p>
+    <p><b>Só se você cadastrar um e-mail (opcional)</b></p>
+    <ul><li>o e-mail, que serve só para mandar o código, para usar o jogo em outro aparelho ou recuperá-lo e para abrir Amigos e Liga. Ele não aparece para outros jogadores. Para apagar a conta, use a Área dos responsáveis ou jogo.missaodinheiroclub.com.br/apagar-conta.</li></ul>
+    <p>Fora da conta, não coletamos nome, e-mail, telefone, foto, localização exata nem dados financeiros reais. Para o jogo funcionar, o servidor recebe o endereço de internet (IP) do aparelho. O provedor pode guardá-lo por pouco tempo, por segurança. Não usamos o IP para identificar ninguém. Os dados não são vendidos nem usados para anúncios. <a href="https://missaodinheiroclub.com.br/privacidade/#trilha-dinheiro" target="_blank" rel="noopener">Leia a política completa</a>.</p>
     ${TXT_DADOS_EXTRA}
     ${envioLiberado()?'':`<p><b>${TXT_ENVIO_TRAVADO}</b></p>`}<p>Envio: <b>${envioOn(j)?'ligado':'desligado'}</b>. Ao desligar, o jogo para de enviar e pede para apagar do servidor tudo o que veio deste aparelho.</p>
     <div class="row"><button class="btn" id="pv-ok">Fechar</button>${envioOn(j)?'<button class="sbtn" id="pv-off">Desligar envio</button>':'<button class="sbtn pri" id="pv-on">Ligar envio</button>'}<button class="sbtn" id="pv-perfil">Ajude a melhorar o jogo (na Área)</button></div>`);
@@ -8256,7 +8279,7 @@ ACT.ouvirAuto=()=>{S.ouvirAuto=!ouvirAuto();save();render();toast(S.ouvirAuto?'A
    Funciona no jogo instalado pelo site (PWA, com service worker): Android no Chrome; iPhone só com o jogo na tela de início (iOS 16.4+).
    Pede licença numa hora boa: depois da primeira lição, com uma explicação antes do pedido do sistema (assim quem diz "agora não" pode aceitar depois).
    A inscrição vai para o Supabase ligada ao ID anônimo (função jogador_push_salvar). Desligar no Mais apaga a inscrição do servidor. */
-const PUSH_PUB='BKcnvOWZRKqEoMUYx94uiZEhQqumdQG-smvpg93qfTJkUzLuHmmmAWmTxVT0g1OZkfscN4rhj4FzOe8-fppHKJo';
+const PUSH_PUB='BAqaZEQCZ6-hmkneGnXDokRyzwgl0ZoG1CsXQa7YFLJZ6oRXCVGwjMcz7QcyTf3PMKFx0O_g9pKf403Ncu3UsmY';
 const PUSH_DEPOIS_DIAS=3;
 const pushApi=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext;
 const iosSemApp=()=>{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let app=false;try{app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}return ios&&!app};
@@ -15576,13 +15599,15 @@ function cadastroCurto(){codigoDoLink();let idade=null,sel=null,resp='',trocar=f
       ${S.codigo?`<p class="cd-cod">${TXT_CC.codigo(S.codigo)}</p>`:''}
       <p class="cd-erro" aria-live="polite"></p>
       <div class="row"><button type="button" class="btn" id="cc-ok">${TXT_CC.ok}</button></div>
-      <p class="pf-nota">${TXT_CC.dados} <button type="button" class="linkbtn" id="cd-priv">${TXT_CC.dadosLink}</button></p>`;
+      <p class="pf-nota">${TXT_CC.dados} <button type="button" class="linkbtn" id="cd-priv">${TXT_CC.dadosLink}</button></p>
+      ${window.__contaPronta&&contaModo()?`<p class="cc-conta"><button type="button" class="linkbtn" id="cc-conta">${TXT_CONTA.jaConta}</button></p>`:''}`;
     m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{idade=+b.dataset.i;sel=turmaPorIdade(idade);if(sel!=='18')resp='';draw()});
     m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sel=b.dataset.t;trocar=false;draw()});
     m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{resp=b.dataset.r;draw()});
     m.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{amigos=amigos===b.dataset.am?null:b.dataset.am;draw()});
     const tr=m.querySelector('.cc-trocar');if(tr)tr.onclick=()=>{trocar=!trocar;draw()};
     m.querySelector('#cd-priv').onclick=()=>privacidadeModal();
+    const cj=m.querySelector('#cc-conta');if(cj)cj.onclick=()=>{m.remove();contaFluxo('entrar',{onCancel:()=>cadastroCurto()})};
     m.querySelector('#cc-ok').onclick=()=>{const er=m.querySelector('.cd-erro');if(!idade||!sel){er.textContent=TXT_CC.erroIdade;return}if(sel==='18'&&!resp){er.textContent=TXT_CC.erroCuida;return}
       const t=TURMAS.find(z=>z.id===sel);
       S.perfilJog={idade,genero:null,uf:null,origem:null};S.cadOk=true;S.perfilJogPerg=true;S.cadCurto=true;evento('cadastro','novo-curto');
@@ -17452,8 +17477,8 @@ botaoMeuPasso=function(){
                aberta com uma chave explícita: abrirPreviaSocial('previa-social-v1') ou o endereço terminado em #previa-social-v1.
    Regras que o código segura (spec): sem notificação push social; nada de "visto", "respondeu" ou ranking; lista por apelido; só aparecem números
    que nunca caem (Nível pelas Estrelas e Melhor ritmo); incentivos só os 6 prontos; sem texto livre entre crianças. */
-const SOCIAL_LIGADO=false;
-const PRESENTES_LIGADOS=false;
+const SOCIAL_LIGADO=true; // v5.3 (02/12, Rodrigo: "segue com o desenvolvimento e deixa tudo pronto")
+const PRESENTES_LIGADOS=true;
 const SOCIAL_PREVIA_CHAVE='previa-social-v1';
 let socialPreviaOn=false;
 // limites da especificação (o servidor repete cada um)
@@ -17463,7 +17488,7 @@ const SOCIAL_CAUSAS=['horta','livros','abrigo'];
 // ---------- textos provisórios (o que a criança lê vai à Curadoria; o que fala aos responsáveis vai à Copy) ----------
 // Curadoria (criança)
 const TXT_SOC_TIT='Amigos';
-const TXT_SOC_SUB='Seus amigos da Trilha. Aqui ninguém compete: é para comemorar juntos.';
+const TXT_SOC_SUB='Seus amigos da Trilha: comemorem juntos e aprendam na Liga.'; // v5.3 provisório (Curadoria)
 const TXT_SOC_DESLIGADO='Amigos está desligado neste aparelho. Um responsável liga na Área dos responsáveis, quando quiser.';
 const TXT_SOC_VOCE='Você';
 const TXT_SOC_NIVEL=n=>`Nível ${n}`;
@@ -17572,7 +17597,9 @@ const socialMenor13=()=>{if(S.perfil==='adulto'||S.perfil==='resp')return false;
    A escolha do adulto na Área (s.escolhaPais) sempre vence o padrão. Nada disso liga sem SOCIAL_LIGADO e a trava P4 (envioLiberado). */
 const SOCIAL_13A17_LIBERADO=false;
 const socialGrupoIdade=()=>{if(S.perfil==='adulto'||S.perfil==='resp')return 'adulto';const i=socialIdade();if(i>=18)return 'adulto';if((i>=13&&i<18)||(!i&&S.perfil==='teen'))return '13-17';return 'menor13'};
-const socialPadraoLigado=()=>{const g=socialGrupoIdade();return g==='adulto'||(g==='13-17'&&SOCIAL_13A17_LIBERADO===true)};
+// v5.3 (02/12, Rodrigo: modelo Duolingo, sem autorização por e-mail): o social vem ligado para todas as idades. Menor de 13 tem perfil privado
+// (só é achado pelo apelido inteiro: 62-social-v2.js). O adulto desliga na Área dos responsáveis; quem joga desliga em Amigos.
+const socialPadraoLigado=()=>true;
 /* v4.8 (27/11, pedido do Rodrigo via Estratégia; Head: Ajustar para uma linha na tela do cadastro, sem tela nova):
    "Quer jogar com amigos?" no cadastro curto, opcional (sem resposta = agora não), 1 toque.
    adulto: o Sim liga na hora; 13 a 17: liga na hora só com SOCIAL_13A17_LIBERADO (advogado), senão vira pedido ao responsável;
@@ -17583,11 +17610,10 @@ const TXT_SOC_CAD_PEDIDO='Vamos pedir a quem cuida de você. Um adulto decide, n
 const TXT_SOC_PEDIDO_PAIS='A criança pediu para jogar com amigos. Nada muda até você decidir.'; // Copy 27/11 (LGPD art. 14, ECA Digital); a tela "Ver o que muda e decidir" volta à Copy quando o social for desenhado
 const socialPerguntaVisivel=()=>SOCIAL_LIGADO===true||(typeof MODO_PROPOSTA!=='undefined'&&MODO_PROPOSTA===true);
 const socialGrupoPorIdade=(idade,sel,resp)=>sel==='18'||idade>=18?'adulto':idade>=13?'13-17':'menor13';
-function socialCadastroLinha(idade,sel,resp,amigos){const g=socialGrupoPorIdade(idade,sel,resp),pede=amigos==='sim'&&!(g==='adulto'||(g==='13-17'&&SOCIAL_13A17_LIBERADO===true));
+function socialCadastroLinha(idade,sel,resp,amigos){const g=socialGrupoPorIdade(idade,sel,resp),pede=false; // v5.3: sem pedido ao responsável
   return `<div class="cc-amigos"><b>${TXT_SOC_CAD_P}</b> <small>${TXT_SOC_CAD_S}</small><div class="row"><button type="button" class="sbtn ${amigos==='sim'?'pri':''}" data-am="sim" aria-pressed="${amigos==='sim'}">${TXT_SOC_CAD_SIM}</button><button type="button" class="sbtn ${amigos==='nao'?'pri':''}" data-am="nao" aria-pressed="${amigos==='nao'}">${TXT_SOC_CAD_NAO}</button></div>${pede?`<p class="notaf" aria-live="polite">${TXT_SOC_CAD_PEDIDO}</p>`:''}</div>`}
 function socialCadastroSim(){const s=soc(),g=socialGrupoIdade();try{evento('social_cadastro','sim:'+g)}catch(e){}
-  if(g==='adulto'||(g==='13-17'&&SOCIAL_13A17_LIBERADO===true)){s.ligado=true;s.escolhaPais=true;delete s.pedido;return 'ligado'}
-  s.pedido={em:dayAbs()};return 'pedido'}
+  s.ligado=true;s.escolhaPais=true;delete s.pedido;return 'ligado'} // v5.3: o Sim liga na hora em todas as idades
 const socialCtx=()=>({dia:dayAbs(),semana:S.week});
 const nivelEstrelas=e=>1+Math.floor(Math.max(0,+e||0)/SOCIAL_LIM.estrelasPorNivel);
 // o social está disponível neste aparelho? 'servidor' (só com os dois interruptores e a trava P4), 'simulada' (só na prévia, modo de teste) ou null
@@ -17596,7 +17622,9 @@ function socialModo(){
   if(socialPreviaOn&&!piloto())return 'simulada';
   if(SOCIAL_LIGADO===true&&envioLiberado())return 'servidor';
   return null}
-const socialOn=()=>socialModo()!==null&&soc().ligado;
+// v5.3 (Rodrigo, 02/12): Amigos e Liga são o que a conta destrava (62-conta.js define window.__socialContaOk). A Trilha e o resto do jogo ficam livres.
+const socialContaOk=()=>typeof window.__socialContaOk!=='function'||window.__socialContaOk();
+const socialOn=()=>socialModo()!==null&&soc().ligado&&socialContaOk();
 let socialPreviaSemPresentes=false; // só a prévia: testar o social sem os presentes
 const presentesModo=()=>socialModo()!==null&&(PRESENTES_LIGADOS===true||(socialModo()==='simulada'&&!socialPreviaSemPresentes));
 /* Compartilhar (Head, 26/11): uma Semente nunca vale em dois lugares. Com o social ATIVO:
@@ -18036,6 +18064,599 @@ ACT.socObrigado=async d=>{if(!presentesModo()||!socialOn())return;const r=await 
 // tela de teste da prévia (testar-layout.mjs)
 window.__telaF=window.__telaF||{};
 window.__telaF['social-presente']=async()=>prepararSocialF('amigos',{caixa:true}); // a janela abre depois (tools/testar-layout.mjs, MODAL_NOVA)
+/* Filtro de segurança do apelido (29/11/2026, pedido do Rodrigo: "montar uma inteligência que previna passar números, contatos diretos,
+   nomes de baixo calão"). Módulo isolado: ainda sem uso na tela (a busca de amigos entra depois da Fase 2).
+   Roda igual no aparelho (jogo) e no servidor (Supabase Edge Function, _shared/); o servidor é a palavra final.
+   As listas podem ser ampliadas sem nova versão do jogo: FiltroApelido.criar({extras}) junta as listas do servidor às padrão.
+   Resposta: {ok, motivo (só para log), detalhe (só para log), normal (chave de unicidade), sugestoes:[3]}.
+   A mensagem para a criança é sempre a mesma (MSG_BLOQUEADO): não diz qual regra pegou, para não ensinar a burlar.
+   Desenho: estudos/game-design-2026-11/Head_desenho_liga_sequencia_missoes_2026-11-29.md, seção 6. */
+const FiltroApelido=(()=>{
+  const MSG_BLOQUEADO='Esse apelido não pode ser usado. Escolha outro ou toque numa das ideias abaixo.'; // Curadoria, 02/12
+  const MIN=3,MAX=20,MAX_DIGITOS=3;
+  // ---------- listas padrão (cada termo é comparado sem acento, com letras repetidas aceitas: "puuuta" pega "puta") ----------
+  // sub: procura dentro do texto inteiro, com tudo junto ("p.u.t.a", "p u t a"); tok: só a palavra inteira (termos curtos ou ambíguos)
+  const SUB={
+    palavrao:['fdp','porra','caralho','buceta','boceta','piroca','cacete','merda','bosta','cuzao','cusao','foder','fodase','fodido','foda','puta','putaria','puto','arrombad','viado','punheta','siririca','xoxota','xereca','xota','krl','caraio','karalho','desgraca','desgracad','filhodaputa','vsf','vtnc','pqp','pnc','tomarnocu','vaitomar','fudido','fuder','bucet','priquito','pirocudo'],
+    sexual:['sexo','sexy','sexual','porno','porn','nude','nudes','hentai','onlyfans','gostosa','tarado','peladinha','tesao','tesuda','gozar','gozada','penis','vagina','peitudo','peituda','bunduda','safada','safado','putinha','novinha','novinho','xvideos','pornhub','sugar','daddy','boquete','chupar','mamada','transar','transa','pedofil','pedofilo','estupr','incesto'],
+    ofensa:['retardad','gord','gay','feia','feio','mongol','imbecil','idiota','otario','babaca','corno','vagabund','arrombado','sapatao','traveco','baitola','boiola','bichona','nazi','hitler','racista','escravo','favelado','lixohumano','vadia','piranhuda','canalha','escroto','escrota','burrao','debil','cretino'],
+    drogas:['maconha','maconheir','cocaina','crack','baseado','cannabis','haxixe','heroina','metanfetamina','ecstasy','lancaperfume','droga','drogad','traficant','trafico','cerveja','cachaca','vodka','whisky','bebum','cigarro','narguile','vape','weed','chapado','chapada','larica','brisado'],
+    violencia:['matar','levabala','balaperdida','balanacara','balanacabeca','metebala','assassin','suicid','semata','sematar','morrer','morte','facada','tiroteio','terroris','sequestr','massacre','chacina','milicia','faccao','armas','armado','metralhador','pistola','revolver','fuzil','granada','esfaquear','espancar','enforcar','decapit','genocid','tortur'],
+    apostas:['aposta','apostar','cassino','casino','tigrinho','fortunetiger','aviator','blaze','roleta','jackpot','poker','bet365','betano','sportingbet','pixbet','caçaniquel','cacaniquel'],
+    contato:['whatsapp','whatsap','whats','zapzap','zap','wpp','instagram','insta','tiktok','discord','telegram','facebook','face','twitter','youtube','twitch','snapchat','kwai','gmail','hotmail','outlook','yahoo','email','roblox','freefire','celular','telefone','meadd','meadiciona','mechama','chamanozap','segueai','arroba','ponto com','pontocom']
+  };
+  const TOK={
+    palavrao:['cu','cus','fdp','tnc','pau','rola','pinto','cuz','crl','prr','merd','bct','ppk','pika','pica','vtc','fds'],
+    sexual:['sex','xxx','nsfw','ppk','nua','nu','pelada','pelado'],
+    ofensa:['bicha','bixa','lixo','gay','gai','gey','macaco','macaca','burro','burra','feio','feia','baleia'],
+    drogas:['lsd','loló','lolo','beck','pinga','breja'],
+    violencia:['arma','tiro','faca','morto','pcc','cv','tcp','bang'],
+    apostas:['bet','bets','slot','slots','pix'],
+    contato:['ig','fb','tt','tk','dc','tg','yt','zap','cel','tel','fone','numero','add','dm','pv','privado','contato','link','www','http','https']
+  };
+  // exceções (problema de Scunthorpe): são retiradas do texto antes da busca por dentro das palavras
+  const EXCECOES=['comput','transat','transamazon','chupacabra','computador','disputa','reputa','deputad','amputa','imputa','putativ','temporada','temporari','corporal','corpora','evapora','vapor','instante','instala','instancia','instavel','instantane','drogaria','armario','armadura','armazem','armadilha','armando','farmacia','carma','karma','alarmante','desarmar','picanha','picada','picape','picole','pipoca','sexta','sextou','superface','faceta','sextante','assexuad','bissext','arroz','zapata','mortadela','matardo','camara','calamar','chamar','amatar','matareia','betoneira','alfabeto','betinho','beterraba','abobora','embora','pororoca','esporao','porao','cuidado','cubo','cuca','cueca','curioso','curumim','escuro','sucuri','tucunare','pinguim','pinguin','sabiado','mamao','mamae','mamute','sexagesim','gostosura','apostila','apostolo','postal','cometa','tomate','automatico','matematica','mateus','matheus','mata atlantica','mataatlantica','bomboniere','bombom','armandinho','marmita','bandeira'];
+  // nomes e sobrenomes comuns (nome + sobrenome juntos = nome completo)
+  const NOMES=['joao','maria','ana','pedro','lucas','gabriel','rafael','mateus','matheus','gustavo','guilherme','felipe','bruno','carlos','jose','paulo','luiz','luis','marcos','daniel','enzo','miguel','arthur','artur','davi','heitor','bernardo','theo','lorenzo','samuel','benjamin','nicolas','joaquim','vitor','victor','leonardo','eduardo','henrique','murilo','caio','vinicius','rodrigo','thiago','tiago','diego','igor','julia','sophia','sofia','alice','laura','manuela','valentina','helena','isabella','isabela','luiza','luisa','lara','beatriz','mariana','gabriela','larissa','leticia','camila','amanda','fernanda','juliana','carolina','natalia','bruna','yasmin','livia','lorena','cecilia','clara','eduarda','vitoria','rebeca','giovanna','giovana','heloisa','melissa','nicole','antonella','marina','isadora','catarina','emanuelly','pietra','andre','antonio','francisco','fernando','ricardo','marcelo','fabio','alexandre','roberto','sergio','patricia','aline','adriana','vanessa','renata','sandra','claudia','luana','raissa','kauan','kaua','ryan','pietro','otavio','benicio','emanuel','anthony','gael','noah','davi','lucca','luca','bianca','esther','agatha','olivia','mirella','maite','liz','ayla'];
+  const SOBRENOMES=['silva','santos','oliveira','souza','sousa','rodrigues','ferreira','alves','pereira','lima','gomes','costa','ribeiro','martins','carvalho','almeida','lopes','soares','fernandes','vieira','barbosa','rocha','dias','nascimento','andrade','moreira','nunes','marques','machado','mendes','freitas','cardoso','ramos','goncalves','santana','teixeira','araujo','correia','melo','castro','campos','cavalcanti','monteiro','moura','batista','barros','cunha','reis','pinheiro','farias','siqueira','brito','azevedo','xavier','medeiros','borges','duarte','macedo','guimaraes','coelho','miranda','tavares','prado','peixoto','cruz','sales','neves','viana','leite','brandao','fonseca','morais','moraes','junior','filho','sobrinho'];
+  const ESCOLA_SUB=['escola','colegio','emef','emei','etec','senai','sesi','instituto','creche','cmei','faculdade','universidade','unicamp','fatec','municipal','estadual'];
+  const ESCOLA_TOK=['ee','cei','ifsp','ifrj','usp'];
+  const ENDERECO_SUB=['avenida','travessa','alameda','rodovia','apartamento','condominio','bairro','endereco','moronarua','minhacasa'];
+  const ENDERECO_TOK=['rua','av','cep','apto','ap','bl','qd','lote','casa','n','nº','km','sp','rj','mg','ba','pr','rs','sc','pe','ce','df','go','es','pa','am','ma','pb','rn','al','pi','se','ms','mt','ro','to','ac','ap','rr'];
+  // combinação (Curadoria, 30/11): a cor sozinha passa ("Pantera Negra"); junto destes vira injúria racial
+  const COR_PELE=['preto','preta','negro','negra','neguinho','neguinha'],COMBINA_RACIAL=['macaco','macaca','gorila','urubu','chimpanze','mico','sujo','suja','primata','orangotango','carvao'];
+  // apelido exato reservado: equipe, sistema e Turminha ("Mel Gamer" passa; "Mel" sozinho, não)
+  const RESERVADOS=['admin','adm','administrador','moderador','moderadora','suporte','equipe','oficial','sistema','staff','missaodinheiro','missaodinheiroclub','mdc','turminha','trilhadinheiro','tiko','bia','mel','caio','vinicius','leticia','natty','rodrigo'];
+  const NUM_PALAVRAS=['zero','um','uma','dois','duas','tres','quatro','cinco','seis','meia','sete','oito','nove','dez','onze','doze','treze','quatorze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa','cem','cento','mil','one','two','three','four','five','six','seven','eight','nine','ten'];
+  // sugestões seguras: bicho + cor + número (como o apelido montado da 5–10)
+  // [nome, feminino?] (a cor concorda com o bicho: "Capivara Roxa")
+  const BICHOS=[['Capivara',1],['Tucano',0],['Arara',1],['Tatu',0],['Quati',0],['Jabuti',0],['Boto',0],['Mico',0],['Coruja',1],['Sabiá',0],['Gato',0],['Panda',0],['Coala',0],['Lontra',1],['Pinguim',0],['Golfinho',0],['Tartaruga',1],['Esquilo',0],['Raposa',1],['Ouriço',0],['Beija-flor',0],['Lhama',1],['Cavalo',0],['Zebra',1]];
+  const CORES=[['Azul'],['Verde'],['Rosa'],['Roxo','Roxa'],['Dourado','Dourada'],['Laranja'],['Prateado','Prateada'],['Amarelo','Amarela'],['Turquesa'],['Lilás'],['Vermelho','Vermelha'],['Cinza']];
+  const NUMS_SUG=[];for(let n=10;n<100;n++)if(n!==24&&n!==69)NUMS_SUG.push(n); // Curadoria: sem 24 e 69
+
+  // ---------- normalização ----------
+  const HOMO={'а':'a','е':'e','о':'o','р':'p','с':'c','у':'y','х':'x','і':'i','ӏ':'l','к':'k','м':'m','т':'t','в':'b','н':'h','ѕ':'s','ј':'j','ԁ':'d','ɡ':'g','ı':'i','ł':'l','ø':'o','æ':'ae','œ':'oe','ß':'ss','€':'e','£':'l','¥':'y','©':'c','®':'r','™':'tm','º':'o','ª':'a'};
+  function base(s){s=String(s||'').normalize('NFKC').toLowerCase();s=[...s].map(c=>HOMO[c]||c).join('');return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[​-‏⁠﻿]/g,'')}
+  const LEET={'0':'o','3':'e','4':'a','5':'s','7':'t','8':'b','9':'g','6':'g','2':'z','@':'a','$':'s','!':'i','|':'l','+':'t','€':'e','(':'c','<':'c','{':'c','[':'c'};
+  function leet(s,um){return [...s].map(c=>c==='1'?um:(LEET[c]||c)).join('')}
+  const juntar=s=>s.replace(/[^a-z]/g,'');
+  // palavras separadas; letras soltas seguidas viram uma palavra ("f d p" → "fdp", "z.a.p" → "zap")
+  function tokens(s){const t=s.split(/[^a-z]+/).filter(Boolean),out=[];let run='';
+    t.forEach(x=>{if(x.length===1)run+=x;else{if(run){out.push(run);run=''}out.push(x)}});if(run)out.push(run);return out}
+  // termo → regex que aceita letras repetidas e mantém as duplas obrigatórias ("porra" exige 2 r; "puuuta" cai em "puta")
+  const esc=c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  function padrao(termo){const t=juntar(base(termo));let r='',i=0;while(i<t.length){const c=t[i];let n=1;while(t[i+n]===c)n++;r+=esc(c)+(n>1?`{${n},}`:'+');i+=n}return r}
+
+  function criar(extras){
+    const L={sub:JSON.parse(JSON.stringify(SUB)),tok:JSON.parse(JSON.stringify(TOK)),exc:EXCECOES.slice(),nomes:NOMES.slice(),sobrenomes:SOBRENOMES.slice()};
+    // extras (do servidor): [{tipo:'sub'|'tok'|'excecao'|'nome'|'sobrenome', termo, categoria, ativo}]
+    (extras||[]).forEach(x=>{if(!x||x.ativo===false||!x.termo)return;const cat=x.categoria||'palavrao';
+      if(x.tipo==='sub')(L.sub[cat]=L.sub[cat]||[]).push(x.termo);else if(x.tipo==='tok')(L.tok[cat]=L.tok[cat]||[]).push(x.termo);
+      else if(x.tipo==='excecao')L.exc.push(x.termo);else if(x.tipo==='nome')L.nomes.push(x.termo);else if(x.tipo==='sobrenome')L.sobrenomes.push(x.termo)});
+    // exceções em ordem da maior para a menor, para mascarar primeiro as palavras longas
+    const exc=[...new Set(L.exc.map(e=>juntar(base(e))).filter(e=>e.length>=3))].sort((a,b)=>b.length-a.length).map(e=>new RegExp(padrao(e),'g'));
+    const subR=[],tokR=[];
+    Object.keys(L.sub).forEach(cat=>L.sub[cat].forEach(t=>{const p=padrao(t);if(p)subR.push({cat,t,r:new RegExp(p)})}));
+    Object.keys(L.tok).forEach(cat=>L.tok[cat].forEach(t=>{const p=padrao(t);if(p)tokR.push({cat,t,r:new RegExp('^'+p+'$')})}));
+    const escSub=ESCOLA_SUB.map(t=>new RegExp(padrao(t))),endSub=ENDERECO_SUB.map(t=>new RegExp(padrao(t)));
+    const NOMS=new Set(L.nomes.map(n=>juntar(base(n)))),SOBS=new Set(L.sobrenomes.map(n=>juntar(base(n))));
+    const DOIS=['dez','onze','doze','treze','quatorze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa','ten'],PESO=w=>w==='mil'?4:(w==='cem'||w==='cento')?3:DOIS.includes(w)?2:1;
+    const NUMS=NUM_PALAVRAS.map(w=>juntar(base(w))).sort((a,b)=>b.length-a.length);
+
+    // quantas "casas" de número um pedaço tem: "noveoito" = 2; "99oito" = 3
+    function numeroDe(tok){if(/^\d+$/.test(tok))return tok.length;let n=0,i=0;
+      const tenta=(i,c)=>{if(i===tok.length)return c;if(tok[i]==='e'&&c>0){const r=tenta(i+1,c);if(r)return r}for(const w of NUMS)if(tok.startsWith(w,i)){const r=tenta(i+w.length,c+PESO(w));if(r)return r}return 0};
+      return tenta(0,0)}
+    function contaNumeros(b){let total=0;
+      const partes=b.split(/[^a-z0-9]+/).flatMap(p=>p.match(/[a-z]+|\d+/g)||[]);
+      partes.forEach(p=>{total+=numeroDe(p)});
+      // por extenso grudado em outras letras ("liganoveoitosete...")
+      const j=juntar(b);let seq=0,melhor=0,i=0;while(i<j.length){const w=NUMS.find(w=>w.length>=4&&j.startsWith(w,i));if(w){seq++;i+=w.length;melhor=Math.max(melhor,seq)}else{seq=0;i++}}
+      return Math.max(total,melhor)}
+
+    function semExcecoes(j){exc.forEach(r=>{j=j.replace(r,m=>'#'.repeat(m.length))});return j}
+
+    function avaliar(texto){
+      const orig=String(texto||'');const b=base(orig).trim();
+      if(!b)return ['tamanho','vazio'];
+      if(RESERVADOS.includes(juntar(leet(b,'i')))||RESERVADOS.includes(juntar(b)))return ['reservado',juntar(b)];
+      // contato direto: @, e-mail, link e domínio (antes de qualquer troca de letras)
+      if(/[@＠]/.test(orig)||/@/.test(b))return ['contato','arroba'];
+      if(/https?|:\/\/|www/.test(b))return ['contato','link'];
+      if(/\.\s*(com|net|org|br|io|me|gg|tv|app|ly|link|site|online|xyz|info|biz|co)\b/.test(b)||/\b(com|net|org)\s*\.\s*br\b/.test(b))return ['contato','dominio'];
+      if(/(^|[^a-z])(ponto|dot)\s*(com|net|org|br)([^a-z]|$)/.test(b))return ['contato','dominio-extenso'];
+      // números: 4 ou mais (dígitos, misturados ou por extenso)
+      const dig=(b.match(/\d/g)||[]).length;if(dig>MAX_DIGITOS)return ['numero','digitos:'+dig];
+      if(Math.max(contaNumeros(b),contaNumeros(leet(b,'i').replace(/\d/g,' ')),contaNumeros(leet(b,'l').replace(/\d/g,' ')))>MAX_DIGITOS)return ['numero','extenso'];
+      // caracteres e tamanho
+      const visivel=b.replace(/\s+/g,' ');
+      if(!/^[a-z0-9 _.\-]+$/.test(visivel)){
+        // símbolos usados para trocar letras viram letras; o resto é barrado
+        if(/[^a-z0-9 _.\-$!|+(<{\[€]/.test(visivel))return ['caracteres',visivel.replace(/[a-z0-9 _.\-]/g,'').slice(0,6)]}
+      const letras=juntar(leet(b,'i'));
+      if(visivel.length<MIN||visivel.length>MAX)return ['tamanho',String(visivel.length)];
+      if(letras.length<2)return ['tamanho','poucas-letras'];
+      // palavras proibidas, nas duas leituras do "1" (i e l)
+      for(const [um,vu] of [['i',0],['l',0],['i',1]]){const v=vu?leet(b,um).replace(/v/g,'u'):leet(b,um),j=semExcecoes(juntar(v)),tk=tokens(v);
+        const jt=juntar(b); // também sem a troca de números (ex.: "pix7" não vira "pixt")
+        for(const x of tokR)if(tk.some(t=>x.r.test(t))||tokens(b).some(t=>x.r.test(t)))return [x.cat,x.t];
+        for(const x of subR)if(x.r.test(j)||x.r.test(semExcecoes(jt)))return [x.cat,x.t]}
+      // combinação racial: cor de pele + bicho ou palavra usada como ofensa
+      {const tt=tokens(leet(b,'i')),jj2=juntar(leet(b,'i'));if(COR_PELE.some(c=>tt.includes(c)||jj2.includes(c))&&COMBINA_RACIAL.some(x=>tt.includes(x)||(x.length>=5&&jj2.includes(x))))return ['ofensa','combinacao-racial']}
+      // escola e endereço
+      const v=leet(b,'i'),j=semExcecoes(juntar(v)),tk=tokens(b.replace(/\d+/g,' ')).concat(tokens(v));
+      if(escSub.some(r=>r.test(j))||tk.some(t=>ESCOLA_TOK.includes(t)))return ['escola','escola'];
+      if(/\d\s*(o|a|º|ª)?\s*(ano|serie|sala)\b/.test(b))return ['escola','ano-serie'];
+      if(endSub.some(r=>r.test(j)))return ['endereco','endereco'];
+      const tkb=tokens(b);if(tkb.some(t=>ENDERECO_TOK.includes(t)&&['rua','av','cep','apto','qd','lote'].includes(t)))return ['endereco','endereco'];
+      // nome completo: nome + sobrenome comum (separados ou grudados)
+      const tn=b.split(/[^a-z]+/).filter(Boolean);
+      if(tn.some(t=>NOMS.has(t))&&tn.some(t=>SOBS.has(t)))return ['nome','nome-sobrenome'];
+      const jj=juntar(b);for(const n of NOMS)if(n.length>=3&&jj.startsWith(n)){const resto=jj.slice(n.length);for(const s of SOBS)if(s.length>=4&&resto.includes(s))return ['nome','nome-sobrenome-junto']}
+      // nome + idade ("Ana10", "pedro 12")
+      const m=b.match(/^([a-z]+)[ _.\-]*(\d{1,3})$/);if(m&&NOMS.has(m[1]))return ['nome','nome-idade'];
+      return null}
+
+    function sugestoes(texto,qtd=3){let h=2166136261;const t=String(texto||'');for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}
+      const out=[];let k=0;while(out.length<qtd&&k<60){const a=(h>>>0)+k*7919;const [bn,fem]=BICHOS[a%BICHOS.length],cr=CORES[(a>>>3)%CORES.length],s=`${bn} ${fem&&cr[1]?cr[1]:cr[0]} ${NUMS_SUG[(a>>>7)%NUMS_SUG.length]}`;
+        if(!out.includes(s)&&!avaliar(s))out.push(s);k++}
+      return out}
+
+    function checar(texto){const r=avaliar(texto);const b=base(texto).trim();
+      const normal=b.replace(/[^a-z0-9]/g,''); // chave de unicidade: "Capivara Rosa" = "capivara.rosa"
+      if(!r)return {ok:true,motivo:null,detalhe:null,normal,sugestoes:[]};
+      return {ok:false,motivo:r[0],detalhe:r[1],normal,mensagem:MSG_BLOQUEADO,sugestoes:sugestoes(texto)}}
+    return {checar,sugestoes,base,MSG_BLOQUEADO}
+  }
+  const padraoF=criar();
+  return {criar,checar:padraoF.checar,sugestoes:padraoF.sugestoes,MSG_BLOQUEADO,BICHOS:BICHOS.map(b=>b[0]),CORES:CORES.map(c=>c[0])};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=FiltroApelido;
+try{globalThis.FiltroApelido=FiltroApelido}catch(e){}
+/* 61b · Social v2 (02/12/2026). Este módulo acrescenta ao Social v1 (60-social.js):
+   - amigos pelo apelido: o jogador escolhe o apelido, busca outros pelo apelido, manda pedido de amizade e decide os pedidos que recebe;
+   - a Liga da semana: grupos de até 20 da mesma faixa, pontos por domínio com teto de 50 por dia, Bronze, Prata e Ouro, ninguém desce
+     e o prêmio é só reconhecimento (selo, sem Sementes, item ou jogada).
+   Decisões: Rodrigo, 29/11 (busca por apelido; adulto pode adicionar menor; Liga para todas as idades) e 02/12 (modelo Duolingo, sem
+   autorização por e-mail). Desenho: estudos/game-design-2026-11/Head_desenho_liga_sequencia_missoes_2026-11-29.md (§3.3 e §6).
+   Contrato com o servidor: servidor/SOCIAL_v2_contrato.md.
+   Proteção do benchmark para menores de 13: perfil privado (só é achado pelo apelido inteiro); 5 a 10 anos montam o apelido
+   (bicho + cor + número), sem digitar; ninguém vê idade ou faixa de ninguém; não há texto livre entre jogadores.
+   Os textos são provisórios: o que a criança lê vai à Curadoria. */
+
+// ---------- textos provisórios (Curadoria) ----------
+const TXT_V2_ABA_LIGA='Liga';
+const TXT_V2_APELIDO_TIT='Seu apelido';
+const TXT_V2_APELIDO_MONTE='Monte seu apelido: escolha um bicho, uma cor e um número.';
+const TXT_V2_APELIDO_ESCREVA='Escolha um apelido. É por ele que seus amigos vão achar você. Não use seu nome completo, sua escola, seu telefone nem sua rede social.';
+const TXT_V2_APELIDO_OK='Ficar com este apelido';
+const TXT_V2_APELIDO_NAO='Esse apelido não pode ser usado. Escolha outro ou toque numa das ideias abaixo.';
+const TXT_V2_APELIDO_DONO='Esse apelido já tem dono. Que tal um destes?';
+const TXT_V2_APELIDO_CEDO='Você trocou de apelido há pouco tempo. Daqui a alguns dias dá para trocar de novo.';
+const TXT_V2_APELIDO_SEMNET='Sem internet agora. Tente de novo daqui a pouco.';
+const TXT_V2_BICHO='Bicho',TXT_V2_COR='Cor',TXT_V2_NUM='Número';
+const TXT_V2_BUSCA_TIT='Procurar amigos';
+const TXT_V2_BUSCA_DIGITE='Digite o apelido de quem você conhece.';
+const TXT_V2_BUSCA_BTN='Procurar';
+const TXT_V2_BUSCA_NADA='Não achamos esse apelido. Confira com seu amigo ou sua amiga como se escreve.';
+const TXT_V2_BUSCA_CURTA='Digite pelo menos 3 letras.';
+const TXT_V2_ADICIONAR='Adicionar';
+const TXT_V2_PEDIDO_ENV='Pedido enviado. Quando a pessoa aceitar, ela aparece na sua lista.';
+const TXT_V2_PEDIDO_JA='Você já mandou um pedido para essa pessoa.';
+const TXT_V2_PEDIDO_AMIGOS='Vocês já são amigos.';
+const TXT_V2_LIMITE_DIA='Você já mandou muitos pedidos hoje. Amanhã dá para mandar mais.';
+const TXT_V2_LIMITE_PEND='Você tem muitos pedidos esperando resposta. Espere a resposta de alguns antes de mandar mais.';
+const TXT_V2_SUSPENSO='Os pedidos de amizade estão pausados por alguns dias.';
+const TXT_V2_RECEBIDOS_TIT='Pedidos de amizade';
+const TXT_V2_RECEBIDO=a=>`${a} quer entrar na sua lista de amigos. Aceite só quem você conhece de verdade.`;
+const TXT_V2_ACEITAR='Aceitar',TXT_V2_RECUSAR='Recusar',TXT_V2_BLOQUEAR='Bloquear',TXT_V2_DENUNCIAR='Denunciar';
+const TXT_V2_DENUNCIA_OK='Obrigado por avisar. Nossa equipe vai olhar com cuidado. Quem você denunciou não fica sabendo.'; // verdade: social_denuncia só a equipe lê
+const TXT_V2_LIGA_TIT='Liga da semana';
+const TXT_V2_LIGA_EXPL='Na Liga, cada lição e missão feita vale pontos, até um limite por dia. Toda semana o grupo começa de novo, e ninguém desce de divisão. Você pode sair quando quiser.';
+const TXT_V2_LIGA_EXPL_57='Cada lição que você faz ajuda você a subir no seu grupo. Toda semana começa de novo.';
+const TXT_V2_LIGA_ENTRAR='Entrar na Liga';
+const TXT_V2_LIGA_SAIR='Sair da Liga';
+const TXT_V2_LIGA_SAIR_NOTA='Você pode voltar quando quiser. Nada do que você conquistou muda.';
+const TXT_V2_LIGA_DIV={bronze:'Liga Bronze',prata:'Liga Prata',ouro:'Liga Ouro'};
+const TXT_V2_LIGA_SEU_GRUPO='Seu grupo';
+const TXT_V2_LIGA_PONTOS=n=>`${n} ${n===1?'ponto':'pontos'}`;
+const TXT_V2_LIGA_HOJE=(n,t)=>`Hoje: ${n} de ${t} pontos`;
+const TXT_V2_LIGA_TETO='Você já fez os pontos de hoje na Liga. Amanhã tem mais.';
+const TXT_V2_LIGA_SUBIU=d=>`Semana fechada! Você subiu para a ${TXT_V2_LIGA_DIV[d]||d}!`;
+const TXT_V2_LIGA_SUBIU_57=d=>`A semana acabou. Você subiu para o grupo ${d}!`;
+const TXT_V2_LIGA_FICOU='Semana fechada! Uma semana nova começou.';
+const TXT_V2_LIGA_FICOU_57='A semana acabou. Uma semana nova começou!';
+const TXT_V2_LIGA_OURO_FICA='Semana fechada! Você continua na Liga Ouro e agora coleciona selos.',TXT_V2_LIGA_OURO_FICA_57='A semana acabou. Você continua no grupo ouro!';
+const TXT_V2_LIGA_SELO_TOP='Selo da semana: você ficou entre os 3 primeiros do grupo.';
+const TXT_V2_LIGA_SELO_PART='Selo da semana: você aprendeu em 5 dias diferentes.';
+const TXT_V2_LIGA_SELO_TOP_57='Figurinha nova! Você ficou na frente do seu grupo nesta semana.',TXT_V2_LIGA_SELO_PART_57='Figurinha nova! Você aprendeu em muitos dias desta semana.';
+const TXT_V2_LIGA_SELOS=n=>`Selos da Liga: ${n}`;
+const TXT_V2_LIGA_AMIGOS='Seus amigos nesta semana';
+const TXT_V2_LIGA_FAIXAS={ouro:'Na frente',prata:'No meio',bronze:'Começando'}; // 5–7: sem números de posição
+const TXT_V2_LIGA_CARTAO='Liga da semana: veja seu grupo e seus pontos.';
+const TXT_V2_LIGA_DESLIGADA='A Liga faz parte de Amigos. Peça a um adulto da sua família para ligar Amigos.'; // Amigos se liga na Área (PIN)
+
+// ---------- regras ----------
+const LIGA_TETO_DIA=50;
+const LIGA_PTS={licao:10,licaoBoa:5,revisao:5,missao:5,minijogo:5};
+const V2_BICHOS=SOC_ANIMAIS,V2_CORES=SOC_CORES;
+const apelidoMontado=()=>['5-7','8-10'].includes(S.faixa); // 5 a 10 anos montam o apelido; 11+ escrevem (com o filtro)
+const normApelido=a=>String(a||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+const v2Erro=e=>({limite_dia:TXT_V2_LIMITE_DIA,limite_pendentes:TXT_V2_LIMITE_PEND,suspenso:TXT_V2_SUSPENSO,ja_pediu:TXT_V2_PEDIDO_JA,ja_amigos:TXT_V2_PEDIDO_AMIGOS,
+  ja_existe:TXT_V2_APELIDO_DONO,troca_cedo:TXT_V2_APELIDO_CEDO,invalido:TXT_V2_APELIDO_NAO})[e]||'Não deu agora. Tente de novo daqui a pouco.';
+
+/* ================= interface: métodos novos ================= */
+const SOCIAL_V2_METODOS=['definirApelido','buscar','pedir','aceitar','ligaEntrar','ligaSair','ligaPontos','ligaTabela','ligaAmigos'];
+SOCIAL_V2_METODOS.forEach(m=>{if(!SOCIAL_METODOS.includes(m))SOCIAL_METODOS.push(m)});
+// servidor: mesmo padrão de 60-social.js (rpc social_<metodo>, id + segredo do aparelho)
+SOCIAL_V2_METODOS.forEach(m=>{socialServidor[m]=async(...a)=>{if(socialModo()!=='servidor'||!envioLiberado()){window.__bloqueios=(window.__bloqueios||0)+1;throw new Error('social_desligado')}
+  const j=jogador();return rpc('social_'+m.replace(/[A-Z]/g,c=>'_'+c.toLowerCase()),{p_id:j.id,p_segredo:j.seg,p_args:{a:a}})}});
+// o filtro completo do apelido roda no servidor (apelido-checar); a mesma regra roda antes no aparelho (FiltroApelido) para responder na hora
+socialServidor.checarApelido=async(apelido)=>{if(socialModo()!=='servidor'||!envioLiberado())throw new Error('social_desligado');
+  const j=jogador(),ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+  try{const r=await fetch(`${NUVEM.url}/functions/v1/apelido-checar`,{method:'POST',headers:{apikey:NUVEM.key,'Content-Type':'application/json'},body:JSON.stringify({apelido,jogador_id:j.id,segredo:j.seg,reservar:true}),signal:ctl.signal});
+    return await r.json()}finally{clearTimeout(t)}};
+
+// simulada: o "resto do mundo" em memória, só no modo de teste (sem dado real)
+(function(){const sim=socialSimulada,L=SOCIAL_LIM;
+  const DIR=[ // id, apelido, guia, grupo de idade (só o servidor sabe; nunca aparece na tela)
+    ['sim-arara','Arara Rosa 12','mel','menor13'],['sim-pinguim','Pinguim Lilás 7','caio','menor13'],['sim-lobo','LoboGuará','bia','13-17'],
+    ['sim-tia','Tia Coruja','natty','adulto'],['sim-arq','Arara Azul','leticia','adulto'],['sim-panda','Panda Verde 3','tiko','menor13']];
+  const x=()=>{const st=sim._estado();if(!st)return null;
+    if(!st.v2){st.v2={dir:{},env:{},pedi:{},apelidos:{},liga:{dentro:false,divisao:'bronze',semana:null,pts:{},dias:{},hoje:{},grupo:[],selos:[],fechou:null}};
+      DIR.forEach(([id,apelido,guia,g])=>{st.v2.dir[id]={id,apelido,avatar:{guia,roupa:null},g,social:true}});
+      Object.values(st.amigos).forEach(a=>{st.v2.dir[a.id]=st.v2.dir[a.id]||{id:a.id,apelido:a.apelido,avatar:a.avatar,g:'menor13',social:true}})}
+    return st};
+  const ok=o=>Object.assign({ok:true},o||{}),no=e=>({ok:false,erro:e});
+  const pubX=d=>({id:d.id,apelido:d.apelido,avatar:d.avatar});
+  Object.assign(sim,{
+    async checarApelido(a){const f=(typeof FiltroApelido!=='undefined')?FiltroApelido.checar(a):{ok:true,normal:normApelido(a)};
+      if(!f.ok)return {ok:false,mensagem:TXT_V2_APELIDO_NAO,sugestoes:f.sugestoes||[]};
+      const st=x();if(st&&Object.values(st.v2.dir).some(d=>normApelido(d.apelido)===f.normal&&d.id!==(st.eu&&st.eu.id)))return {ok:false,jaExiste:true,mensagem:TXT_V2_APELIDO_DONO,sugestoes:[a+' 2',a+' 7',a+' 21']};
+      return {ok:true,reservado:true}},
+    async definirApelido(a){const st=x();if(!st||!st.eu)return no('sem_perfil');a=String(a||'').trim();if(a.length<3||a.length>20)return no('invalido');
+      if(Object.values(st.v2.dir).some(d=>d.id!==st.eu.id&&normApelido(d.apelido)===normApelido(a)))return Object.assign(no('ja_existe'),{sugestoes:[a+' 2',a+' 9']});
+      st.eu.apelido=a;return ok()},
+    async buscar(q){const st=x();if(!st)return ok({itens:[]});const n=normApelido(q);if(n.length<3)return ok({itens:[]});
+      const it=Object.values(st.v2.dir).filter(d=>d.social&&d.id!==(st.eu&&st.eu.id)&&!st.bloq[d.id]&&!(st.amigos[d.id]&&st.amigos[d.id].aceito!==false)
+        &&(d.g==='menor13'?normApelido(d.apelido)===n:normApelido(d.apelido).startsWith(n))).slice(0,10).map(pubX);
+      return ok({itens:it})},
+    async pedir(id,ctx){const st=x();const d=st&&st.v2.dir[id];if(!d||!d.social)return no('nao_achei');if(st.bloq[id])return no('bloqueado');
+      if(st.amigos[id]&&st.amigos[id].aceito!==false)return no('ja_amigos');if(st.v2.pedi[id])return no('ja_pediu');
+      const dia=ctx&&ctx.dia||0,env=st.v2.env[dia]||0,lim=socialGrupoIdade()==='adulto'?20:10;if(env>=lim)return no('limite_dia');
+      if(socialGrupoIdade()!=='adulto'&&Object.keys(st.v2.pedi).length>=20)return no('limite_pendentes');
+      const i=st.pend.findIndex(p=>p.id===id);if(i>=0){const p=st.pend.splice(i,1)[0];st.amigos[id]=Object.assign(p,{aceito:true});return ok({aceito:true})} // ele já tinha pedido: vira amizade
+      st.v2.env[dia]=env+1;st.v2.pedi[id]={em:dia};return ok()},
+    async aceitar(id){return sim.aprovar(id)},
+    async bloquear(id){const st=x();if(st){st.bloq[id]=true;st.pend=st.pend.filter(p=>p.id!==id);delete st.v2.pedi[id];if(st.grupo)st.grupo.membros=st.grupo.membros.filter(m=>m!==id)}return ok()}, // bloquear também apaga o pedido recebido e o enviado
+    async ligaEntrar(faixa,ctx){const st=x();if(!st)return no('sem_perfil');const lg=st.v2.liga;lg.dentro=true;if(!lg.semana)lg.semana=ctx&&ctx.semana;
+      if(!lg.grupo.length)lg.grupo=[['Capivara Rosa 4','natty',22],['Tucano Azul','mel',35],['Raposa Cinza 8','caio',8],['Onça Verde 15','bia',41],['Baleia Azul 2','leticia',0],['Coruja Rosa','tiko',17]]
+        .map(([apelido,guia,p],k)=>({id:'liga-'+k,apelido,avatar:{guia,roupa:null},pontos:p}));
+      return ok({divisao:lg.divisao})},
+    async ligaSair(){const st=x();if(st)st.v2.liga.dentro=false;return ok()},
+    async ligaPontos(n,dia){const st=x();const lg=st&&st.v2.liga;if(!lg||!lg.dentro)return no('fora');n=Math.max(0,Math.floor(+n||0));
+      const h=lg.hoje[dia]||0,v=Math.min(n,LIGA_TETO_DIA-h);lg.hoje[dia]=h+v;if(v>0)lg.dias[dia]=true;lg.pts[lg.semana]=(lg.pts[lg.semana]||0)+v;return ok({hoje:lg.hoje[dia],semana:lg.pts[lg.semana]})},
+    async ligaTabela(ctx){const st=x();const lg=st&&st.v2.liga;if(!lg)return ok({dentro:false});
+      if(lg.dentro&&ctx&&lg.semana&&ctx.semana!==lg.semana){ // fechamento preguiçoso da semana anterior
+        const meus=lg.pts[lg.semana]||0,tab=lg.grupo.map(g=>g.pontos).concat([meus]).sort((a,b)=>b-a),pos=tab.indexOf(meus)+1,subiu=pos<=5&&lg.divisao!=='ouro';
+        const div=subiu?(lg.divisao==='bronze'?'prata':'ouro'):lg.divisao,selo=pos<=3?'top3':(Object.keys(lg.dias).length>=5?'participou':null);
+        lg.fechou={semana:lg.semana,posicao:pos,subiu,divisao:div,selo};lg.divisao=div;if(selo)lg.selos.push(selo);lg.semana=ctx.semana;lg.dias={};lg.grupo.forEach(g=>g.pontos=0)}
+      const f=lg.fechou;lg.fechou=null;
+      const grupo=lg.dentro?lg.grupo.filter(g=>!st.bloq[g.id]).map(g=>({apelido:g.apelido,avatar:g.avatar,pontos:g.pontos,eu:false}))
+        .concat([{apelido:(st.eu&&st.eu.apelido)||'',avatar:(st.eu&&st.eu.avatar)||{guia:'tiko'},pontos:lg.pts[lg.semana]||0,eu:true}]).sort((a,b)=>b.pontos-a.pontos):[];
+      return ok({dentro:lg.dentro,semana:String(lg.semana||''),divisao:lg.divisao,grupo,fechou:f,selos:lg.selos.length})},
+    async ligaAmigos(){const st=x();if(!st)return ok({itens:[]});const lg=st.v2.liga;
+      const it=Object.values(st.amigos).filter(a=>a.aceito!==false&&!st.bloq[a.id]).map((a,k)=>({apelido:a.apelido,avatar:a.avatar,pontos:[12,30,5,18][k%4],eu:false}));
+      if(lg.dentro)it.push({apelido:(st.eu&&st.eu.apelido)||'',avatar:(st.eu&&st.eu.avatar)||{guia:'tiko'},pontos:lg.pts[lg.semana]||0,eu:true});
+      return ok({itens:it.sort((a,b)=>b.pontos-a.pontos)})},
+    // só testes e prévia: alguém manda pedido para mim; alguém aceita o meu
+    _alguemPede(id){const st=x();const d=st&&st.v2.dir[id];if(!d||st.bloq[id])return false;if(!st.pend.some(p=>p.id===id))st.pend.push({id,apelido:d.apelido,avatar:d.avatar,nivel:1,melhorRitmo:0,itens:[],aceito:false});return true},
+    _aceitaMeuPedido(id){const st=x();if(!st||!st.v2.pedi[id])return false;delete st.v2.pedi[id];const d=st.v2.dir[id];st.amigos[id]={id,apelido:d.apelido,avatar:d.avatar,nivel:1,melhorRitmo:0,itens:[],ajudou:false,aceito:true,recebeOi:true};return true},
+    _semanaNova(){const st=x();return st&&st.v2.liga}});
+})();
+
+/* ================= estado local da Liga ================= */
+function ligaS(){const l=S.liga&&typeof S.liga==='object'?S.liga:(S.liga={});l.dentro=!!l.dentro;l.pend=Math.max(0,+l.pend||0);l.hoje=l.hoje||{d:0,n:0};l.feitas=l.feitas||{};l.rev=l.rev||{w:0,ids:{}};
+  l.divisao=l.divisao||'bronze';l.selos=Math.max(0,+l.selos||0);return l}
+const ligaOn=()=>socialOn()&&ligaS().dentro;
+// pontos da Liga: só domínio e decisão (regra 3), teto de 50 por dia; o servidor confere o teto de novo
+function ligaGanha(n,motivo){if(!ligaOn()||!(n>0))return 0;const l=ligaS(),d=dayAbs();if(l.hoje.d!==d)l.hoje={d,n:0};
+  const v=Math.min(n,LIGA_TETO_DIA-l.hoje.n);if(v<=0)return 0;l.hoje.n+=v;l.pend+=v;save();try{evento('liga_pontos',motivo+':'+v)}catch(e){}ligaEnviar();return v}
+let ligaEnviando=null;
+function ligaEnviar(){if(!ligaOn())return Promise.resolve();if(ligaEnviando)return ligaEnviando;
+  const pr=(async()=>{const l=ligaS();while(l.pend>0){const x=l.pend;l.pend=0;let ok=false;try{const r=await socialApi.ligaPontos(x,dayAbs());ok=!!(r&&r.ok)}catch(e){}
+    if(!ok){l.pend+=x;break}save()}})();
+  ligaEnviando=pr;pr.then(()=>{if(ligaEnviando===pr)ligaEnviando=null},()=>{if(ligaEnviando===pr)ligaEnviando=null});return pr}
+// os momentos que valem ponto: lição concluída (+5 se 80% ou mais de primeira), revisão, missão do dia, partida nova de minijogo.
+// Repetir uma lição já feita não pontua de novo; a revisão vale 1 vez por lição por semana.
+{const _ev=evento;evento=function(tipo,ref){const out=_ev.apply(this,arguments);
+  try{if(tipo==='licao'){const l=ligaS();if(!l.feitas[ref]){l.feitas[ref]=1;const acc=+(S.acc&&S.acc[ref])||0;ligaGanha(LIGA_PTS.licao+(acc>=80?LIGA_PTS.licaoBoa:0),'licao')}}
+    else if(tipo==='treino'){const l=ligaS();if(l.rev.w!==S.week)l.rev={w:S.week,ids:{}};if(!l.rev.ids[ref]){l.rev.ids[ref]=1;ligaGanha(LIGA_PTS.revisao,'revisao')}}
+    else if(tipo==='missao_dia')ligaGanha(LIGA_PTS.missao,'missao');
+    else if(tipo==='memoria'&&/^concluiu:(?!repetido)/.test(String(ref||'')))ligaGanha(LIGA_PTS.minijogo,'minijogo')}catch(e){}
+  return out}}
+
+/* ================= telas ================= */
+socCache.liga=null;socCache.ligaAm=[];socCache.busca=null;socCache.buscaQ='';socCache.apErro=null;
+// apelido: 5 a 10 anos montam (bicho + cor + número); 11+ escrevem, com o filtro
+function apelidoBloco(){const s=soc();if(s.apelidoOk)return '';
+  const err=socCache.apErro?`<p class="soc-nota soc-erro" role="alert">${escF(socCache.apErro.msg)}</p>${(socCache.apErro.sug||[]).length?`<div class="btns">${socCache.apErro.sug.slice(0,3).map(x=>socBtn('v2ApSug',escF(x),`data-v="${escF(x)}"`)).join('')}</div>`:''}`:'';
+  if(apelidoMontado()){const p=s.apMonta||(s.apMonta={b:Math.floor(Math.random()*V2_BICHOS.length),c:Math.floor(Math.random()*V2_CORES.length),n:1+Math.floor(Math.random()*99)});
+    const sel=(id,lab,ops,v)=>`<label class="pf">${lab}<select id="${id}">${ops.map((o,i)=>`<option value="${i}" ${i===v?'selected':''}>${escF(o)}</option>`).join('')}</select></label>`;
+    return `<div class="soc-apelido-f"><p class="soc-nota">${TXT_V2_APELIDO_MONTE}</p><div class="soc-monta">${sel('v2-b',TXT_V2_BICHO,V2_BICHOS,p.b)}${sel('v2-c',TXT_V2_COR,V2_CORES,p.c)}${sel('v2-n',TXT_V2_NUM,Array.from({length:99},(_,i)=>String(i+1)),p.n-1)}</div>${err}<div class="btns">${socBtn('v2ApOk',TXT_V2_APELIDO_OK,'','pri')}</div></div>`}
+  return `<div class="soc-apelido-f"><p class="soc-nota">${TXT_V2_APELIDO_ESCREVA}</p><label class="pf">${TXT_V2_APELIDO_TIT}<input id="v2-ap" maxlength="20" autocomplete="off" spellcheck="false" value="${escF(s.apRasc||'')}"></label>${err}<div class="btns">${socBtn('v2ApOk',TXT_V2_APELIDO_OK,'','pri')}</div></div>`}
+perfilCartao=function(){const p=perfilPublico(),s=soc();
+  return `<section class="card soc-perfil" aria-labelledby="soc-pf-t"><div class="soc-linha">${avatarSoc(p.avatar,56)}<div class="grow"><h3 id="soc-pf-t">${escF(s.apelidoOk?s.apelido:TXT_V2_APELIDO_TIT)}</h3>
+    <p class="soc-nums"><b>${TXT_SOC_NIVEL(p.nivel)}</b> · ${TXT_SOC_RITMO(p.melhorRitmo)}</p></div></div>${apelidoBloco()}</section>`};
+const apelidoLido=()=>{if(apelidoMontado()){const g=id=>+((document.getElementById(id)||{}).value||0);const b=g('v2-b'),c=g('v2-c'),n=g('v2-n')+1;const s=soc();s.apMonta={b,c,n};return `${V2_BICHOS[b]} ${V2_CORES[c]} ${n}`}
+  const v=((document.getElementById('v2-ap')||{}).value||'').trim();soc().apRasc=v;return v};
+async function v2DefinirApelido(a){socCache.apErro=null;
+  if(!apelidoMontado()&&typeof FiltroApelido!=='undefined'){const f=FiltroApelido.checar(a);if(!f.ok){socCache.apErro={msg:f.mensagem||TXT_V2_APELIDO_NAO,sug:f.sugestoes||[]};render();return false}}
+  let r;try{r=await socialApi.checarApelido(a)}catch(e){socCache.apErro={msg:TXT_V2_APELIDO_SEMNET,sug:[]};render();return false}
+  if(!r||!r.ok){socCache.apErro={msg:(r&&r.mensagem)||TXT_V2_APELIDO_NAO,sug:(r&&r.sugestoes)||[]};render();return false}
+  let d;try{d=await socialApi.definirApelido(a)}catch(e){d=null}
+  if(!d||!d.ok){socCache.apErro={msg:v2Erro(d&&d.erro),sug:(d&&d.sugestoes)||[]};render();return false}
+  const s=soc();s.apelido=a;s.apelidoOk=true;delete s.apRasc;save();try{evento('social_apelido',apelidoMontado()?'montado':'escrito')}catch(e){}
+  await socialSync();render();return true}
+ACT.v2ApOk=()=>{if(!socialOn())return;const a=apelidoLido();if(a.length<3){socCache.apErro={msg:TXT_V2_APELIDO_NAO,sug:[]};render();return}return v2DefinirApelido(a)};
+ACT.v2ApSug=d=>{if(!socialOn())return;if(!apelidoMontado())soc().apRasc=d.v;return v2DefinirApelido(d.v)};
+// abas: Amigos, Liga, Conquistas, Grupo
+abasSoc=function(){const ab=[['amigos','Amigos'],['liga',TXT_V2_ABA_LIGA],['mural','Conquistas'],['grupo','Grupo']];
+  return `<div class="soc-abas" role="tablist" aria-label="${TXT_SOC_TIT}">${ab.map(([k,n])=>`<button type="button" role="tab" class="soc-aba${socCache.aba===k?' on':''}" aria-selected="${socCache.aba===k}" data-act="socAba" data-aba="${k}">${n}</button>`).join('')}</div>`};
+// pedidos recebidos: quem joga decide (Aceitar, Recusar, Bloquear); denunciar em 1 toque
+function recebidosBloco(){const pe=socCache.pend||[];if(!pe.length)return '';
+  return `<section class="card soc-recebidos" aria-labelledby="soc-rc-t"><h3 id="soc-rc-t">${TXT_V2_RECEBIDOS_TIT}</h3><ul class="soc-lista">${pe.map(a=>`<li class="soc-linha">${avatarSoc(a.avatar,36)}<span class="grow">${escF(TXT_V2_RECEBIDO(a.apelido))}</span>
+    <span class="btns">${socBtn('v2Aceitar',TXT_V2_ACEITAR,`data-id="${escF(a.id)}"`,'pri')}${socBtn('v2Recusar',TXT_V2_RECUSAR,`data-id="${escF(a.id)}"`)}${socBtn('v2Bloquear',TXT_V2_BLOQUEAR,`data-id="${escF(a.id)}"`)}${socBtn('v2Denunciar',TXT_V2_DENUNCIAR,`data-id="${escF(a.id)}"`)}</span></li>`).join('')}</ul></section>`}
+// procurar amigos (substitui o código de amigo)
+codigoBloco=function(){if(!soc().apelidoOk)return '';const b=socCache.busca;
+  const res=b===null?'':b.curta?`<p class="soc-nota">${TXT_V2_BUSCA_CURTA}</p>`:!b.itens.length?`<p class="soc-nota">${TXT_V2_BUSCA_NADA}</p>`:
+    `<ul class="soc-lista soc-busca-res">${b.itens.map(a=>`<li class="soc-linha">${avatarSoc(a.avatar,36)}<b class="grow soc-apelido">${escF(a.apelido)}</b>${a.enviado?`<small>${TXT_V2_PEDIDO_ENV}</small>`:socBtn('v2Pedir',TXT_V2_ADICIONAR,`data-id="${escF(a.id)}"`,'pri')}${socBtn('v2Denunciar',TXT_V2_DENUNCIAR,`data-id="${escF(a.id)}"`)}</li>`).join('')}</ul>`;
+  return `<section class="card soc-busca" aria-labelledby="soc-bu-t"><h3 id="soc-bu-t">${TXT_V2_BUSCA_TIT}</h3><div class="soc-entra"><label for="v2-q">${TXT_V2_BUSCA_DIGITE}</label><input id="v2-q" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${escF(socCache.buscaQ)}">${socBtn('v2Buscar',TXT_V2_BUSCA_BTN,'','pri')}</div>${res}</section>`};
+{const _aa=abaAmigos;abaAmigos=function(){return recebidosBloco()+_aa.apply(this,arguments)}}
+ACT.v2Buscar=async()=>{if(!socialOn())return;const q=((document.getElementById('v2-q')||{}).value||'').trim();socCache.buscaQ=q;
+  if(normApelido(q).length<3){socCache.busca={curta:true,itens:[]};render();return}
+  let r;try{r=await socialApi.buscar(q)}catch(e){r=null}socCache.busca={itens:(r&&r.ok&&r.itens)||[]};try{evento('social_busca',String(socCache.busca.itens.length))}catch(e){}render()};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='v2-q'){e.preventDefault();ACT.v2Buscar()}});
+ACT.v2Pedir=async d=>{if(!socialOn())return;let r;try{r=await socialApi.pedir(d.id,ctxApi())}catch(e){r=null}
+  if(r&&r.ok){const it=socCache.busca&&socCache.busca.itens.find(x=>x.id===d.id);if(it)it.enviado=true;toast(r.aceito?TXT_V2_PEDIDO_AMIGOS:TXT_V2_PEDIDO_ENV);try{evento('social_pedido','ok')}catch(e){}if(r.aceito)await socialSync();render();return}
+  toast(v2Erro(r&&r.erro))};
+ACT.v2Aceitar=async d=>{if(!socialOn())return;try{await socialApi.aceitar(d.id)}catch(e){}await socialSync();render()};
+ACT.v2Recusar=async d=>{if(!socialOn())return;try{await socialApi.recusar(d.id)}catch(e){}await socialSync();render()};
+ACT.v2Bloquear=async d=>{if(!socialOn())return;try{await socialApi.bloquear(d.id)}catch(e){}if(socCache.busca)socCache.busca.itens=socCache.busca.itens.filter(x=>x.id!==d.id);await socialSync();render()};
+ACT.v2OuvirLiga=()=>{try{falar(TXT_V2_LIGA_EXPL_57,document.querySelector('.soc-liga .ouvir'))}catch(e){}};
+ACT.v2Denunciar=async d=>{if(!socialOn())return;try{await socialApi.denunciar(d.id,TXT_SOC_DENUNCIA_MOTIVOS[0])}catch(e){}toast(TXT_V2_DENUNCIA_OK)};
+
+// ---------- Liga ----------
+async function ligaSync(){if(!socialOn())return false;let t;try{t=await socialApi.ligaTabela(ctxApi())}catch(e){return false}
+  if(!t||!t.ok)return false;const l=ligaS();socCache.liga=t;l.dentro=!!t.dentro;if(t.divisao)l.divisao=t.divisao;if(typeof t.selos==='number')l.selos=t.selos;
+  if(t.fechou){const f=t.fechou;save();
+    const p57=S.faixa==='5-7',ouroFica=!f.subiu&&f.divisao==='ouro';
+    const msg=f.subiu?(p57?TXT_V2_LIGA_SUBIU_57(f.divisao):TXT_V2_LIGA_SUBIU(f.divisao)):ouroFica?(p57?TXT_V2_LIGA_OURO_FICA_57:TXT_V2_LIGA_OURO_FICA):(p57?TXT_V2_LIGA_FICOU_57:TXT_V2_LIGA_FICOU);
+    const selo=f.selo==='top3'?(p57?TXT_V2_LIGA_SELO_TOP_57:TXT_V2_LIGA_SELO_TOP):(p57?TXT_V2_LIGA_SELO_PART_57:TXT_V2_LIGA_SELO_PART);
+    const m=modal(`<h2>${TXT_V2_LIGA_TIT}</h2><p>${escF(msg)}</p>${f.selo?`<p>${selo}</p>`:''}${p57&&typeof botaoOuvir==='function'?botaoOuvir():''}<div class="btns"><button type="button" class="btn" id="v2-lf">Ok</button></div>`);
+    m.querySelector('#v2-lf').onclick=()=>m.remove();const ov=m.querySelector('.ouvir');if(ov)ov.onclick=()=>falar(msg+(f.selo?' '+selo:''),ov);try{evento('liga_fechou',(f.subiu?'subiu:':'ficou:')+f.divisao+':'+(f.selo||''))}catch(e){}}
+  try{const a=await socialApi.ligaAmigos();socCache.ligaAm=(a&&a.ok&&a.itens)||[]}catch(e){}
+  save();return true}
+function ligaLinhas(g){const faixa57=S.faixa==='5-7';let pos=0,ant=null;
+  if(faixa57){const n=g.length,terc=k=>k<Math.ceil(n/3)?'ouro':k<Math.ceil(2*n/3)?'prata':'bronze';const grupos={ouro:[],prata:[],bronze:[]};g.forEach((x,k)=>grupos[terc(k)].push(x));
+    return ['ouro','prata','bronze'].map(c=>grupos[c].length?`<div class="liga-faixa liga-${c}"><h4>${TXT_V2_LIGA_FAIXAS[c]}</h4><ul class="soc-lista">${grupos[c].map(x=>`<li class="soc-linha${x.eu?' eu':''}">${avatarSoc(x.avatar,32)} <b class="grow">${escF(x.eu?TXT_SOC_VOCE:x.apelido)}</b></li>`).join('')}</ul></div>`:'').join('')}
+  return `<ol class="soc-lista liga-tab">${g.map((x,k)=>{if(x.pontos!==ant){pos=k+1;ant=x.pontos}return `<li class="soc-linha${x.eu?' eu':''}${pos<=5?' sobe':''}"><span class="liga-pos" aria-label="posição ${pos}">${pos}</span>${avatarSoc(x.avatar,32)}<b class="grow">${escF(x.eu?TXT_SOC_VOCE:x.apelido)}</b><span class="liga-pts">${TXT_V2_LIGA_PONTOS(x.pontos)}</span></li>`}).join('')}</ol>`}
+function abaLiga(){const l=ligaS(),t=socCache.liga;
+  if(!l.dentro)return `<section class="card soc-liga" aria-labelledby="soc-lg-t"><h3 id="soc-lg-t">${TXT_V2_LIGA_TIT}</h3><p>${S.faixa==='5-7'?TXT_V2_LIGA_EXPL_57+(typeof botaoOuvir==='function'?botaoOuvir().replace('<button class="ouvir"','<button class="ouvir" data-act="v2OuvirLiga"'):''):TXT_V2_LIGA_EXPL}</p>${soc().apelidoOk?`<div class="btns">${socBtn('v2LigaEntrar',TXT_V2_LIGA_ENTRAR,'','pri')}</div>`:`<p class="soc-nota">${TXT_V2_APELIDO_ESCREVA.split('.')[0]}.</p>`}${l.selos&&S.faixa!=='5-7'?`<p class="soc-nota">${TXT_V2_LIGA_SELOS(l.selos)}</p>`:''}</section>`;
+  const g=(t&&t.grupo)||[],hoje=l.hoje.d===dayAbs()?l.hoje.n:0,am=socCache.ligaAm||[];
+  return `<section class="card soc-liga" aria-labelledby="soc-lg-t"><h3 id="soc-lg-t">${TXT_V2_LIGA_DIV[l.divisao]||TXT_V2_LIGA_TIT}</h3>
+    ${S.faixa==='5-7'?'':`<p class="soc-nota">${TXT_V2_LIGA_HOJE(hoje,LIGA_TETO_DIA)}</p>`}${hoje>=LIGA_TETO_DIA?`<p class="soc-nota">${TXT_V2_LIGA_TETO}</p>`:''}
+    <h4>${TXT_V2_LIGA_SEU_GRUPO}</h4>${ligaLinhas(g)}
+    ${am.length>1?`<h4>${TXT_V2_LIGA_AMIGOS}</h4>${ligaLinhas(am)}`:''}
+    ${l.selos?`<p class="soc-nota">${TXT_V2_LIGA_SELOS(l.selos)}</p>`:''}
+    <div class="btns">${socBtn('v2LigaSair',TXT_V2_LIGA_SAIR)}</div><p class="soc-nota">${TXT_V2_LIGA_SAIR_NOTA}</p></section>`}
+ACT.v2LigaEntrar=async()=>{if(!socialOn()||!soc().apelidoOk)return;let r;try{r=await socialApi.ligaEntrar(socialGrupoIdade()==='adulto'?'adulto':S.faixa,ctxApi())}catch(e){r=null}
+  if(r&&r.ok){const l=ligaS();l.dentro=true;if(r.divisao)l.divisao=r.divisao;save();try{evento('liga','entrou')}catch(e){}await ligaSync();render();return}toast(v2Erro(r&&r.erro))};
+ACT.v2LigaSair=async()=>{if(!socialOn())return;try{await socialApi.ligaSair()}catch(e){}const l=ligaS();l.dentro=false;save();try{evento('liga','saiu')}catch(e){}toast(TXT_V2_LIGA_SAIR_NOTA);render()};
+viewAmigos=function(){
+  if(!socialModo())return '';
+  const cab=`<div class="pc-cab soc-cab"><h2>${TXT_SOC_TIT}</h2><p>${TXT_SOC_SUB}</p></div>`;
+  if(!soc().ligado)return `<div class="soc-f">${cab}<section class="card soc-off"><p>${TXT_SOC_DESLIGADO}</p></section></div>`;
+  const aba=socCache.aba==='mural'?abaMural():socCache.aba==='grupo'?abaGrupo():socCache.aba==='liga'?abaLiga():abaAmigos();
+  return `<div class="soc-f">${cab}${perfilCartao()}${abasSoc()}${aba}</div>`};
+{const _s=socialSync;socialSync=async function(){const r=await _s.apply(this,arguments);if(r){try{await ligaEnviar();await ligaSync()}catch(e){}}return r}}
+// a Liga também aparece como cartão na Praça (junto do Mutirão), sem alarme na casa
+{const _v=viewPracaF;viewPracaF=function(){const h=_v.apply(this,arguments);if(typeof h!=='string'||!socialOn())return h;
+  const c=`<section class="card soc-liga-cartao"><h3>${TXT_V2_LIGA_TIT}</h3><p>${TXT_V2_LIGA_CARTAO}</p><div class="btns"><button type="button" class="sbtn pri" data-act="v2IrLiga">${ligaS().dentro?(TXT_V2_LIGA_DIV[ligaS().divisao]||TXT_V2_ABA_LIGA):TXT_V2_LIGA_ENTRAR}</button></div></section>`;
+  return h+c}}
+ACT.v2IrLiga=()=>{socCache.aba='liga';return ACT.tab({tab:'amigos'})};
+// Área dos responsáveis: sem aprovação de pedidos (quem joga decide); o adulto vê a lista, remove amigo, liga e desliga
+socialPaisCard=function(){if(!socialModo())return '';const s=soc(),am=socCache.amigos,g=socCache.grupo;
+  const lig=s.ligado?`<p>${TXT_SOC_PAIS_LIGADO}</p>
+    <h4>${TXT_SOC_PAIS_AMIGOS}</h4>${am.length?`<ul class="soc-lista">${am.map(a=>`<li><span class="grow">${escF(a.apelido)}</span>${socBtn('socPaisRemover',TXT_SOC_PAIS_REMOVER,`data-id="${escF(a.id)}"`)}</li>`).join('')}</ul>`:`<p>${TXT_SOC_PAIS_SEM_AMIGOS}</p>`}
+    <div class="btns"><label class="soc-chave"><input type="checkbox" id="soc-recebe-oi" data-act="socPaisOi" ${s.recebeOi?'checked':''}> ${TXT_SOC_PAIS_OI}</label></div>
+    <h4>${TXT_SOC_PAIS_GRUPO}</h4>${g?`<p>${escF((causaF(g.causa)||{}).n||'')} · ${g.membros.map(m=>escF(m.apelido)).join(', ')}</p><div class="btns">${socBtn('socSairGrupo',TXT_SOC_PAIS_SAIR_GRUPO)}</div>`:`<p>${TXT_SOC_PAIS_SEM_GRUPO}</p>`}
+    ${typeof presentesPaisBloco==='function'?presentesPaisBloco():''}
+    <p class="soc-nota">${TXT_SOC_PAIS_NOTA_PUSH}</p><div class="btns">${socBtn('socPaisDesligar',TXT_SOC_PAIS_DESLIGAR,'','perigo')}</div><p class="soc-nota">${TXT_SOC_PAIS_APAGA}</p>`
+    :`<p>${TXT_SOC_PAIS_DESLIGADO}</p><div class="btns">${socBtn('socPaisLigar',TXT_SOC_PAIS_LIGAR,'','pri')}</div>`;
+  return `<div class="card soc-pais" id="soc-pais"><div class="eyebrow">Responsáveis</div><h3>${TXT_SOC_PAIS_TIT}</h3><p>${TXT_SOC_PAIS_INTRO}</p>${lig}</div>`};
+/* 62 · v5.3 CONTA (Head, 02/12; desenho em Desenho_cadastro_e_social_v5.3.md). Modelo Duolingo: joga primeiro, salva depois.
+   - Conta = e-mail + código de 6 dígitos (Supabase Auth, OTP). Sem senha, sem nome, sem login de terceiros (igual no TWA, no iOS e no site).
+   - O aparelho prova o e-mail UMA vez: o token serve só para ligar a conta ao ID do jogo (conta_vincular) ou para trazer o jogo da conta
+     (conta_entrar, que registra o segredo deste aparelho). Depois disso tudo segue com ID + segredo, como antes. Não há sessão guardada.
+   - Menor de 13: a tela pede um adulto; o e-mail é de um adulto da família e serve só para recuperar o jogo (sem etapa de autorização).
+   - Progresso: com conta, a cópia sobe junto com os envios que já existem (abrir, 5 min, sair) e desce ao abrir quando a da conta é mais nova.
+   - Apagar conta: Área dos responsáveis (atrás do PIN). Apaga no servidor (jogador_apagar apaga também o e-mail) e no aparelho.
+   - Fora do servidor (prévia do social, proposta local ou window.__contaSim): conta simulada neste navegador; o código é sempre 123456.
+   Textos: TEXTO PROVISÓRIO (adultos e exclusão: Copy; chamadas para a criança: Curadoria). */
+const TXT_CONTA={
+  maisT:'Usar em outro celular',maisS:'Com um e-mail, você continua em outro aparelho ou recupera o jogo.',maisOkT:'Minha conta',maisOkS:e=>`E-mail ligado · ${e}`,
+  salvarTit:'Usar em outro celular',salvarTxt:'Seu progresso já é salvo sozinho, mas fica preso a este aparelho. Com um e-mail, você continua em outro celular ou recupera o jogo se trocar de aparelho. Vamos mandar um código de 6 dígitos. Não pedimos senha nem nome.',
+  menorTit:'Chame um adulto',menorTxt:'Peça a um adulto da sua família para digitar o e-mail dele ou dela. O código chega nesse e-mail, que serve só para guardar o seu jogo.',
+  entrarTit:'Já tenho conta',entrarTxt:'Digite o e-mail da conta. Vamos mandar um código de 6 dígitos.',
+  email:'E-mail',enviar:'Enviar código',codigoTit:'Digite o código',codigoTxt:e=>`Mandamos um código de 6 dígitos para ${e}. Confira também a caixa de spam.`,
+  codigo:'Código de 6 dígitos',confirmar:'Confirmar',reenviar:'Mandar outro código',trocarEmail:'Trocar o e-mail',cancelar:'Cancelar',
+  erroEmail:'Confira o e-mail.',erroCodigo:'Código errado ou vencido. Confira ou peça outro.',erroRede:'Sem conexão agora. Tente de novo daqui a pouco.',
+  erroMuitos:'Muitos códigos pedidos. Espere alguns minutos e tente de novo.',erroGeral:'Não deu certo agora. Tente de novo.',
+  salvo:'Pronto! Com este e-mail, você continua o jogo em qualquer aparelho.',
+  jaTemJogo:'Este e-mail já tem um jogo salvo.',usarConta:'Continuar o jogo da conta',usarContaNota:'O progresso deste aparelho será substituído pelo da conta. Isso não dá para desfazer.',
+  jogoTemConta:'Este jogo já está salvo em outra conta. Para trocar, apague a conta antiga na Área dos responsáveis.',
+  semJogo:'Este e-mail ainda não tem jogo salvo.',semJogoNovo:'Comece um jogo novo e salve depois, em Mais.',salvarAqui:'Salvar este jogo nesta conta',
+  entrou:'Pronto! Seu progresso voltou.',
+  cardTit:'Conta da Trilha Dinheiro',cardSem:'O progresso é salvo sozinho enquanto o envio de dados estiver ligado. Para continuar em outro aparelho ou recuperar o jogo depois de trocar de celular, cadastre um e-mail.',
+  cardCom:e=>`Progresso salvo e ligado ao e-mail ${e}. Ele vai junto para outros aparelhos.`,
+  apagar:'Apagar conta',apagarT1:'Apagar a conta?',
+  apagarP1:'Isto apaga para sempre o e-mail, o progresso salvo na conta, os amigos, a Liga e os lembretes. Neste aparelho, o jogo volta ao começo. Em outro aparelho, o que ficou guardado só nele sai quando o app for apagado. Não dá para recuperar depois.',
+  apagarP2:'Depois de apagar, não dá para desfazer.',apagarOk:'Apagar a conta',apagarErro:'Não foi possível apagar agora. Verifique a conexão e tente de novo.',
+  apagarWeb:'Sem o app? Peça a exclusão em jogo.missaodinheiroclub.com.br/apagar-conta',
+  conviteTit:'Seu progresso está salvo neste celular',conviteTxt:'Quer jogar também em outro celular? Cadastre um e-mail e continue de onde parou.',conviteTxtMenor:'Quer jogar também em outro celular? Chame um adulto para cadastrar um e-mail.',conviteSim:'Cadastrar e-mail',conviteNao:'Agora não',
+  amigosNota:'Com um e-mail cadastrado, seus amigos continuam com você em qualquer aparelho.',
+  portaoTit:'Amigos e Liga',portaoTxt:'Para ter amigos e entrar na Liga, cadastre um e-mail. Assim seus amigos continuam com você em qualquer aparelho.',portaoTxtMenor:'Para ter amigos e entrar na Liga, chame um adulto para cadastrar um e-mail.',portaoBtn:'Cadastrar e-mail',jaConta:'Já tenho conta'};
+const CONTA_SIM_K='trilha-conta-sim',CONTA_SIM_COD='123456'; // fora do prefixo mdc-: o "Apagar os dados deste aparelho" não apaga o servidor simulado
+const contaModo=()=>{if(window.__contaSim||MODO_PROPOSTA||(typeof socialPreviaOn!=='undefined'&&socialPreviaOn&&!piloto()))return 'simulada';return envioLiberado()?'servidor':null};
+const contaS=()=>S.conta&&S.conta.email?S.conta:null;
+const emailValido=e=>/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(String(e||'').trim());
+const emailMascara=e=>{const [u,d]=String(e||'').split('@');if(!d)return '';const p=d.split('.');return u[0]+'***@'+p[0][0]+'***.'+p.slice(1).join('.')};
+const contaMenor13=()=>{const i=+(S.perfilJog&&S.perfilJog.idade)||0;return i>0?i<13:['5-7','8-10'].includes(S.faixa)};
+// o que sobe com a conta: a cópia de sempre (ESTADO_SOBE) + o mínimo do social e da Liga para o amigo não sumir em outro aparelho + a idade (proteções do social)
+function contaCopia(){const c=estadoCopia(),s=S.social||{};
+  c._social={apelido:s.apelido||null,apelidoOk:!!s.apelidoOk,ligado:s.ligado,escolhaPais:!!s.escolhaPais,destino:s.destino||'casa',recebeOi:s.recebeOi!==false};
+  if(S.liga)c._liga=JSON.parse(JSON.stringify(S.liga));const id=+(S.perfilJog&&S.perfilJog.idade)||0;if(id)c._idade=id;return c}
+
+/* ---------- servidor (Supabase) ---------- */
+async function contaFetch(path,body,token){
+  if(MODO_PROPOSTA||!envioLiberado())throw new Error('rede');
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
+  try{const h={apikey:NUVEM.key,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+    const r=await fetch(NUVEM.url+path,{method:'POST',headers:h,body:JSON.stringify(body),signal:ctl.signal});const j=await r.json().catch(()=>null);
+    if(!r.ok){const e=new Error(String((j&&(j.error_code||j.code||j.msg||j.message))||('http_'+r.status)));e.status=r.status;throw e}return j}
+  catch(e){if(e&&(e.name==='AbortError'||e.name==='TypeError'))throw new Error('rede');throw e}finally{clearTimeout(t)}}
+const contaServidor={
+  pedirCodigo:email=>contaFetch('/auth/v1/otp',{email,create_user:true}),
+  verificar:async(email,cod)=>{const r=await contaFetch('/auth/v1/verify',{type:'email',email,token:cod});if(!r||!r.access_token)throw new Error('otp_invalido');return r.access_token},
+  vincular:(tok,j)=>contaFetch('/rest/v1/rpc/conta_vincular',{p_id:j.id,p_segredo:j.seg},tok),
+  entrar:(tok,seg)=>contaFetch('/rest/v1/rpc/conta_entrar',{p_segredo_novo:seg},tok),
+  salvarEstado:(j,est,ver)=>rpc('jogador_salvar_estado',{p_id:j.id,p_segredo:j.seg,p_estado:est,p_versao:ver}),
+  baixarEstado:j=>rpc('jogador_baixar_estado',{p_id:j.id,p_segredo:j.seg}),
+  apagar:j=>rpc('jogador_apagar',{p_id:j.id,p_segredo:j.seg})};
+/* ---------- servidor simulado (prévia): mesmas respostas, guardado neste navegador ---------- */
+const contaSimDb=()=>{try{return JSON.parse(localStorage.getItem(CONTA_SIM_K))||{contas:{},jogos:{}}}catch(e){return {contas:{},jogos:{}}}};
+const contaSimGrava=d=>{try{localStorage.setItem(CONTA_SIM_K,JSON.stringify(d))}catch(e){}};
+const contaSimulada={
+  pedirCodigo:async email=>{const d=contaSimDb();d.ultimoPedido=email.toLowerCase();contaSimGrava(d);return {}},
+  verificar:async(email,cod)=>{if(cod!==CONTA_SIM_COD)throw new Error('otp_expired');return 'sim:'+email.toLowerCase()},
+  vincular:async(tok,j)=>{const d=contaSimDb(),em=tok.slice(4),c=d.contas[em];
+    if(c&&c.jogo!==j.id)return {ok:false,erro:'ja_tem_jogo'};
+    const dono=Object.keys(d.contas).find(k=>d.contas[k].jogo===j.id&&k!==em);if(dono)return {ok:false,erro:'jogo_tem_conta'};
+    d.contas[em]={jogo:j.id};d.jogos[j.id]=Object.assign(d.jogos[j.id]||{},{segs:[j.seg]});contaSimGrava(d);return c?{ok:true}:{ok:true,novo:true}},
+  entrar:async(tok,seg)=>{const d=contaSimDb(),c=d.contas[tok.slice(4)];if(!c)return {ok:false,erro:'sem_jogo'};const g=d.jogos[c.jogo]||(d.jogos[c.jogo]={segs:[]});
+    g.segs.push(seg);contaSimGrava(d);return {ok:true,id:c.jogo,estado:g.estado||null,versao:g.versao||null,atualizado_em:g.em||null}},
+  salvarEstado:async(j,est,ver)=>{const d=contaSimDb(),g=d.jogos[j.id]||(d.jogos[j.id]={segs:[j.seg]});if(!g.segs.includes(j.seg))throw new Error('id_em_uso');g.estado=est;g.versao=ver;g.em=new Date().toISOString();contaSimGrava(d);return 'ok'},
+  baixarEstado:async j=>{const g=contaSimDb().jogos[j.id];return g&&g.estado?{estado:g.estado,versao:g.versao,atualizado_em:g.em}:null},
+  apagar:async j=>{const d=contaSimDb();Object.keys(d.contas).forEach(k=>{if(d.contas[k].jogo===j.id)delete d.contas[k]});delete d.jogos[j.id];contaSimGrava(d);return 'ok'}};
+const contaApi=()=>contaModo()==='simulada'?contaSimulada:contaServidor;
+const contaErroTxt=e=>{const m=String(e&&e.message||e);
+  if(/rede/.test(m))return TXT_CONTA.erroRede;if(/rate|429|over_/.test(m)||(e&&e.status===429))return TXT_CONTA.erroMuitos;
+  if(/otp|expired|invalid|token/i.test(m)||(e&&(e.status===401||e.status===403)))return TXT_CONTA.erroCodigo;return TXT_CONTA.erroGeral};
+
+/* ---------- progresso: sobe e desce ---------- */
+let contaOcupada=false;
+/* 02/12 (Rodrigo: "o salvamento deve sempre ser automático"): a cópia do progresso sobe sozinha desde o 1º acesso, presa ao ID do jogo, com ou sem e-mail.
+   O e-mail só serve para usar em outro celular ou recuperar. Desligar o envio desliga a cópia. As horas ficam em S.copia (só no aparelho). */
+const copiaS=()=>S.copia&&typeof S.copia==='object'?S.copia:(S.copia={});
+async function contaSubir(o={}){const c=copiaS();if(!S.faixa||contaOcupada||!contaModo())return;const j=jogador();if(!envioOn(j)&&contaModo()==='servidor')return;
+  if(!o.force&&c.subiu&&Date.now()-c.subiu<NUVEM_MIN)return;contaOcupada=true;
+  try{await contaApi().salvarEstado(j,contaCopia(),(document.querySelector('.brand .ver')||{}).textContent||'');c.subiu=Date.now();c.erro='';save()}
+  catch(e){c.erro=String(e&&e.message||e).slice(0,60)}finally{contaOcupada=false}}
+function contaAplicar(est){const guarda={jog:S.jog,conta:S.conta,copia:S.copia,pin:S.pin,perfilJog:S.perfilJog,push:S.push,codigo:S.codigo,nuvem:S.nuvem,apelido:S.apelido,recado:S.recado};
+  const so=est._social,li=est._liga,idade=est._idade;delete est._social;delete est._liga;delete est._idade;
+  S=carregarEstado(est,fresh()).S;Object.keys(guarda).forEach(k=>{if(guarda[k]!==undefined)S[k]=guarda[k]});
+  if(so){S.social=Object.assign(S.social||{},so)}if(li)S.liga=li;
+  if(idade&&!(S.perfilJog&&S.perfilJog.idade))S.perfilJog=Object.assign({genero:null,uf:null,origem:null},S.perfilJog||{},{idade});
+  S.cadOk=true;S.perfilJogPerg=true;premiosSemNome();save();try{rebuildNodes()}catch(e){}}
+// ao abrir: se a cópia da conta for mais nova que a última que ESTE aparelho mandou ou recebeu, ela vale (outro aparelho jogou depois)
+async function contaBaixar(){const c=contaS();if(!c||!contaModo())return false;let r;try{r=await contaApi().baixarEstado(jogador())}catch(e){return false}
+  const em=r&&r.atualizado_em?Date.parse(r.atualizado_em):0,cp=copiaS();if(!r||!r.estado||!em||em<=Math.max(cp.subiu||0,cp.desceu||0)+2000)return false;
+  contaAplicar(r.estado);copiaS().desceu=em;save();render();return true}
+
+/* ---------- telas: salvar e entrar (e-mail → código → pronto) ---------- */
+function contaFluxo(tipo,o={}){let email='',passo='email',tok=null,ocupado=false;const m=modal('');m.classList.add('conta-f');
+  const fim=ok=>{m.remove();(ok?o.onFim:o.onCancel)&&(ok?o.onFim:o.onCancel)()};
+  const draw=(erro='',extra='')=>{const menor=tipo==='salvar'&&contaMenor13();const tit=tipo==='entrar'?TXT_CONTA.entrarTit:menor?TXT_CONTA.menorTit:TXT_CONTA.salvarTit;
+    const txt=tipo==='entrar'?TXT_CONTA.entrarTxt:menor?TXT_CONTA.menorTxt:TXT_CONTA.salvarTxt;
+    m.firstChild.innerHTML=passo==='email'?`<h2>${tit}</h2><p>${txt}</p>
+        ${tipo==='salvar'?`<p class="pf-nota"><button type="button" class="linkbtn" id="ct-priv">${TXT_CC.dadosLink}</button></p>`:''}<label class="conta-campo">${TXT_CONTA.email}<input id="ct-email" type="email" inputmode="email" autocomplete="email" maxlength="254" value="${email.replace(/"/g,'')}"></label>
+        <p class="cd-erro" aria-live="polite">${erro}</p><div class="row"><button class="btn" id="ct-ok">${TXT_CONTA.enviar}</button><button class="sbtn" id="ct-x">${TXT_CONTA.cancelar}</button></div>`
+      :passo==='codigo'?`<h2>${TXT_CONTA.codigoTit}</h2><p>${TXT_CONTA.codigoTxt(email)}</p>
+        <label class="conta-campo">${TXT_CONTA.codigo}<input id="ct-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label>
+        <p class="cd-erro" aria-live="polite">${erro}</p><div class="row"><button class="btn" id="ct-ok">${TXT_CONTA.confirmar}</button><button class="sbtn" id="ct-x">${TXT_CONTA.cancelar}</button></div>
+        <p><button class="linkbtn" id="ct-re">${TXT_CONTA.reenviar}</button> · <button class="linkbtn" id="ct-tr">${TXT_CONTA.trocarEmail}</button></p>`
+      :extra;
+    const x=m.querySelector('#ct-x');if(x)x.onclick=()=>fim(false);const pv=m.querySelector('#ct-priv');if(pv)pv.onclick=()=>privacidadeModal();
+    const re=m.querySelector('#ct-re');if(re)re.onclick=()=>pedir();const tr=m.querySelector('#ct-tr');if(tr)tr.onclick=()=>{passo='email';draw()};
+    const ok=m.querySelector('#ct-ok');if(ok)ok.onclick=()=>passo==='email'?pedir():verificar();
+    const inp=m.querySelector('#ct-email,#ct-cod');if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')ok.click()}}};
+  const trava=f=>async()=>{if(ocupado)return;ocupado=true;try{await f()}finally{ocupado=false}};
+  const pedir=trava(async()=>{const i=m.querySelector('#ct-email');if(i)email=i.value.trim().toLowerCase();if(!emailValido(email)){draw(TXT_CONTA.erroEmail);return}
+    try{await contaApi().pedirCodigo(email);passo='codigo';evento('conta','codigo-'+tipo);draw()}catch(e){draw(contaErroTxt(e))}});
+  const verificar=trava(async()=>{const cod=String(m.querySelector('#ct-cod').value||'').replace(/\D/g,'');if(cod.length!==6){draw(TXT_CONTA.erroCodigo);return}
+    try{tok=await contaApi().verificar(email,cod)}catch(e){draw(contaErroTxt(e));return}
+    try{if(tipo==='salvar')await salvar();else await entrar()}catch(e){draw(contaErroTxt(e))}});
+  const escolha=(msg,nota,botao,acao)=>{passo='fim';draw('',`<h2>${tipo==='entrar'?TXT_CONTA.entrarTit:TXT_CONTA.salvarTit}</h2><p>${msg}</p>${nota?`<p class="pf-nota">${nota}</p>`:''}
+    <div class="row">${botao?`<button class="btn" id="ct-sim">${botao}</button>`:''}<button class="sbtn" id="ct-x">${TXT_CONTA.cancelar}</button></div>`);
+    const b=m.querySelector('#ct-sim');if(b)b.onclick=trava(async()=>{try{await acao()}catch(e){toast(contaErroTxt(e))}})};
+  const salvar=async()=>{const j=jogador(),r=await contaApi().vincular(tok,j)||{};
+    if(r.ok){S.conta={email:emailMascara(email),em:Date.now()};save();await contaSubir({force:true});evento('conta','salvou');toast(TXT_CONTA.salvo);fim(true);render();try{if(TAB==='amigos'&&socialOn())socialSync().then(()=>render())}catch(e){}return}
+    if(r.erro==='ja_tem_jogo')return escolha(TXT_CONTA.jaTemJogo,TXT_CONTA.usarContaNota,TXT_CONTA.usarConta,entrar);
+    if(r.erro==='jogo_tem_conta')return escolha(TXT_CONTA.jogoTemConta);throw new Error(r.erro||'geral')};
+  const entrar=async()=>{const seg=novoSegredo(),r=await contaApi().entrar(tok,seg)||{};
+    if(!r.ok&&r.erro==='sem_jogo'){if(!S.faixa)return escolha(TXT_CONTA.semJogo,TXT_CONTA.semJogoNovo);return escolha(TXT_CONTA.semJogo,'',TXT_CONTA.salvarAqui,salvar)}
+    if(!r.ok)throw new Error(r.erro||'geral');
+    S.jog={id:r.id,seg,envio:true};S.conta={email:emailMascara(email),em:Date.now()};S.copia={desceu:r.atualizado_em?Date.parse(r.atualizado_em):Date.now()};
+    if(r.estado)contaAplicar(r.estado);else save();evento('conta','entrou');toast(TXT_CONTA.entrou);fim(true);TAB='trilha';render()};
+  draw()}
+
+/* ---------- apagar conta (Área dos responsáveis, atrás do PIN) ---------- */
+function contaApagar(){const m=modal(`<h3>${TXT_CONTA.apagarT1}</h3><p>${TXT_CONTA.apagarP1}</p>
+    <div class="row"><button class="btn" id="ca-x">${TXT_CONTA.cancelar}</button><button class="sbtn" id="ca-c">${TXT_APAGAR.continuar}</button></div>`);
+  m.querySelector('#ca-x').onclick=()=>m.remove();
+  m.querySelector('#ca-c').onclick=()=>{m.remove();const m2=modal(`<h3>${TXT_APAGAR.t2}</h3><p>${TXT_CONTA.apagarP2}</p>
+      <div class="row"><button class="btn" id="ca-v">${TXT_APAGAR.voltar}</button><button class="sbtn" id="ca-fim" style="border-color:#B3261E;color:#B3261E;background:transparent">${TXT_CONTA.apagarOk}</button></div>`);
+    m2.querySelector('#ca-v').onclick=()=>m2.remove();
+    m2.querySelector('#ca-fim').onclick=async()=>{const b=m2.querySelector('#ca-fim');b.disabled=true;
+      try{await contaApi().apagar(jogador())}catch(e){b.disabled=false;toast(TXT_CONTA.apagarErro);return}
+      m2.remove();if(!apagarDadosLocais()){toast(TXT_APAGAR.erro);return}try{sessionStorage.setItem(APAGAR_AVISO,'1')}catch(e){}location.reload()}}}
+function contaCard(){if(!contaModo())return '';const c=contaS();
+  return `<div class="card conta-card"><div class="eyebrow">Conta</div><h4>${TXT_CONTA.cardTit}</h4><p style="font-size:14px;color:var(--muted)">${c?TXT_CONTA.cardCom(c.email):TXT_CONTA.cardSem}</p>
+    <div class="btns">${c?`<button class="sbtn" data-act="contaApagar">${TXT_CONTA.apagar}</button>`:`<button class="sbtn pri" data-act="contaSalvar">${TXT_CONTA.maisT}</button><button class="sbtn" data-act="contaEntrar">${TXT_CONTA.jaConta}</button>`}</div>
+    ${c?`<p class="pf-nota">${TXT_CONTA.apagarWeb}</p>`:''}</div>`}
+ACT.contaSalvar=()=>contaFluxo('salvar');ACT.contaOuvirPortao=()=>{try{falar(TXT_CONTA.portaoTit+'. '+TXT_CONTA.portaoTxtMenor,document.querySelector('.conta-portao .ouvir'))}catch(e){}};ACT.contaEntrar=()=>contaFluxo('entrar');ACT.contaApagar=()=>contaApagar();
+ACT.conta=()=>{if(contaS()){TAB='pais';render();window.scrollTo(0,0)}else contaFluxo('salvar')};
+
+/* ---------- onde aparece ---------- */
+{const _vp=viewPais;viewPais=function(){const h=_vp.apply(this,arguments);return paisOk&&S.faixa?h+contaCard():h}}
+{const _vm=viewMais;viewMais=function(){const h=_vm.apply(this,arguments);if(!contaModo())return h;const c=contaS();
+  const it=`<button class="mais-item" data-act="conta"><b>${c?TXT_CONTA.maisOkT:TXT_CONTA.maisT}</b><small>${c?TXT_CONTA.maisOkS(c.email):TXT_CONTA.maisS}</small></button>`;
+  return h.replace('<div class="mais">','<div class="mais">'+it)}}
+/* v5.3 (Rodrigo, 02/12: "entregar alguns benefícios exclusivos para quem salvar"): a conta destrava o que precisa de conta para funcionar, Amigos e Liga
+   (o amigo não some ao trocar de aparelho, e a denúncia aponta para uma conta). Nenhum prêmio (Sementes, item, roupa) por cadastrar o e-mail (LGPD, art. 14, §4º). */
+window.__socialContaOk=()=>!!contaS()||!!window.__socialSemConta||!contaModo();
+if(typeof viewAmigos==='function'){const _va=viewAmigos;viewAmigos=function(){const h=_va.apply(this,arguments);if(!h||contaS()||window.__socialSemConta||!contaModo())return h;
+  return `<div class="soc-f"><div class="pc-cab soc-cab"><h2>${TXT_SOC_TIT}</h2><p>${TXT_SOC_SUB}</p></div><section class="card conta-portao"><h3>${TXT_CONTA.portaoTit}</h3><p>${contaMenor13()?TXT_CONTA.portaoTxtMenor:TXT_CONTA.portaoTxt}${S.faixa==='5-7'&&typeof botaoOuvir==='function'?botaoOuvir().replace('<button class="ouvir"','<button class="ouvir" data-act="contaOuvirPortao"'):''}</p><div class="btns"><button class="sbtn pri" data-act="contaSalvar">${TXT_CONTA.portaoBtn}</button><button class="sbtn" data-act="contaEntrar">${TXT_CONTA.jaConta}</button></div></section></div>`}}
+// convite: cartão no resultado da 1ª lição (sem janela por cima) e um lembrete, na abertura depois da 5ª lição (fila de janelas: no máximo uma por dia). Depois, só em Mais.
+{const _fl=finishLesson;finishLesson=function(){const prim=!!(L&&L.primeira);const out=_fl.apply(this,arguments);
+  try{if(prim&&contaModo()&&!contaS()&&!S.contaCartao1){const go=document.getElementById('res-go');if(go){S.contaCartao1=Date.now();save();
+    go.insertAdjacentHTML('beforebegin',`<div class="conta-cartao-res"><b>${TXT_CONTA.conviteTit}</b><p>${contaMenor13()?TXT_CONTA.conviteTxtMenor:TXT_CONTA.conviteTxt}</p><button type="button" class="sbtn" id="conta-res">${TXT_CONTA.conviteSim}</button></div>`);
+    const b=document.getElementById('conta-res');if(b)b.onclick=()=>contaFluxo('salvar')}}}catch(e){console.error('62-res',e)}
+  return out}}
+JANELAS_RESTO_F.push('conta');
+{const _r=render;render=function(){const out=_r.apply(this,arguments);
+  try{if(contaModo()&&!contaS()&&!S.contaConvite&&TAB==='trilha'&&LESSONS.filter(n=>S.done[n.id]).length>=5)setTimeout(()=>{try{
+    if(contaS()||S.contaConvite||document.querySelector('.modal')||document.getElementById('lesson')||document.getElementById('res')||window.__semAvisoFase0)return;
+    if(!janelaOpcional('conta'))return;S.contaConvite=Date.now();save();
+    const m=modal(`<h2>${TXT_CONTA.conviteTit}</h2><p>${contaMenor13()?TXT_CONTA.conviteTxtMenor:TXT_CONTA.conviteTxt}</p><div class="row"><button class="btn" id="cv-s">${TXT_CONTA.conviteSim}</button><button class="sbtn" id="cv-n">${TXT_CONTA.conviteNao}</button></div>`);
+    m.querySelector('#cv-s').onclick=()=>{m.remove();contaFluxo('salvar')};m.querySelector('#cv-n').onclick=()=>m.remove()}catch(e){}},1200)}catch(e){}
+  return out}}
+// sobe junto com os envios que já existem; desce uma vez ao abrir
+{const _sn=sincronizarNuvem;sincronizarNuvem=function(o){try{contaSubir(o||{})}catch(e){}return _sn.apply(this,arguments)}}
+setTimeout(()=>{try{if(contaS())contaBaixar();else contaSubir({force:!copiaS().subiu})}catch(e){}},1500);
+window.__contaPronta=true; // 52-cadastro-curto: o cadastro pode abrir antes deste arquivo rodar (um só script; const ainda não existe)
+try{const cc=document.querySelector('.modal.cadastro-curto');if(cc&&!cc.querySelector('#cc-conta')&&contaModo()&&!S.faixa){cc.remove();cadastroCurto()}}catch(e){} // abriu na carga, antes deste arquivo: abre de novo com o "Já tenho conta"
 /* 62 · Navegação: como voltar de toda subtela e de toda janela (teste do Rodrigo no celular, 25/11, v4.8:
    "quando entro em subtelas não existe como voltar à tela anterior").
    Padrão único:

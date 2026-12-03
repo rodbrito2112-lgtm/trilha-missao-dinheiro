@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apagar conta · Trilha Dinheiro</title><meta name="robots" content="noindex">
+<!-- v5.3 (Head, 02/12): pedido de exclusão pela web (exigência da Play; serve também ao responsável sem o app).
+     E-mail → código de 6 dígitos (Supabase Auth) → confirmação → conta_apagar_web() apaga o jogo e o e-mail na hora.
+     Só usa a chave pública do projeto. TEXTO PROVISÓRIO: Copy. -->
+<style>
+:root{--azul:#09274D;--ouro:#FFC12E;--agua:#12B8BB;--fundo:#F6F8FB;--txt:#1c2a3a;--muted:#5b6b7d;--erro:#B3261E}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--txt);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--azul);color:#fff;padding:18px 16px}header b{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:18px}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}h1{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:24px;color:var(--azul);margin:0 0 8px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;margin:14px 0}input{font:inherit;font-size:18px;border:2px solid #d5dbe5;border-radius:12px;padding:10px 12px;min-height:44px}
+#cod{letter-spacing:.3em;text-align:center;font-weight:800}
+button{font:inherit;font-weight:700;border-radius:999px;padding:12px 20px;min-height:44px;border:2px solid var(--azul);background:var(--azul);color:#fff;cursor:pointer}
+button.sec{background:transparent;color:var(--azul)}button.perigo{background:transparent;color:var(--erro);border-color:var(--erro)}button:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.erro{color:var(--erro);min-height:1.5em}.nota{font-size:14px;color:var(--muted)}ul{padding-left:20px}
+</style></head><body>
+<header><b>Missão Dinheiro Club</b> · Trilha Dinheiro</header>
+<main id="app"></main>
+<script>
+const NUVEM={url:'https://scawamgnzqrsesicqmqg.supabase.co',key:'sb_publishable_i8s5Mxie88SWEp4MmpuS1A_Q-AwNQIF'};
+const T={tit:'Apagar a conta da Trilha Dinheiro',
+  txt:'Digite o e-mail da conta. Vamos mandar um código de 6 dígitos para confirmar que o e-mail é seu.',
+  oque:'O que é apagado, na hora e em todos os aparelhos:',itens:['o e-mail da conta','o progresso salvo e os resumos de cada semana','apelido, amigos, Liga, mural e presentes','os lembretes'],
+  fica:'Ficam guardados só os registros de acesso que a lei exige (Marco Civil da Internet), por 6 meses, e depois são apagados. O progresso que ainda estiver só num aparelho sai quando você apaga o app ou usa "Apagar os dados deste aparelho" na Área dos responsáveis.',
+  email:'E-mail',enviar:'Enviar código',cod:'Código de 6 dígitos',codTxt:e=>`Mandamos um código para ${e}. Confira também a caixa de spam.`,
+  confirmar:'Confirmar código',certeza:'Tem certeza? Depois de apagar, não dá para desfazer.',apagar:'Apagar a conta',voltar:'Voltar',
+  pronto:'Pronto. A conta e os dados foram apagados.',semConta:'Este e-mail não tem jogo salvo. Se ele estava numa conta, ela já foi apagada.',
+  erroEmail:'Confira o e-mail.',erroCod:'Código errado ou vencido. Confira ou peça outro.',erroRede:'Não deu certo agora. Verifique a conexão e tente de novo.',erroMuitos:'Muitos códigos pedidos. Espere alguns minutos.',
+  ajuda:'Dúvidas: missaodinheiroclub.com.br/privacidade'};
+const app=document.getElementById('app');let email='',tok='';
+async function post(p,b,t){const h={apikey:NUVEM.key,'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;
+  const r=await fetch(NUVEM.url+p,{method:'POST',headers:h,body:JSON.stringify(b)});const j=await r.json().catch(()=>null);
+  if(!r.ok){const e=new Error(String((j&&(j.error_code||j.code||j.msg))||r.status));e.status=r.status;throw e}return j}
+const erroTxt=e=>e.status===429||/rate|over_/.test(e.message)?T.erroMuitos:(e.status===401||e.status===403||/otp|expired|invalid/i.test(e.message))?T.erroCod:T.erroRede;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tela(html,acoes){app.innerHTML=html;Object.entries(acoes||{}).forEach(([id,f])=>{const b=document.getElementById(id);if(b)b.onclick=async()=>{b.disabled=true;try{await f()}finally{if(document.body.contains(b))b.disabled=false}}})}
+function passoEmail(erro=''){tela(`<h1>${T.tit}</h1><p>${T.txt}</p><p><b>${T.oque}</b></p><ul>${T.itens.map(i=>`<li>${i}</li>`).join('')}</ul><p class="nota">${T.fica}</p>
+  <label>${T.email}<input id="em" type="email" autocomplete="email" maxlength="254" value="${esc(email)}"></label><p class="erro">${erro}</p>
+  <div class="row"><button id="ok">${T.enviar}</button></div><p class="nota">${T.ajuda}</p>`,{ok:async()=>{email=document.getElementById('em').value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email))return passoEmail(T.erroEmail);
+    try{await post('/auth/v1/otp',{email,create_user:false});passoCodigo()}catch(e){/* e-mail sem conta: não revela se existe */if(e.status===400||e.status===422||/not_found|signups/i.test(e.message))passoCodigo();else passoEmail(erroTxt(e))}}})}
+function passoCodigo(erro=''){tela(`<h1>${T.tit}</h1><p>${T.codTxt(esc(email))}</p><label>${T.cod}<input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><p class="erro">${erro}</p>
+  <div class="row"><button id="ok">${T.confirmar}</button><button class="sec" id="volta">${T.voltar}</button></div>`,{volta:async()=>passoEmail(),ok:async()=>{const c=document.getElementById('cod').value.replace(/\D/g,'');
+    if(c.length!==6)return passoCodigo(T.erroCod);try{const r=await post('/auth/v1/verify',{type:'email',email,token:c});tok=r.access_token;passoConfirmar()}catch(e){passoCodigo(erroTxt(e))}}})}
+function passoConfirmar(erro=''){tela(`<h1>${T.tit}</h1><p><b>${esc(email)}</b></p><p>${T.certeza}</p><p class="erro">${erro}</p>
+  <div class="row"><button class="sec" id="volta">${T.voltar}</button><button class="perigo" id="ok">${T.apagar}</button></div>`,{volta:async()=>passoEmail(),ok:async()=>{
+    try{const r=await post('/rest/v1/rpc/conta_apagar_web',{},tok);tela(`<h1>${T.tit}</h1><p>${r&&r.sem_jogo?T.semConta:T.pronto}</p>`)}catch(e){passoConfirmar(erroTxt(e))}}})}
+passoEmail();
+</script></body></html>
