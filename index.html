@@ -1756,7 +1756,7 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.4"} /* Trilha v5.4 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.5"} /* Trilha v5.5 · gerado por tools/build.js oficial */;
 /* ---------- Ícones ---------- */
 const I = {
   rhythm:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#0B7A7D"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#09274D"/><path d="m8 15 2.5 2.5L16 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -6401,7 +6401,7 @@ async function apagarPendente(){const j=S.jog;if(!j||!j.apagarPendente||j.envio)
 // v4.6 (itens 3 e 7): o que mais acontece com os dados, fiel ao mapa de dados v4.5.2. Textos provisórios: vão à Copy pela Estratégia.
 const TXT_DADOS_EXTRA=`<ul>
   <li><b>Famílias do teste aberto</b> (com código da família): o resumo da semana vai também para a equipe do teste aberto, junto com uma cópia de segurança do progresso. A cópia não leva o PIN, os apelidos, os recados nem os nomes dos prêmios.</li>
-  <li><b>Lembretes:</b> se ligados, o aparelho fica inscrito no serviço de avisos do próprio navegador, ligado ao número do jogo. Desligar apaga a inscrição.</li>
+  <li><b>Lembretes:</b> se ligados, o aparelho fica inscrito no serviço de avisos do próprio navegador, ligado ao número do jogo. Desligar apaga a inscrição. Com eles ligados, usamos os dias e horários das lições, os dias seguidos e quanto falta para o Sonho para escolher a hora e o texto do lembrete.</li>
   <li><b>Serviços usados pelo jogo:</b> o site fica no GitHub Pages, as letras vêm do Google Fonts e os dados ficam no Supabase, em São Paulo.</li></ul>
   <p><b>Para apagar os dados do servidor, ou para tirar dúvidas sobre eles,</b> fale com a gente pelo WhatsApp; apagamos em até 3 dias. Se ninguém pedir, os dados são apagados 12 meses depois da última vez que o jogo foi usado.</p>`;
 function privacidadeModal(){
@@ -8318,7 +8318,7 @@ async function pushDesligar(){const reg=await pushRegistro(),j=jogador();
 function pushPergunta(){const adulto=faixa().id==='5-7';pushEst().perguntou=Date.now();save();evento('push','perguntou');
   // v3.10 (feedbacks 67 e 74): diz o ganho e mostra antes o desenho do aviso do celular, com a seta no "Permitir"
   const pedeSistema=pushApi()&&Notification.permission==='default';
-  const m=modal(`<div class="say">${av(guideId(),64)}<div class="bubble"><span class="who">${nomeGuia()}</span>${adulto?'Adulto, quer um lembrete na hora de jogar? A criança mantém o Ritmo da semana sem ninguém precisar lembrar.':'Quer um lembrete na hora de jogar? Você escolhe se quer, e dá para desligar quando quiser.'}</div></div>
+  const m=modal(`<div class="say">${av(guideId(),64)}<div class="bubble"><span class="who">${nomeGuia()}</span>${adulto?'Adulto, quer um lembrete na hora de jogar? A criança mantém o Ritmo da semana sem ninguém precisar lembrar. Usamos os horários em que vocês jogam para escolher a melhor hora.':'Quer um lembrete na hora de jogar? Você escolhe se quer, e dá para desligar quando quiser.'}</div></div>
     ${pedeSistema?`<div class="aviso-falso" aria-hidden="true"><div class="af-caixa"><b>“Trilha Dinheiro” quer enviar notificações</b><div class="af-btns"><span>Não permitir</span><span class="af-sim">Permitir</span></div></div><div class="af-seta">⬆</div></div>
     <p class="af-dica">Depois de tocar no botão, o celular mostra um aviso parecido com este. Toque em <b>Permitir</b>.</p>`:''}
     <div class="row"><button class="btn ghost" id="push-depois">Agora não</button><button class="btn" id="push-sim">Quero lembretes</button></div>`);
@@ -19544,6 +19544,30 @@ function seqCartaoHTML(){
   setTimeout(()=>{try{seqAtualiza();seqMostraAviso()}catch(e){}},400);return out}}
 {const _v=viewSide;viewSide=function(){const h=_v.apply(this,arguments);try{return h.replace('<h3>Ritmo da Semana:',seqCartaoHTML()+'<h3>Ritmo da Semana:')}catch(e){return h}}}
 window.__seq={festa:seqFesta,cfg:{SEQ_PREMIO_DIA,SEQ_PREMIO_MARCO,SEQ_PAUSA_PRECO,SEQ_PAUSA_MAX},TXTP:TXT_SEQ_PREMIO_F,atualiza:seqAtualiza,mostra:seqMostraAviso,texto:seqTexto,TXT:TXT_SEQ};
+/* v5.5 · LEMBRETES POR MOMENTO (desenho do Head, 03/12/2026; Rodrigo escolheu "3. Lembretes por perfil").
+   O jogo guarda um resumo pequeno, sem dado pessoal, que sobe junto com o progresso salvo (estadoCopia → estado.lemb):
+   - d: data e hora (de Brasília) da 1ª lição de cada dia, dos 14 dias mais recentes com lição. A régua usa para mandar o lembrete
+        na hora em que a pessoa costuma jogar (com 4 dias ou mais), dentro da janela da turma.
+   - ult e seq: último dia com lição e dias seguidos da Sequência. Com lição ontem e 2+ dias, o lembrete conta os dias.
+   - sonho: quanto falta para o Sonho (Sementes) e a porcentagem. Com 70% ou mais, o lembrete diz quanto falta.
+   Nada aqui dá ou tira Sementes; a frase do lembrete nunca fala em perder. A régua (dias, 1 por dia, desligar no Mais) segue igual.
+   Servidor: servidor/lembrete_v1.sql e supabase/functions/push-regua (regua.js). */
+const LEMB_DIAS=14;
+const lembBR=d=>{const f=o=>new Intl.DateTimeFormat('en-CA',Object.assign({timeZone:'America/Sao_Paulo'},o)).format(d);
+  return {data:f({year:'numeric',month:'2-digit',day:'2-digit'}),h:Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',hour:'numeric',hour12:false}).format(d))%24}};
+const lembEhTarefa=(tipo,ref)=>tipo==='licao'||tipo==='treino'||(tipo==='memoria'&&/^objetivo/.test(String(ref||'')));
+// a 1ª lição de cada dia de calendário (o dia do jogo não é o do calendário)
+function lembRegistra(agora){let b;try{b=lembBR(agora||new Date())}catch(e){return}
+  const L=Array.isArray(S.lembD)?S.lembD:(S.lembD=[]);if(L.length&&L[0].data===b.data)return;
+  L.unshift({data:b.data,h:b.h});if(L.length>LEMB_DIAS)L.length=LEMB_DIAS}
+{const _ev=evento;evento=function(tipo,ref){const r=_ev.apply(this,arguments);try{if(S.faixa&&lembEhTarefa(tipo,ref))lembRegistra()}catch(e){}return r}}
+function lembMomento(){const L=Array.isArray(S.lembD)?S.lembD:[];const o={v:1,d:L.slice(0,LEMB_DIAS).map(x=>({data:x.data,h:x.h})),ult:L.length?L[0].data:null,seq:0,sonho:null};
+  try{o.seq=S.seq&&typeof S.seq.n==='number'?Math.max(0,Math.floor(S.seq.n)):0}catch(e){}
+  try{const it=S.sonhoMeta&&typeof SHOP!=='undefined'?SHOP.find(x=>x.id===S.sonhoMeta):null;
+    if(it){const vista=vistaItem(it),tem=sonhoTotal();if(vista>0)o.sonho={f:Math.max(0,Math.ceil(vista-tem)),p:Math.min(100,Math.floor(100*tem/vista))}}}catch(e){}
+  return o}
+if(typeof ESTADO_SOBE!=='undefined'&&!ESTADO_SOBE.includes('lembD'))ESTADO_SOBE.push('lembD');
+{const _ec=estadoCopia;estadoCopia=function(){const c=_ec.apply(this,arguments);try{if(S.faixa)c.lemb=lembMomento()}catch(e){}return c}}
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas; não precisa ser sempre igual". Só aparência: nenhuma regra de jogo muda.
    - Abas da barra de baixo: a tela nova desliza do lado para onde se foi (pela ordem da barra).
