@@ -1791,7 +1791,7 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.14"} /* Trilha v5.14 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.15"} /* Trilha v5.15 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -15458,6 +15458,8 @@ try{if(typeof document!=='undefined'&&document.head&&document.createElement){con
    - 'pulo' passa a gravar o ID de origem, não a posição na fila (14-app-telas.js, pular).
    - 'aval' sai também numa lista plana: momento, forma A/B, caso, escolha, se acertou e a nota do "por quê".
    Privacidade: só o ID anônimo que já existe; nada de saldo, renda real nem texto livre. Vale para todas as faixas.
+   - v5.15 (05/12, Head; Estratégia: sem dado novo da criança): cada linha leva também o TIPO da pergunta (fm): teclado, sobe,
+     mito, palavra, estimar, conta, escolha, classifique, ordem, pares, divida. Assim dá para comparar o mesmo item no teclado e na escolha.
    Chave TELEMETRIA_RESPOSTA (ligada). */
 let TELEMETRIA_RESPOSTA=true;
 const TEL_MAX_TEMPOS=25,TEL_MAX_SEG=600;
@@ -15466,6 +15468,8 @@ function telTextos(o,out){if(o==null)return out;if(typeof o==='string'){out.push
   if(Array.isArray(o)){o.forEach(x=>telTextos(x,out));return out}
   if(typeof o==='object')Object.keys(o).forEach(k=>{if(k[0]!=='_'&&k!=='who'&&k!=='type')telTextos(o[k],out)});return out}
 const telVariante=ex=>{try{return telHash([String(ex.type||''),String(ex.q||''),...telTextos(Object.assign({},ex,{q:null}),[]).sort()].join('|'))}catch(e){return '?'}};
+// tipo da pergunta como a criança viu (o teclado decide na tela, então vem do estado da pergunta)
+const telFormato=(ex,st)=>{try{if(st&&st.tec&&!st.tecEscolha)return "teclado";if(ex.formato)return String(ex.formato);return {choice:"escolha",sort:"classifique",order:"ordem",match:"pares",split:"divida"}[ex.type]||String(ex.type||"?")}catch(e){return "?"}};
 const telFaixa=()=>{try{return faixa().id+(S.perfil==='resp'?'/resp':S.perfil==='adulto'?'/adulto':'')}catch(e){return '?'}};
 function telOnde(){try{const l=L&&L.lesson,ex=L&&L.state&&L.state.ex;if(ex&&ex._ret)return 'retomada';if(l&&l._ponte)return 'ponte';if(l&&l._revConc)return 'revisao';
   return typeof calcOndeLicao==='function'?calcOndeLicao():'licao'}catch(e){return 'licao'}}
@@ -15480,7 +15484,7 @@ function telSemana(){const t=S.telR||(S.telR={});const w=String(S.week);
   Object.keys(t).forEach(k=>{if(+k<S.week-1)delete t[k]});return t[w]||(t[w]={})}
 function telGravar(st,res){
   try{const z=st._tel;if(!z||z.feito||z.rep)return;z.feito=1;
-    const k=[z.id,z.v,z.f,z.l].join('|'),sem=telSemana(),r=sem[k]||(sem[k]={t:0,a1:0,a2:0,er:0,d:0,c:0,o:0,ap:0,tm:[]});
+    const k=[z.id,z.v,z.f,z.l,z.fm||''].join('|'),sem=telSemana(),r=sem[k]||(sem[k]={t:0,a1:0,a2:0,er:0,d:0,c:0,o:0,ap:0,tm:[]});
     r.t++;if(res===1)r.a1++;else if(res===2)r.a2++;else r.er++;
     if(L&&L.hints<z.h0)r.d++;if(z.c)r.c++;if(z.o)r.o++;if(st._apUsado)r.ap++;
     const s=Math.round((Date.now()-z.t0)/1000);if(s>=0&&s<=TEL_MAX_SEG){r.tm.push(s);if(r.tm.length>TEL_MAX_TEMPOS)r.tm.shift()}
@@ -15488,7 +15492,7 @@ function telGravar(st,res){
 // carimbo no começo de cada pergunta
 {const _ne=nextEx;nextEx=function(){const out=_ne.apply(this,arguments);
   try{if(TELEMETRIA_RESPOSTA&&L&&L.state&&L.state.ex&&!L.state._tel){const ex=L.state.ex,qi=L.queue[0];
-    L.state._tel={t0:Date.now(),rep:L.missed.has(qi),h0:L.hints,id:ex._cid||((L.lesson.id||'?')+'#'+qi),v:telVariante(ex),f:telFaixa(),l:telOnde()}}}catch(e){}
+    L.state._tel={t0:Date.now(),rep:L.missed.has(qi),h0:L.hints,id:ex._cid||((L.lesson.id||'?')+'#'+qi),v:telVariante(ex),f:telFaixa(),l:telOnde(),fm:telFormato(ex,L.state)}}}catch(e){}
   return out}}
 // calculadora e Ouvir usados durante a pergunta
 {const _ev=evento;evento=function(tipo,ref){const out=_ev.apply(this,arguments);
@@ -15503,8 +15507,8 @@ function telGravar(st,res){
   return out}}
 function telMediana(a){if(!a||!a.length)return null;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:Math.round((b[m-1]+b[m])/2)}
 function telRespostas(sem){const t=(S.telR||{})[String(sem||S.week)]||{};
-  return Object.keys(t).map(k=>{const [id,v,f,l]=k.split('|'),r=t[k];
-    return {id,v,f,l,t:r.t,a1:r.a1,a2:r.a2,er:r.er,dica:r.d,calc:r.c,ouvir:r.o,apoio:r.ap,seg:telMediana(r.tm)}})}
+  return Object.keys(t).map(k=>{const [id,v,f,l,fm]=k.split('|'),r=t[k];
+    return {id,v,f,l,fm:fm||null,t:r.t,a1:r.a1,a2:r.a2,er:r.er,dica:r.d,calc:r.c,ouvir:r.o,apoio:r.ap,seg:telMediana(r.tm)}})}
 function telAval(){const out=[];try{const a=S.aval||{};['entrada','saida'].forEach(m=>{const r=a[m];if(!r||!r.itens)return;
   r.itens.forEach((x,i)=>{if(x)out.push({momento:m,forma:r.forma,chave:r.chave,caso:i,escolha:x.r,certo:x.e,porque:x.x==null?null:x.x})})})}catch(e){}return out}
 {const _dr=dadosResumo;dadosResumo=function(){const o=_dr.apply(this,arguments);
