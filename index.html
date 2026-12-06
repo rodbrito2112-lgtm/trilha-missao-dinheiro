@@ -1503,16 +1503,16 @@ body.na-casa .start-tag{font-size:13px;padding:5px 10px}
 .selo-versao-f{margin:0;text-align:center;font-size:11.5px;color:var(--texto-2);font-weight:600}
 /* v4.9 (28/11) · transições entre telas (63-transicoes.js). v5.19 (06/12, pedido do Rodrigo): todas viram o mesmo fade rápido,
    a tela que sai e a que entra se cruzam, como troca de slide. Sem explosão, giro, quique nem deslize lateral. */
-@keyframes trEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes trEntra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes trEsmaece{from{opacity:0}to{opacity:1}}
 @keyframes trSome{from{opacity:1}to{opacity:0}}
-.main.tr-entra{animation:trEntra .22s cubic-bezier(.2,.7,.3,1)}
-.modal{animation:trEsmaece .2s ease-out}
-.modal .sheet{animation:trEntra .22s cubic-bezier(.2,.7,.3,1)}
+.main.tr-entra{animation:trEntra .45s ease}
+.modal{animation:trEsmaece .4s ease-out}
+.modal .sheet{animation:trEntra .45s ease}
 .modal.tr-sem-fundo{animation:none}
-.lesson,.result{animation:trEsmaece .22s ease-out}
-.l-in.tr-entra{animation:trEntra .22s cubic-bezier(.2,.7,.3,1)}
-.tr-sai{pointer-events:none!important;animation:trSome .18s ease-in forwards!important}
+.lesson,.result{animation:trEsmaece .4s ease-out}
+.l-in.tr-entra{animation:trEntra .45s ease}
+.tr-sai{pointer-events:none!important;animation:trSome .35s ease-out forwards!important}
 .sem-anim .main.tr-entra,.sem-anim .modal,.sem-anim .modal .sheet,.sem-anim .lesson,.sem-anim .result,.sem-anim .l-in.tr-entra{animation:none}
 .sem-anim .tr-sai{display:none}
 /* v5.0 (Fase 2) · Memória e jogadas (64-memoria.js): telas do jogo portadas do protótipo v6 (classes jf-*, jogo-tela-f, jogada-causa-f). */
@@ -1774,7 +1774,7 @@ body.sem-anim .jogo-selo-n,body.calmo .jogo-selo-n{animation:none}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.19"} /* Trilha v5.19 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.20"} /* Trilha v5.20 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -20397,7 +20397,7 @@ function labCartao(){if(!LAB_LIGADO||!labFaixa())return '';const st=labSt(),a=st
    de uma para outra, em todas as telas". Só aparência: nenhuma regra de jogo muda.
    v5.19 (06/12, Rodrigo: "como se fosse uma transição de slide... um fade, uma coisa bem rápida"): as entradas variadas da v4.9
    (lição explodindo do ponto tocado, janelas que quicam ou giram, perguntas deslizando) saem. Agora toda passagem é a mesma:
-   a tela que sai some (0,18 s) enquanto a nova aparece subindo 8 px (0,22 s).
+   a tela que sai some (0,35 s) enquanto a nova aparece subindo 14 px (0,45 s). v5.20 (06/12, Rodrigo: "quase imperceptível"): tempos dobrados.
    - Abas e telas internas (Banco, Cesta, Laboratório, Responsáveis...): a tela nova aparece com fade (0,22 s).
    - Lição, resultado e janelas: entram com fade; ao sair, uma cópia some no lugar delas, dentro de um shadow DOM
      (nenhuma busca do jogo acha a cópia).
@@ -20437,7 +20437,7 @@ function trSombraF(no,hostCss,z,moldura){
     const corpo=document.createElement('div');corpo.className='tr-body '+document.body.className;corpo.style.cssText='background:transparent;min-height:0;margin:0;padding:0';
     raiz.style.cssText='background:transparent';raiz.appendChild(corpo);
     let alvo=corpo;for(const [cls,st] of (moldura||[])){const d=document.createElement('div');d.className=cls;d.style.cssText=st;alvo.appendChild(d);alvo=d}
-    alvo.appendChild(no);sr.appendChild(raiz);document.body.appendChild(h);setTimeout(()=>h.remove(),240);return true}catch(e){return false}}
+    alvo.appendChild(no);sr.appendChild(raiz);document.body.appendChild(h);setTimeout(()=>h.remove(),420);return true}catch(e){return false}}
 // lição, resultado e janelas: ao sair, a cópia some no lugar
 const TR_CAMADAS={lesson:20,result:25,modal:30};
 const trCamadaF=n=>n&&n.nodeType===1&&Object.keys(TR_CAMADAS).find(c=>n.classList.contains(c));
