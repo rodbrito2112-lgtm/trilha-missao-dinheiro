@@ -1,5 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B7A7D">
+<meta name="description" content="Jogo de educação financeira para crianças, adolescentes e famílias.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="arte/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="arte/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trilha">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Trilha Dinheiro</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+</head>
+<body>
 <style>
 /* Fase 1 (v4.8, 25/11): fontes dentro do jogo, sem Google Fonts. Arquivos em fontes/ (licenca OFL junto). Fonte variavel, subconjunto latin. */
 @font-face{font-family:'Nunito';font-style:normal;font-weight:700 800;font-display:swap;src:url(fontes/Nunito-latin-variavel.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -21691,3 +21706,32 @@ try{if(LINGUA!==LINGUA_PADRAO){const r=conteudoI18n.aplicar(LINGUA);window.__i18
 try{if(typeof aplicarPistas==='function')aplicarPistas()}catch(e){}
 </script>
 
+
+<div id="pwa-dica" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#09274D;color:#fff;border-radius:16px;padding:14px 16px;font:500 15px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:520px;margin:0 auto">
+  <b style="font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:17px">Instale o jogo no celular</b>
+  <p id="pwa-txt" style="margin:6px 0 10px"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button id="pwa-depois" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font:inherit">Agora não</button>
+    <button id="pwa-ok" hidden style="background:#FFC12E;color:#09274D;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700">Instalar</button>
+  </div>
+</div>
+<script>
+/* Versão instalável: funciona offline e guarda o progresso no app instalado */
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(function(){
+  const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  let visto=false;try{visto=localStorage.getItem('mdc-pwa-dica')==='1'}catch(e){}
+  if(inst||visto)return;
+  const box=document.getElementById('pwa-dica'),txt=document.getElementById('pwa-txt'),ok=document.getElementById('pwa-ok');
+  const fechar=()=>{box.hidden=true;try{localStorage.setItem('mdc-pwa-dica','1')}catch(e){}};
+  document.getElementById('pwa-depois').onclick=fechar;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios){txt.innerHTML='No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>. Assim o progresso fica guardado.';box.hidden=false;return}
+  let ev=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;txt.textContent='Toque em Instalar para colocar o jogo na tela inicial. Ele abre como um app e funciona sem internet.';ok.hidden=false;box.hidden=false});
+  ok.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});fechar()};
+  setTimeout(()=>{if(!ev&&/android/i.test(navigator.userAgent)){txt.innerHTML='No Chrome, toque no menu <b>⋮</b> e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.';box.hidden=false}},4000);
+})();
+</script>
+</body>
+</html>
