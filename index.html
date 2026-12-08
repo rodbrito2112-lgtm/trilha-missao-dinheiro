@@ -2010,13 +2010,19 @@ body:has(#res) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .mais-tudo>summary{cursor:pointer;font-family:var(--display);font-weight:800;font-size:16px;color:var(--texto);padding:10px 2px;list-style-position:inside}
 .mais-tudo[open]{display:grid;gap:14px}
 .mais-tudo:not([open])>:not(summary){display:none!important}
+/* v5.41k (08/12, print do Rodrigo): Banco do adulto no tema escuro. Quatro textos tinham cor fixa e sumiam no escuro. */
+:root[data-tema="escuro"] .bn-seguro{background:var(--aqua);color:var(--navy)}
+:root[data-tema="escuro"] .bn-dados{color:var(--teal)}
+:root[data-tema="escuro"] .bn-so-jogo{background:#3A3020;color:var(--navy)}
+:root[data-tema="escuro"] table.calc tr.on td{background:#3A3020;color:var(--navy)}
+:root[data-tema="escuro"] .bn-rg-op.on{color:var(--cream)}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.41j"} /* Trilha v5.41j · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.41k"} /* Trilha v5.41k · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
