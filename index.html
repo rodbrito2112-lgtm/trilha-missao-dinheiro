@@ -2083,13 +2083,15 @@ body:has(#res) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .fc-548.cheia{background:var(--gold,#FFC12E)}.fc-548.usada{background:transparent;opacity:.55}.fc-548.passou{border:3px dashed var(--coral,#F35A8B);background:transparent;position:relative}.fc-548.passou::after{content:'×';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 15px/1 Nunito,sans-serif;color:var(--coral,#F35A8B)}
 /* v5.49: ponto de parada no fim da lição */
 #res .res-trilha-549{order:8;display:block;margin:10px auto 0;font-weight:700}
+/* v5.50: imprevisto com os 4 potes fica em 2 × 2 */
+.jars.im-546:has(> .jar:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.49"} /* Trilha v5.49 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.50"} /* Trilha v5.50 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -22264,6 +22266,55 @@ const LOTE548_1417={
 
 /* integração (Head, v5.48): a cena de vida real substitui a da 14-17 (o adulto recebe a mesma) */
 Object.keys(LOTE548_1417).forEach(k=>{PILOTO546[k]=PILOTO546[k]||{};PILOTO546[k]['14-17']=Object.assign({},LOTE548_1417[k],k==='u4l2'?{rotulo:'v546.kind-marcado'}:{})});
+/* Lote 3 das atividades de decisão (Curadoria, FILA 106, 10/12/2026), para a v5.49. Mesmo modelo dos lotes 547 e 548.
+   4 lições, todas hoje só de escolha, nas 4 faixas: a 5–7 em fichas, e a 14–17 (o adulto recebe o mesmo) em vida real.
+   c3l1 "No mercado": Cabe no saldo, com o mesmo item em dois lugares; é preciso levar um de cada e comparar o preço total.
+   c3l2 "Presentes, passeios e fichas": Cabe no saldo; dividir antes do passeio ou da festa.
+   u5l2 "Quanto custa comprar agora": Cabe no saldo; a parcela já marcada entra primeiro.
+   c14l1 "Os 4 potes de novo": Resolva o imprevisto com o rótulo "Gasto marcado", com os 4 potes; a doação que a criança decidiu fazer sai do Compartilhar ou do Agora.
+   Compartilhar é voluntário (c14l1#2): a pergunta diz que a doação foi decisão da criança, e a rule aceita pagar só com o Agora.
+   Atenção, Head: o c14l1 usa 4 jars (Agora, Reserva, Sonho, Compartilhar). A tela dos potes lado a lado precisa caber 4.
+   Regras de texto: 5–7 sem R$ e com frases curtas; 8–10 sem % e sem "regra"; 14–17 sem "pote"; need em uma linha; até 5 itens na 14–17. */
+const LOTE549={
+ c3l1:{
+  '5-7':{modo:'saldo',unidade:'fichas',who:'mel',q:'Você tem 5 fichas. Precisa de um suco e de um pão. Cada barraca cobra um preço. Escolha.',jars:['Suco da barraca azul','Suco da barraca verde','Pão da barraca azul','Pão da barraca verde'],precos:[3,2,2,4],total:5,hintVals:[0,1,1,0],
+   need:'Leve um suco e um pão. Compare os preços.',exp:'O mesmo suco tinha dois preços. Quem compara leva tudo e ainda sobra.',rule:x=>(x[0]||x[1])&&(x[2]||x[3])&&[3,2,2,4].reduce((s,p,i)=>s+(x[i]?p:0),0)<=5},
+  '8-10':{modo:'saldo',who:'vinicius',q:'Você tem R$ 15 para o lanche. Precisa de suco, biscoito e fruta. O mercado e a padaria cobram preços diferentes. Escolha.',jars:['Suco no mercado','Suco na padaria','Biscoito no mercado','Biscoito na padaria','Fruta'],precos:[6,9,5,4,3],total:15,hintVals:[1,0,0,1,1],
+   need:'Leve suco, biscoito e fruta. Compare onde está mais barato.',exp:'Nem sempre um lugar é mais barato em tudo. Comparando item por item, sobrou dinheiro.',rule:x=>(x[0]||x[1])&&(x[2]||x[3])&&x[4]&&[6,9,5,4,3].reduce((s,p,i)=>s+(x[i]?p:0),0)<=15},
+  '11-13':{modo:'saldo',who:'caio',q:'Você tem R$ 35 para o material. Precisa de um caderno e de um estojo. Na papelaria ou on-line?',jars:['Caderno na papelaria','Caderno on-line (R$ 12 + R$ 8 de frete)','Estojo na papelaria','Estojo on-line (R$ 9 + R$ 8 de frete)','Marca-texto'],precos:[18,20,15,17,5],total:35,hintVals:[1,0,1,0,0],
+   need:'Leve um caderno e um estojo. Some o frete antes de escolher.',exp:'O on-line parecia mais barato, mas com o frete saiu mais caro. O preço que vale é o total.',rule:x=>(x[0]||x[1])&&(x[2]||x[3])&&[18,20,15,17,5].reduce((s,p,i)=>s+(x[i]?p:0),0)<=35},
+  '14-17':{modo:'saldo',who:'leticia',q:'Você tem R$ 130 para as compras da semana. Precisa do mercado e de um remédio. Compare onde comprar.',jars:['Mercado pelo app (R$ 90 + R$ 15 de taxa)','Mercado no atacado (R$ 75 + R$ 10 de ônibus)','Remédio na farmácia do bairro','Remédio on-line (R$ 28 + R$ 12 de frete)','Lanche no caminho'],precos:[105,85,40,40,20],total:130,hintVals:[0,1,1,0,0],
+   need:'Leve o mercado e o remédio. Compare o preço total.',exp:'Com a taxa, o app saiu R$ 20 mais caro. Somar tudo antes de escolher fez a conta fechar.',rule:x=>(x[0]||x[1])&&(x[2]||x[3])&&[105,85,40,40,20].reduce((s,p,i)=>s+(x[i]?p:0),0)<=130}},
+ c3l2:{
+  '5-7':{modo:'saldo',unidade:'fichas',who:'bia',q:'Você tem 7 fichas no parque. O lanche não pode faltar. Escolha os brinquedos.',jars:['Lanche','Carrossel','Pula-pula','Roda-gigante'],precos:[2,2,3,4],total:7,hintVals:[1,1,1,0],
+   need:'Primeiro o lanche. Depois, os brinquedos que cabem.',exp:'Escolher antes deixou fichas para o lanche e para brincar.',rule:x=>x[0]&&[2,2,3,4].reduce((s,p,i)=>s+(x[i]?p:0),0)<=7},
+  '8-10':{modo:'saldo',who:'mel',q:'O aniversário da sua amiga é sábado. Você tem R$ 30, e o presente não pode faltar. O que mais cabe?',jars:['Presente','Cartão','Pipoca no cinema','Pulseira para você','Figurinhas'],precos:[15,4,10,8,6],total:30,hintVals:[1,1,0,1,0],
+   need:'Primeiro o presente. Depois, o que couber nos R$ 30.',exp:'O presente veio primeiro, e o resto foi escolhido com calma.',rule:x=>x[0]&&[15,4,10,8,6].reduce((s,p,i)=>s+(x[i]?p:0),0)<=30},
+  '11-13':{modo:'saldo',who:'leticia',q:'Você tem R$ 50 para a semana, e o lanche da escola não pode faltar. A turma vai ao boliche no sábado. O que cabe?',jars:['Lanche da escola','Boliche','Lanche no boliche','Cinema','Piquenique com a turma (grátis)'],precos:[15,35,12,20,0],total:50,hintVals:[1,1,0,0,1],
+   need:'Lanche primeiro. Depois, o que couber nos R$ 50.',exp:'Dá para estar com a turma sem estourar. Escolher antes evita pedir emprestado.',rule:x=>x[0]&&[15,35,12,20,0].reduce((s,p,i)=>s+(x[i]?p:0),0)<=50},
+  '14-17':{modo:'saldo',who:'vinicius',q:'Seu melhor amigo faz 18 anos com festa num restaurante. Você tem R$ 200 livres no mês, e a sua parte da festa não pode faltar. O que cabe?',jars:['Sua parte da festa','Presente','Roupa nova para a festa','Carro de app na volta','Cinema no domingo'],precos:[90,60,120,30,40],total:200,hintVals:[1,1,0,1,0],
+   need:'A sua parte primeiro. Depois, o que couber nos R$ 200.',exp:'Decidir antes da festa evita gastar o mês inteiro numa noite.',rule:x=>x[0]&&[90,60,120,30,40].reduce((s,p,i)=>s+(x[i]?p:0),0)<=200}},
+ u5l2:{
+  '5-7':{modo:'saldo',unidade:'fichas',who:'caio',q:'Você tem 6 fichas. Prometeu devolver 2 para o seu amigo. Escolha o resto.',jars:['Devolver ao amigo','Pirulito','Bolinha','Adesivos'],precos:[2,1,2,3],total:6,hintVals:[1,1,0,1],
+   need:'Primeiro, devolva as 2 fichas. Depois, escolha.',exp:'Quem devolve o que pegou continua com a confiança do amigo.',rule:x=>x[0]&&[2,1,2,3].reduce((s,p,i)=>s+(x[i]?p:0),0)<=6},
+  '8-10':{modo:'saldo',who:'tiko',q:'Você tem R$ 30 este mês. Ainda falta pagar uma parcela de R$ 10 do jogo que comprou. O que mais cabe?',jars:['Parcela do jogo (2 de 3)','Livro','Sorvete','Bola','Figurinhas'],precos:[10,12,6,15,5],total:30,hintVals:[1,1,1,0,0],
+   need:'A parcela vem primeiro. Depois, o que couber nos R$ 30.',exp:'Parcela usa dinheiro dos meses seguintes. Este mês, sobrou menos para escolher.',rule:x=>x[0]&&[10,12,6,15,5].reduce((s,p,i)=>s+(x[i]?p:0),0)<=30},
+  '11-13':{modo:'saldo',who:'vinicius',q:'Você tem R$ 100 este mês. Duas parcelas já estão marcadas: a do fone e a do tênis. O que mais cabe?',jars:['Parcela do fone (3 de 6)','Parcela do tênis (1 de 4)','Jogo novo','Lanche com amigos','Livro'],precos:[25,30,40,20,25],total:100,hintVals:[1,1,0,1,1],
+   need:'As parcelas vêm primeiro. Depois, o que couber nos R$ 100.',exp:'As parcelas já levaram mais da metade do mês. Mais uma compra parcelada apertaria os próximos meses.',rule:x=>x[0]&&x[1]&&[25,30,40,20,25].reduce((s,p,i)=>s+(x[i]?p:0),0)<=100},
+  '14-17':{modo:'saldo',who:'leticia',q:'Você recebe R$ 600 no mês. O transporte e a parcela do celular já estão marcados. O que mais cabe?',jars:['Transporte','Parcela do celular (4 de 10)','Tênis (1ª de 3 parcelas de R$ 100)','Curso on-line','Saída com amigos'],precos:[180,150,100,120,150],total:600,hintVals:[1,1,0,1,0],
+   need:'Transporte e parcela primeiro. Depois, o que couber nos R$ 600.',exp:'Cada nova parcela leva um pedaço dos próximos meses. Com menos parcelas, sobra mais para escolher.',rule:x=>x[0]&&x[1]&&[180,150,100,120,150].reduce((s,p,i)=>s+(x[i]?p:0),0)<=600}},
+ c14l1:{
+  '5-7':{modo:'imprev',rotulo:'v546.kind-marcado',unidade:'fichas',who:'mel',q:'Você decidiu doar 2 fichas para a campanha de brinquedos da escola. De onde sai?',jars:['Agora','Reserva','Sonho','Compartilhar'],saldos:[3,4,5,2],total:2,step:1,hintVals:[0,0,0,2],
+   need:'Use o Compartilhar ou o Agora. Reserva e Sonho ficam guardados.',exp:'O Compartilhar existe para isso. Você ajudou sem mexer na Reserva nem no Sonho.',rule:x=>x[1]===0&&x[2]===0},
+  '8-10':{modo:'imprev',rotulo:'v546.kind-marcado',who:'mel',q:'Você decidiu doar R$ 8 para a campanha do agasalho. Você tem R$ 10 no Agora, R$ 15 na Reserva, R$ 20 no Sonho e R$ 6 no Compartilhar. De onde sai?',jars:['Agora','Reserva','Sonho','Compartilhar'],saldos:[10,15,20,6],total:8,step:1,hintVals:[2,0,0,6],
+   need:'Use o Compartilhar e complete com o Agora.',exp:'O Compartilhar pagou a maior parte, e o Agora completou. Reserva e Sonho ficaram inteiros.',rule:x=>x[1]===0&&x[2]===0},
+  '11-13':{modo:'imprev',rotulo:'v546.kind-marcado',who:'tiko',q:'Você combinou doar R$ 40 para a vaquinha de um colega que perdeu o material numa enchente. Você tem R$ 50 no Agora, R$ 80 na Reserva, R$ 100 no Sonho e R$ 30 no Compartilhar.',jars:['Agora','Reserva','Sonho','Compartilhar'],saldos:[50,80,100,30],total:40,step:10,hintVals:[10,0,0,30],
+   need:'Use o Compartilhar e complete com o Agora.',exp:'O Compartilhar pagou a maior parte, e o Agora completou. Reserva e Sonho ficaram inteiros.',rule:x=>x[1]===0&&x[2]===0},
+  '14-17':{modo:'imprev',rotulo:'v546.kind-marcado',who:'vinicius',q:'Você decidiu doar R$ 100 para a campanha de Natal de uma ONG do bairro. Você tem R$ 300 no Agora, R$ 600 na Reserva, R$ 500 no Sonho e R$ 80 no Compartilhar.',jars:['Agora','Reserva','Sonho','Compartilhar'],saldos:[300,600,500,80],total:100,step:20,hintVals:[20,0,0,80],
+   need:'Use o Compartilhar e complete com o Agora. Reserva e Sonho ficam fora.',exp:'O Compartilhar pagou a maior parte, e o Agora completou. Reserva e Sonho ficaram inteiros.',rule:x=>x[1]===0&&x[2]===0}}};
+
+/* integração (Head, v5.50): lote 3 da Curadoria (FILA 106); a 14-17 vale também para os adultos */
+Object.keys(LOTE549).forEach(k=>{PILOTO546[k]=Object.assign(PILOTO546[k]||{},LOTE549[k])});
 /* 99 · Conteúdo em outras línguas (internacionalização, etapa 1c, v5.11, Head, 04/12/2026).
    A Curadoria continua escrevendo em pt-BR, nos mesmos arquivos de dados. Nada aqui muda o jeito de escrever.
    - Cada texto do conteúdo final (depois de todas as camadas de revisão) tem um endereço estável:
