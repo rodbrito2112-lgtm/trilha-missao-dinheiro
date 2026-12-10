@@ -2081,7 +2081,7 @@ body:has(#res) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.47"} /* Trilha v5.47 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.47.1"} /* Trilha v5.47.1 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -22040,10 +22040,11 @@ depoisDoRender('v5.45 loja',()=>{try{if(TAB!=='loja')return;const l=document.que
 depoisDoRender('v5.45 cofrinho',()=>{try{if(TAB!=='cofre')return;const m=document.querySelector('main');if(!m||m.dataset.v545c)return;m.dataset.v545c='1';
   const t=m.querySelector('.secao-topo');if(t)dobrar545([...t.querySelectorAll(':scope > p')],T_('v545.quem-ve'));
   const pt=m.querySelector('.cr-potes-topo');if(pt){const p=[...pt.querySelectorAll(':scope > p')].filter(x=>x.textContent.length>80);dobrar545(p,T_(['14-17'].includes(faixa().id)||jogadorAdultoF()?'v545.mudar-potes.1417':'v545.mudar-potes'))}}catch(e){console.error('93-cofre',e)}});
+/* v5.48: a missão em casa que já está dentro de "Detalhes" não dispara de novo (antes, o fim da lição ficava refazendo os detalhes sem parar) */
 /* GD-02 · fim da lição: à vista a conquista, as Sementes, a divisão e a próxima lição; a conta e a missão em casa vão para "Detalhes" */
 function resEnxuto545(r){try{if(!r||r.dataset.v545)return;const els=[r.querySelector('.res-conta'),r.querySelector('.faca-casa')].filter(Boolean);if(!els.length)return;r.dataset.v545='1';
   const d=dobrar545(els,T_('v545.detalhes'),'res-det-545');const p=r.querySelector('.prox-licao');if(d&&p&&p.parentNode)p.parentNode.insertBefore(d,p.nextSibling)}catch(e){console.error('93-res',e)}}
-try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;const r=n.id==='res'?n:(n.classList&&n.classList.contains('faca-casa')?n.closest('#res'):null);if(r)setTimeout(()=>{r.removeAttribute('data-v545');const d=r.querySelector('.res-det-545');if(d){[...d.children].filter(x=>x.tagName!=='SUMMARY').forEach(x=>d.parentNode.insertBefore(x,d));d.remove()}resEnxuto545(r)},60)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;const r=n.id==='res'?n:(n.classList&&n.classList.contains('faca-casa')&&!n.closest('.res-det-545')?n.closest('#res'):null);if(r)setTimeout(()=>{r.removeAttribute('data-v545');const d=r.querySelector('.res-det-545');if(d){[...d.children].filter(x=>x.tagName!=='SUMMARY').forEach(x=>d.parentNode.insertBefore(x,d));d.remove()}resEnxuto545(r)},60)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* 94 · v5.46 (10/12/2026). GD-01 da revisão 02 da avaliação externa: atividades de decisão com consequência à vista.
    Parecer do Head: jogo/avaliacoes_externas/2026-12-10_revisao_consolidada_dev/Parecer_Head_v546_atividades.md
    Dois modos novos do tipo 'split' (o formato da resposta é o mesmo: uma lista de números, verificada por ex.rule):
