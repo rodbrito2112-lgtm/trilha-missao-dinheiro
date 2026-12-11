@@ -2085,13 +2085,21 @@ body:has(#res) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 #res .res-trilha-549{order:8;display:block;margin:10px auto 0;font-weight:700}
 /* v5.50: imprevisto com os 4 potes fica em 2 × 2 */
 .jars.im-546:has(> .jar:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* v5.53 (Rodrigo 10/12, print do iPhone): no tema escuro, a linha do evento virava uma caixa roxa com texto lilás, difícil de ler,
+   e o "Ver mais" do bloco Hoje ficava azul-marinho sobre azul-marinho. Agora: fundo da mesma família dos cartões, texto claro,
+   estrela e "Ver" em amarelo da marca. O tema claro não muda. */
+:root[data-tema="escuro"] .ev-linha{background:#22344F;color:#E8EEF7;border:1px solid #3A4E6B}
+:root[data-tema="escuro"] .ev-linha b{color:#FFFFFF}
+:root[data-tema="escuro"] .ev-linha .ev-ico{color:#FFC12E}
+:root[data-tema="escuro"] .ev-linha .ev-ver{color:#FFC12E}
+:root[data-tema="escuro"] .hoje-mais>summary{color:#E8EEF7}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.51"} /* Trilha v5.51 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.53"} /* Trilha v5.53 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -22315,6 +22323,41 @@ const LOTE549={
 
 /* integração (Head, v5.50): lote 3 da Curadoria (FILA 106); a 14-17 vale também para os adultos */
 Object.keys(LOTE549).forEach(k=>{PILOTO546[k]=Object.assign(PILOTO546[k]||{},LOTE549[k])});
+/* v5.52 · modo de QA (Rodrigo 10/12, "Sim, pode fazer"; Estratégia: endereço próprio, noindex, chave só com o Rodrigo).
+   Só existe no build de teste feito com --qa, e só com a chave certa no ?qa= (o escudo, src/qa/escudo-qa.js, confere antes do jogo).
+   Usa junto do ?perfil=57|810|1113|1417|adulto (83-perfil-teste.js). Uma barra pequena no canto dá ao avaliador:
+   - Liberar a trilha toda: marca como feitas todas as lições da faixa, menos a última. Tudo fica aberto, e jogar a última mostra o fim da trilha.
+   - Ir para o fim do nível: marca como feitas as lições até a penúltima do nível atual. Jogar a que sobra mostra a conclusão do nível.
+   - Avançar 1 semana: roda a mesma virada de semana do jogo (advanceWeek): juros, vencimentos, imprevisto, Dia dos Potes.
+   O relógio real fica parado (S.teste), e o salvo é separado do jogo publicado (prefixo qa:). Nada vai para a nuvem. Texto só para a equipe, em pt. */
+(function(){let ok=false;try{ok=!!(BUILD&&BUILD.proposta&&BUILD.qa)&&window.QA_OK===true}catch(e){}if(!ok)return;
+  const prende=()=>{try{if(!S.teste){S.teste=true;save()}}catch(e){}};prende();
+  const lic=()=>{rebuildNodes();return LESSONS};
+  const marcar=ls=>{S.done=S.done||{};ls.forEach(n=>{S.done[n.id]=true})};
+  const pronto=msg=>{prende();save();rebuildNodes();TAB='trilha';render();scrollTo(0,0);toast(msg)};
+  window.qaLiberar=()=>{const L=lic();if(L.length<2)return;marcar(L.slice(0,-1));evento('qa','liberar');pronto('QA: trilha liberada. Falta só a última lição.')};
+  // o nível é o que a tela mostra: com a trilha da faixa, as etapas dela (29-trilhas-faixa); sem ela, NIVEIS_TRILHA
+  const nivelQA=uid=>{try{if(typeof comEtapasNaTela==='function')return comEtapasNaTela(()=>nivelDe(uid))}catch(e){}return nivelDe(uid)};
+  window.qaFimNivel=()=>{const L=lic(),prox=L.find(n=>!S.done[n.id]);if(!prox)return toast('QA: a trilha já está toda feita.');
+    const nv=nivelQA(prox.u.id),doNivel=L.filter(n=>nivelQA(n.u.id)===nv);const ult=doNivel[doNivel.length-1];
+    if(ult.id===prox.id)return toast('QA: só falta a última lição deste nível. Jogue-a.');
+    marcar(L.slice(0,L.indexOf(ult)));evento('qa','fim-nivel:'+nv);pronto('QA: falta só a última lição do nível.')};
+  window.qaSemana=()=>{prende();try{if(typeof L!=='undefined'&&L)return toast('QA: saia da lição antes.')}catch(e){}
+    document.querySelectorAll('.modal').forEach(m=>m.remove());evento('qa','semana');advanceWeek()};
+  const css=`.qa-552{position:fixed;left:8px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9000;font:600 12px/1.2 Inter,system-ui,sans-serif}
+.qa-552>summary{list-style:none;cursor:pointer;background:#7966D8;color:#fff;border-radius:999px;padding:8px 12px;min-height:32px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.qa-552>summary::-webkit-details-marker{display:none}
+.qa-552 .qa-in{margin-top:6px;background:#fff;color:#09274D;border:2px solid #7966D8;border-radius:12px;padding:10px;display:grid;gap:6px;width:210px}
+.qa-552 button{min-height:40px;border-radius:10px;border:1px solid #09274D;background:#fff;color:#09274D;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+.qa-552 small{color:#555;font-weight:500}`;
+  const poe=()=>{if(document.querySelector('.qa-552'))return;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+    const d=document.createElement('details');d.className='qa-552';
+    d.innerHTML=`<summary>QA</summary><div class="qa-in"><small class="qa-sem"></small><button type="button" data-q="liberar">Liberar a trilha toda</button><button type="button" data-q="nivel">Ir para o fim do nível</button><button type="button" data-q="semana">Avançar 1 semana</button><small>Modo de teste da equipe. Salvo separado, sem nuvem.</small></div>`;
+    d.addEventListener('toggle',()=>{const x=d.querySelector('.qa-sem');try{x.textContent='Semana '+S.week+' · dia '+S.day+' · '+(S.faixa||'')+(S.perfil==='adulto'?' (adulto)':'')}catch(e){}});
+    d.querySelector('[data-q="liberar"]').onclick=()=>{d.open=false;qaLiberar()};d.querySelector('[data-q="nivel"]').onclick=()=>{d.open=false;qaFimNivel()};
+    d.querySelector('[data-q="semana"]').onclick=()=>{d.open=false;qaSemana()};document.body.appendChild(d)};
+  if(document.readyState==='complete')setTimeout(poe,1200);else addEventListener('load',()=>setTimeout(()=>{prende();poe()},1200));
+})();
 /* 99 · Conteúdo em outras línguas (internacionalização, etapa 1c, v5.11, Head, 04/12/2026).
    A Curadoria continua escrevendo em pt-BR, nos mesmos arquivos de dados. Nada aqui muda o jeito de escrever.
    - Cada texto do conteúdo final (depois de todas as camadas de revisão) tem um endereço estável:
