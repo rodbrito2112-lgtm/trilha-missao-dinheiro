@@ -2127,7 +2127,7 @@ body.na-casa .trail{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.58"} /* Trilha v5.58 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.58.1"} /* Trilha v5.58.1 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -22668,10 +22668,20 @@ const TROCAS={};for(const [f,k,tem,patch] of PLAUSIVEIS.concat(POTE_1417,(window
 // item extra da 14-17 (Curadoria, 12/12): sem "pote"
 (TROCAS['14-17|cur-1417-c2l2-1']=TROCAS['14-17|cur-1417-c2l2-1']||[]).push(['Você quer ajudar na vaquinha',{q:'Você quer ajudar na vaquinha para a inscrição de um colega no campeonato. De onde sai esse dinheiro?',exp:'O Compartilhar é para ajudar alguém. Quanto vai para ele, você decide, e pode ser zero.'}]);
 const DIF=new Set(DIFICIL.map(([f,k])=>f+'|'+k));
+/* v5.58.1 (16/12, Curadoria): o exFor já devolve as opções embaralhadas, com o ans na posição sorteada. Trocar só opts deixava o ans
+   apontando para uma posição qualquer. Agora a certa segue pelo TEXTO (a certa é a mesma nos patches) e a pergunta é embaralhada de novo. */
+const ANS_CERTA_5581={'8-10|c5l1#2':1,'14-17|c5l1#2':1,'8-10|c5l2#3':0,'14-17|c5l2#3':0,'8-10|c2l1#3':2,'14-17|c2l1#3':2,'8-10|c2l2#3':2,'14-17|c2l2#3':2,'8-10|u1l2#2':1,'14-17|u1l2#2':1,'8-10|u1l2#4':1,'14-17|u1l2#4':1,'8-10|u1l3#2':0,'14-17|u1l3#2':0,'8-10|c2l1#0':1,'14-17|u1l2#0':0,'14-17|u2l2#3':0};
+function aplicar5581(e,patch,c){
+  if(!patch.opts||e.type!=='choice'||!Array.isArray(e.opts)){Object.assign(e,patch);return}
+  const certa=e.opts[e.ans];let k=patch.opts.indexOf(certa);
+  if(k<0&&ANS_CERTA_5581[c]!==undefined)k=ANS_CERTA_5581[c];
+  Object.assign(e,patch);
+  if(k<0){falhas.add(c+'#ans');return}
+  e.ans=k;const m=misturar(e);e.opts=m.opts;e.ans=m.ans}
 const _ef556c=exFor;exFor=function(lesson,fid){const out=_ef556c.apply(this,arguments);
   try{const f=fid||faixa().id;if(!lesson||f==='5-7')return out;const ids=idsDaLicao(lesson,f);if(ids.length!==out.length)return out;
     out.forEach((e,i)=>{if(!e)return;const c=f+'|'+ids[i];
-      const tr=TROCAS[c]||[],q0=String(e.q||'');let bateu=0;tr.forEach(([tem,patch])=>{if(q0.startsWith(tem)){Object.assign(e,patch);bateu=1}});if(tr.length&&!bateu)falhas.add(c);
+      const tr=TROCAS[c]||[],q0=String(e.q||'');let bateu=0;tr.forEach(([tem,patch])=>{if(q0.startsWith(tem)){aplicar5581(e,patch,c);bateu=1}});if(tr.length&&!bateu)falhas.add(c);
       if(DIF.has(c))e.dificil=true})}catch(x){}
   return out};
 }
