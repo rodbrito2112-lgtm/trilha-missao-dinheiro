@@ -2136,7 +2136,7 @@ body.na-casa .trail{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.64"} /* Trilha v5.64 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.65"} /* Trilha v5.65 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -21116,7 +21116,7 @@ window.__lab3={labCodigo,labLerCodigo,labPiorAno,labMensagem,LAB_COMBOS};
      sem vencedor. "Usar esta regra no meu Banco" só leva a regra ao Banco: a criança confere e salva lá.
    - Prêmio: MAQ_PREMIO Sementes na 1ª vez que termina cada história, iguais com qualquer resultado; entra pelo "a receber",
      com o teto semanal (regra 3). Abandonar não rende nada.
-   - Sem telemetria nova nesta versão (eventos novos pedem o OK da Estratégia).
+   - Telemetria (v5.65): maq:fim e maq:usar, em 79b-telemetria-maq.js (OK da Estratégia, 23/12).
    TEXTOS PROVISÓRIOS: Curadoria. */
 const MAQ_LIGADO=true, MAQ_PREMIO=10, MAQ_TIQUE=650;
 const MAQ_FX={'8-10':{renda:10,sem:12},'11-13':{renda:20,sem:16}};
@@ -21295,6 +21295,22 @@ const telSinal=r=>r==null?'-':(r<0?'cai':'sobe');
   try{const c=cestaSt();if(c0!=null&&c.v>c0)evento('cesta:aplica',`${Math.round(c.v-c0)}|${telSinal(c.ult?c.ult.r:null)}`)}catch(e){}return out}}
 {const _rs=ACT.cestaResgatar;ACT.cestaResgatar=function(d){const c0=(()=>{try{return cestaSt().v}catch(e){return null}})();const out=_rs.apply(this,arguments);
   try{const c=cestaSt();if(c0!=null&&c.v<c0)evento('cesta:resgata',`${Math.round(c0-c.v)}|${c.v===0?'tudo':'parte'}|${telSinal(c.ult?c.ult.r:null)}`)}catch(e){}return out}}
+/* v5.65 (23/12) · Eventos da Máquina do Tempo dos Potes (78c). OK da Estratégia em 23/12, com 4 condições:
+   (1) mesmo canal e mesmo consentimento da telemetria de sempre: usa o evento(), que fica no aparelho e só sai no resumo da semana
+       quando o envio de dados de uso está ligado; (2) só números do jogo; (3) nada de texto livre, nome do Sonho, idade exata ou
+       identificador novo; (4) com o social desligado pelo responsável, segue o resto da telemetria (o evento() não muda).
+   Pergunta de produto: quem testa na máquina leva a divisão para o Banco? Muda a divisão da 1ª para a 2ª vez?
+   Formato da referência (texto curto, separado por |):
+   maq:fim   turma (8-10 ou 11-13) | história (a, b ou c) | divisão a.r.s.c em partes de 10 | semana em que o Sonho chegou ou - | vez (1 a 9, 9 = 9 ou mais)
+   maq:usar  turma | história | divisão a.r.s.c levada ao Banco */
+const telMaqDiv=r=>MAQ_K.map(k=>Math.max(0,Math.min(10,r[k]|0))).join('.');
+const telMaqFx=fx=>fx==='8-10'||fx==='11-13'?fx:'-';
+const telMaqH=h=>/^[abc]$/.test(h)?h:'-';
+{const _f=maqTerminar;maqTerminar=function(st,a){const out=_f.apply(this,arguments);
+  try{const x=maqJogar(a.fx,a.h,a.regra),vez=Math.min(9,st.feitas[maqChave(a.fx,a.h)]||1);
+    evento('maq:fim',`${telMaqFx(a.fx)}|${telMaqH(a.h)}|${telMaqDiv(a.regra)}|${x&&x.chegou?x.chegou:'-'}|${vez}`)}catch(e){}return out}}
+{const _u=ACT.maqUsar;ACT.maqUsar=function(){let a=null;try{const at=maqSt().atual;if(at&&maqSoma(at.regra)===10)a={fx:at.fx,h:at.h,r:{...at.regra}}}catch(e){}
+  const out=_u.apply(this,arguments);try{if(a)evento('maq:usar',`${telMaqFx(a.fx)}|${telMaqH(a.h)}|${telMaqDiv(a.r)}`)}catch(e){}return out}}
 /* 63 · Transições entre telas (v4.9, 28/11). Pedido do Rodrigo: "as mudanças de tela não devem ser secas, devem ter uma passagem
    de uma para outra, em todas as telas". Só aparência: nenhuma regra de jogo muda.
    v5.19 (06/12, Rodrigo: "como se fosse uma transição de slide... um fade, uma coisa bem rápida"): as entradas variadas da v4.9
