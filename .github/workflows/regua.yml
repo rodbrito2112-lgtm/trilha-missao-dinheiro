@@ -1,18 +1,44 @@
 name: Régua de retorno (lembretes)
+# 27/12/2026 (Head): o GitHub atrasa e às vezes pula os horários agendados. A função push-regua só manda para quem
+# está na hora exata da turma ou do hábito, então os atrasos zeravam os envios. Agora a régua roda de hora em hora,
+# das 7h30 às 21h30 de Brasília, e cada rodada confere também as 2 horas anteriores (campo "agora"), para recuperar
+# uma rodada atrasada ou pulada. A própria função não manda 2 avisos no mesmo dia para a mesma pessoa.
 on:
   schedule:
-    - cron: '30 20,21,22 * * *'   # 17h30, 18h30 e 19h30 de Brasília
-  workflow_dispatch: {}
+    - cron: '30 10-23,0 * * *'   # 7h30 a 21h30 de Brasília (UTC-3), de hora em hora
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Só simular (não envia nada; mostra quem receberia)'
+        type: boolean
+        default: true
 permissions: {}
+concurrency:
+  group: regua
+  cancel-in-progress: false
 jobs:
   regua:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Enviar lembretes do horário
+      - name: Enviar lembretes (esta hora e as 2 anteriores)
         env:
           PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && 'true' || 'false' }}
         run: |
-          resp=$(curl -sS -f -X POST "https://scawamgnzqrsesicqmqg.supabase.co/functions/v1/push-regua" \
-            -H "x-push-token: $PUSH_TOKEN" -H "Content-Type: application/json" -d '{}')
-          echo "Resposta: $resp"
+          set -u
+          URL="https://scawamgnzqrsesicqmqg.supabase.co/functions/v1/push-regua"
+          hoje=$(TZ=America/Sao_Paulo date +%F)
+          agora_h=$((10#$(TZ=America/Sao_Paulo date +%H)))
+          if [ "$agora_h" -lt 7 ] || [ "$agora_h" -gt 21 ]; then echo "Fora do horário ($agora_h h). Nada a fazer."; exit 0; fi
+          falhou=0
+          for atras in 2 1 0; do
+            h=$((agora_h - atras))
+            if [ "$h" -lt 7 ]; then continue; fi
+            slot=$(printf '%sT%02d:30:00-03:00' "$hoje" "$h")
+            resp=$(curl -sS -f -X POST "$URL" -H "x-push-token: $PUSH_TOKEN" -H "Content-Type: application/json" \
+              -d "{\"agora\":\"$slot\",\"simular\":$SIMULAR}") || { echo "Falhou em $slot"; falhou=1; continue; }
+            # o log pode ser público: só números, nunca o ID dos jogadores
+            echo "$resp" | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('receberiam');print('$slot', {k:v for k,v in d.items() if k in ('inscritos','escolhidos','enviados','apagados','falhas')}, ('receberiam=%d' % len(r)) if isinstance(r,list) else '')"
+          done
+          exit $falhou
