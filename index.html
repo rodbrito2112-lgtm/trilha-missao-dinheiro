@@ -2187,13 +2187,30 @@ body.na-casa .trail{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #mudanca-570 h2{font-family:var(--display);font-weight:800;color:#09274D;margin:0 0 8px}
 #mudanca-570 .btn{margin-top:12px;width:100%}
 .conta-aut{margin:8px 0;align-items:flex-start;text-align:left;font-size:14px}
+/* v5.74: celular de tela baixa (Moto Z Play no app da Play, cerca de 360x568). Enunciado, opções e botão cabem sem rolar. */
+@media (max-height:640px){
+.l-top{padding-block:6px}
+.l-in{gap:10px;padding-block:2px 14px}
+.cab-licao-f{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 6px;padding:4px 10px;margin:0}
+.cab-licao-f b{font-size:14px}.cab-licao-f span{font-size:12px}
+.kind{font-size:12px}
+.palco .sprite{--h:108px!important;padding-bottom:4px}.palco .prop{width:26px;height:26px}
+.reacao{width:52px;height:52px}
+.bubble{font-size:16px;line-height:1.32;padding:10px 12px;border-radius:16px}
+.bubble .ouvir{margin-top:6px;min-height:36px;padding:4px 12px}
+.opts{gap:8px}
+.opt{padding:9px 12px;font-size:15px;border-bottom-width:4px;border-radius:14px}
+.opt .k{width:24px;height:24px}
+.f-in{padding-block:8px;gap:10px}
+.l-foot .btn{min-height:44px}
+}
 </style>
 
 <div id="app"></div>
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.73"} /* Trilha v5.73 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.74"} /* Trilha v5.74 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -8017,7 +8034,7 @@ function nuvemStatus(){
 }
 /* v4.7 (R1): a cópia da nuvem passa pela mesma cadeia de migrações e junção profunda. E2 (v5.0): o save() que fecha esta função mescla a carteira
    dos jogos (S.fj) com a do aparelho (64-memoria.js, fjMescla): uma cópia mais velha nunca reabre tentativa paga nem devolve jogada. */
-function aplicarRecuperacaoNuvem(est,cod,seg){S=carregarEstado(est,fresh()).S;premiosSemNome();S.codigo=cod;S.nuvem={seg,ultimo:Date.now()};S.boasVindas=true;save()}
+function aplicarRecuperacaoNuvem(est,cod,seg){/* v5.74 (auditoria 2): a cópia da nuvem passa pela mesma limpeza do link de mudança e da conta */try{if(typeof limpaEstado571==='function')est=limpaEstado571(est)||{}}catch(e){est={}}S=carregarEstado(est,fresh()).S;premiosSemNome();S.codigo=cod;S.nuvem={seg,ultimo:Date.now()};S.boasVindas=true;save()}
 function recuperarProgresso(){
   if(MODO_PROPOSTA){toast(T_("app-telas.proposta-local-sem-envio-nem-copia"));return}
   const m=modal(`<h2>${T_("app-telas.recuperar-progresso")}</h2>
@@ -23639,6 +23656,31 @@ const pinTrocadoRecente572=()=>{const t=+S.pinTrocado||0;return t>0&&Date.now()-
   return `<div class="card aviso-pin572" role="status"><p>${T_("v572.pin-trocado",{quando:escH(quando)})}</p><div class="btns"><button class="sbtn" data-act="pinTrocadoOk">${T_("v572.pin-trocado-ok")}</button></div></div>`+h}}
 ACT.pinTrocadoOk=()=>{delete S.pinTrocado;save();render()};
 window.__pin572={bloqueado:pinBloqueado572,erro:pinErro572,acerto:pinAcerto572,texto:txtEspera572};
+// v5.74: em tela baixa, se as opções da pergunta ainda ficarem atrás do rodapé, a lição rola sozinha até elas.
+// Mantém o enunciado à vista quando dá; nunca sobe além da primeira opção. Roda depois da animação de entrada (0,8 s e 1,6 s). O CSS (estilo.css, v5.74) já compacta a tela.
+function rolarAteOpcoes574(){
+  try{
+    const cx=document.querySelector('.lesson .l-body');if(!cx)return 0;
+    const alvos=[...document.querySelectorAll('#l-in .opts,#l-in .opt,#ex .opt,#ex button,#ex input,#ex select')].filter(e=>e.offsetParent!==null);
+    if(!alvos.length)return 0;
+    const rc=cx.getBoundingClientRect(),ft=document.getElementById('l-f');
+    const fim=Math.min(rc.bottom,ft?ft.getBoundingClientRect().top:rc.bottom);
+    let topo=Infinity,base=-Infinity;alvos.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<topo)topo=r.top;if(r.bottom>base)base=r.bottom});
+    const falta=base-fim+8;if(falta<=1)return 0;
+    // primeiro tenta manter o enunciado inteiro à vista; se a 1ª opção ainda ficar escondida, rola até ela
+    const bub=document.querySelector('#l-in .bubble'),bt=bub?bub.getBoundingClientRect().top:rc.top;
+    let d=Math.max(0,Math.min(falta,bt-rc.top-4));
+    if(topo-d>fim-44)d=Math.max(0,Math.min(falta,topo-rc.top-8));
+    if(d<=1)return 0;
+    const suave=!document.body.classList.contains('sem-anim');
+    try{cx.scrollBy({top:d,behavior:suave?'smooth':'auto'})}catch(e){cx.scrollTop+=d}
+    return d;
+  }catch(e){return 0}
+}
+{const _n=nextEx;nextEx=function(){const out=_n.apply(this,arguments);
+  try{if(innerHeight<=700){const s=L&&L.state&&L.state.ex;[800,1600].forEach(t=>setTimeout(()=>{if(L&&L.state&&L.state.ex===s)rolarAteOpcoes574()},t))}}catch(e){}
+  return out}}
+window.__tela574={rolar:rolarAteOpcoes574};
 /* v5.52 · modo de QA (Rodrigo 10/12, "Sim, pode fazer"; Estratégia: endereço próprio, noindex, chave só com o Rodrigo).
    Só existe no build de teste feito com --qa, e só com a chave certa no ?qa= (o escudo, src/qa/escudo-qa.js, confere antes do jogo).
    Usa junto do ?perfil=57|810|1113|1417|adulto (83-perfil-teste.js). Uma barra pequena no canto dá ao avaliador:
