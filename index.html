@@ -2193,7 +2193,7 @@ body.na-casa .trail{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.71"} /* Trilha v5.71 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.72"} /* Trilha v5.72 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -16425,10 +16425,9 @@ cadastroCurto=function(){codigoDoLink();let sel=null,resp='';const m=modal('');m
 // a entrada pode ter aberto na carga, antes deste arquivo (como em 62-conta.js): troca pela tela nova
 try{const cc=document.querySelector('.modal.cadastro-curto');if(cc&&!cc.classList.contains('entrada-542')&&!S.faixa){cc.remove();cadastroCurto()}}catch(e){}
 
-// v5.42b (Rodrigo, 09/12, Registro: "Abrir a lição direto"; substitui 25/11): o 1º toque abre a 1ª lição, sem passar pela trilha com COMEÇAR.
-// Só na 1ª vez (nenhuma lição feita); quem volta ao jogo cai na trilha com "Continuar", como antes.
-{const _ir=irPara1aLicao;irPara1aLicao=function(){_ir.apply(this,arguments);
-  try{if(LESSONS.some(n=>S.done[n.id])||document.getElementById('lesson'))return;const nx=nextLesson();if(nx&&nx.l){evento('cadastro','licao-direto');startLesson(nx.l,nx.u)}}catch(e){}}}
+// v5.42b abria a 1ª lição direto depois do cadastro (Rodrigo, 09/12). v5.72 (Rodrigo, 28/12: "o jogador tem que ver o jogo antes e
+// depois clicar e começar a jogar"): volta a regra de 25-26/11. Depois do cadastro, a pessoa vê a trilha com o balão COMEÇAR no 1º nó
+// (irPara1aLicao, 52-cadastro-curto.js), e a lição abre no toque.
 /* 53 · Dia dos Potes: textos da Carta e da Decisão da semana (Fase 1, v4.8, não publicada).
    Escrito pela Curadoria em 25/11/2026: rascunho de subagente (sonnet) revisado item por item. Pedido do Head (FILA do Head, item 8).
    Só DADOS, sem lógica. A engenharia liga este arquivo em src/ordem.json e lê TXT_DIA_POTES e DECISOES_SEMANA.
