@@ -2193,7 +2193,7 @@ body.na-casa .trail{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 <script>
 /* Configuração do build (tools/build.js troca esta linha): proposta = versão de teste local, sem servidor */
-const BUILD={"proposta":false,"versao":"5.70"} /* Trilha v5.70 · gerado por tools/build.js oficial */;
+const BUILD={"proposta":false,"versao":"5.71"} /* Trilha v5.71 · gerado por tools/build.js oficial */;
 /* 00 · Línguas (internacionalização, etapa 1a, v5.11, Head, 04/12/2026; plano em jogo/Plano_internacionalizacao_etapa1_2026-12-04.md).
    - Os textos de interface ficam em src/i18n/<língua>.json. O build embute aqui todas as línguas (o jogo continua num HTML só, sem buscar arquivo).
    - A língua vem do aparelho (navigator.languages); se não houver pacote dela, vale pt-BR. Hoje só existe pt-BR.
@@ -6301,14 +6301,36 @@ const mudancaChaves570=()=>{const o={};try{for(let i=0;i<localStorage.length;i++
 const mudancaCodifica570=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const mudancaDecodifica570=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))};
 window.__mudanca570={chaves:mudancaChaves570,codifica:mudancaCodifica570,decodifica:mudancaDecodifica570};
+/* v5.71 · auditoria de segurança de 28/12: o que vem de fora (link #mudanca= e cópia baixada da nuvem) é higienizado antes de virar estado.
+   Texto perde < > " ` e o apóstrofo vira ’ (nada que entre na tela vira HTML); chaves perigosas (__proto__) e chaves com esses sinais saem.
+   A identidade do jogador (id, segredo, conta, PIN, código, social) só atravessa a ponte quando o link saiu de fato do endereço antigo
+   (o navegador informa a origem e uma página não consegue forjá-la); vindo de qualquer outro lugar, o progresso entra e este aparelho
+   cria identidade própria. */
+const LIMPA_FORA_571=['__proto__','constructor','prototype'];
+function limpaEstado571(v,d){d=d||0;if(d>14)return null;
+  if(typeof v==='string')return v.replace(/[<>"`]/g,'').replace(/'/g,'\u2019').slice(0,4000);
+  if(typeof v==='number')return isFinite(v)?v:0;
+  if(typeof v==='boolean'||v===null)return v;
+  if(Array.isArray(v))return v.slice(0,2000).map(x=>limpaEstado571(x,d+1));
+  if(typeof v==='object'){const o={};for(const k of Object.keys(v)){if(LIMPA_FORA_571.includes(k)||/[<>"'`]/.test(k))continue;o[k]=limpaEstado571(v[k],d+1)}return o}
+  return null}
+const IDENTIDADE_571=['jog','conta','pin','nuvem','social','copia','codigo','push','liga','perfilJog'];
+const mudancaDoAntigo571=()=>{try{return new URL(document.referrer).hostname===MUDANCA_V570.antigo}catch(e){return false}};
+function mudancaLimpa571(k,v,doAntigo){let o;try{o=JSON.parse(v)}catch(e){return limpaEstado571(v)}
+  o=limpaEstado571(o);if(k===MUDANCA_V570.chave&&o&&typeof o==='object'&&!Array.isArray(o)&&!doAntigo)IDENTIDADE_571.forEach(x=>{delete o[x]});
+  if(k==='mdc-antes-da-conta'&&!doAntigo)return null;
+  return JSON.stringify(o)}
+window.__limpa571={estado:limpaEstado571,item:mudancaLimpa571,identidade:IDENTIDADE_571};
 
 // lado novo: recebe (antes de 07-app-base ler o estado)
 (function(){const h=location.hash||'';if(!h.startsWith('#mudanca='))return;
   try{const o=mudancaDecodifica570(h.slice(9));
     let jaTem=false;try{jaTem=!!localStorage.getItem(MUDANCA_V570.chave)}catch(e){}
     if(o&&typeof o==='object'&&!jaTem&&typeof o[MUDANCA_V570.chave]==='string'){JSON.parse(o[MUDANCA_V570.chave]);
-      for(const [k,v] of Object.entries(o))if(typeof v==='string'&&(k.startsWith('mdc-')||k.startsWith('trilha-'))&&!MUDANCA_V570.fora.includes(k))localStorage.setItem(k,v);
-      localStorage.setItem('mdc-mudou-570',String(Date.now()))}}catch(e){}
+      const doAntigo=mudancaDoAntigo571();
+      for(const [k,v] of Object.entries(o))if(typeof v==='string'&&/^(mdc|trilha)-[a-z0-9-]{1,40}$/.test(k)&&!MUDANCA_V570.fora.includes(k)){
+        const lv=mudancaLimpa571(k,v,doAntigo);if(typeof lv==='string')localStorage.setItem(k,lv)}
+      localStorage.setItem('mdc-mudou-570',String(Date.now())+(doAntigo?'':'-sem-id'))}}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}})();
 
 // lado antigo: aviso com o botão
@@ -19377,7 +19399,7 @@ async function contaSubir(o={}){const c=copiaS();if(!S.faixa||contaOcupada||!con
   if(!o.force&&c.subiu&&Date.now()-c.subiu<NUVEM_MIN)return;contaOcupada=true;
   try{await contaApi().salvarEstado(j,contaCopia(),(document.querySelector('.brand .ver')||{}).textContent||'');c.subiu=Date.now();c.erro='';save()}
   catch(e){c.erro=String(e&&e.message||e).slice(0,60)}finally{contaOcupada=false}}
-function contaAplicar(est){const guarda={jog:S.jog,conta:S.conta,copia:S.copia,pin:S.pin,perfilJog:S.perfilJog,push:S.push,codigo:S.codigo,nuvem:S.nuvem,apelido:S.apelido,recado:S.recado};
+function contaAplicar(est){est=limpaEstado571(est)||{};const guarda={jog:S.jog,conta:S.conta,copia:S.copia,pin:S.pin,perfilJog:S.perfilJog,push:S.push,codigo:S.codigo,nuvem:S.nuvem,apelido:S.apelido,recado:S.recado};
   const so=est._social,li=est._liga,idade=est._idade;delete est._social;delete est._liga;delete est._idade;
   S=carregarEstado(est,fresh()).S;Object.keys(guarda).forEach(k=>{if(guarda[k]!==undefined)S[k]=guarda[k]});
   if(so){S.social=Object.assign(S.social||{},so)}if(li)S.liga=li;
